@@ -1,0 +1,282 @@
+{
+  "fa": {
+    "steps": [
+      [
+        "نود دفتر اتصال را برقرار می‌کند",
+        "نود B از داخل دفتر به سرور عمومی A وصل می‌شود. در این الگوی معکوس، سرور A درخواست‌های بعدی را از همین اتصال می‌فرستد.",
+        "A و B دو سر اتصال‌اند",
+        "B → A"
+      ],
+      [
+        "درخواست به سرور عمومی می‌رسد",
+        "مرورگر به نشانی عمومی وصل می‌شود و سرور A درخواست صفحهٔ وضعیت را می‌گیرد.",
+        "",
+        "GET /status"
+      ],
+      [
+        "درخواست از تانل عبور می‌کند",
+        "سرور A دادهٔ درخواست را در قالب پروتکل بسته‌بندی می‌کند و از اتصال برقرارشده می‌فرستد. نود B پوشش را برمی‌دارد.",
+        "پوشش بیرونی روی اتصال A و B",
+        "GET /status"
+      ],
+      [
+        "نود درخواست را به سرویس می‌رساند",
+        "نود B درخواست را به برنامهٔ وضعیت در شبکهٔ دفتر تحویل می‌دهد.",
+        "",
+        "GET /status → LOCAL_IP:8080"
+      ],
+      [
+        "پاسخ به مرورگر برمی‌گردد",
+        "پاسخ برنامه از نود B و سرور A می‌گذرد و به مرورگر می‌رسد.",
+        "بسته‌بندی دوباره بین B و A",
+        "200 OK"
+      ]
+    ],
+    "direct": [
+      "درخواست مستقیم به دفتر نمی‌رسد",
+      "دستگاه کاربر بیرون از دفتر به نشانی خصوصی مسیر ندارد. درخواست پیش از رسیدن به سرویس متوقف می‌شود.",
+      "",
+      "LOCAL_IP:8080"
+    ]
+  },
+  "en": {
+    "steps": [
+      [
+        "The office node establishes the connection",
+        "Node B connects from inside the office to public server A. In this reverse pattern, server A sends the next requests over this same connection.",
+        "A and B are the two ends of the connection",
+        "B → A"
+      ],
+      [
+        "The request reaches the public server",
+        "The browser connects to the public address, and server A receives the status page request.",
+        "",
+        "GET /status"
+      ],
+      [
+        "The request passes through the tunnel",
+        "Server A wraps the request data in the protocol format and sends it over the established connection. Node B removes the wrapper.",
+        "Outer wrapper on the connection between A and B",
+        "GET /status"
+      ],
+      [
+        "The node delivers the request to the service",
+        "Node B delivers the request to the status app in the office network.",
+        "",
+        "GET /status → LOCAL_IP:8080"
+      ],
+      [
+        "The response returns to the browser",
+        "The app's response passes through node B and server A and reaches the browser.",
+        "Wrapped again between B and A",
+        "200 OK"
+      ]
+    ],
+    "direct": [
+      "A direct request does not reach the office",
+      "The user device outside the office has no route to the private address. The request stops before it reaches the service.",
+      "",
+      "LOCAL_IP:8080"
+    ]
+  },
+  "zh-CN": {
+    "steps": [
+      [
+        "办公室节点建立连接",
+        "节点 B 从办公室内部连接到公网服务器 A。在这种反向模式中，服务器 A 通过这条连接发送后续请求。",
+        "A 和 B 是连接的两端",
+        "B → A"
+      ],
+      [
+        "请求到达公网服务器",
+        "浏览器连接公网地址，服务器 A 收到状态页面的请求。",
+        "",
+        "GET /status"
+      ],
+      [
+        "请求通过隧道",
+        "服务器 A 把请求数据按协议格式封装，并通过已建立的连接发送。节点 B 拆掉封装。",
+        "A 与 B 连接上的外层封装",
+        "GET /status"
+      ],
+      [
+        "节点把请求送达服务",
+        "节点 B 把请求交给办公室网络中的状态应用。",
+        "",
+        "GET /status → LOCAL_IP:8080"
+      ],
+      [
+        "响应返回浏览器",
+        "应用的响应经过节点 B 和服务器 A，到达浏览器。",
+        "在 B 与 A 之间再次封装",
+        "200 OK"
+      ]
+    ],
+    "direct": [
+      "直连请求无法到达办公室",
+      "用户设备在办公室外，无法访问私有地址。请求在到达服务前就停止了。",
+      "",
+      "LOCAL_IP:8080"
+    ]
+  },
+  "ru": {
+    "steps": [
+      [
+        "Узел офиса устанавливает соединение",
+        "Узел B изнутри офиса подключается к публичному серверу A. В этом обратном шаблоне сервер A отправляет следующие запросы по этому же соединению.",
+        "A и B — две стороны соединения",
+        "B → A"
+      ],
+      [
+        "Запрос приходит на публичный сервер",
+        "Браузер подключается к публичному адресу, и сервер A получает запрос страницы состояния.",
+        "",
+        "GET /status"
+      ],
+      [
+        "Запрос проходит через туннель",
+        "Сервер A упаковывает данные запроса в формате протокола и отправляет их по установленному соединению. Узел B снимает оболочку.",
+        "Внешняя оболочка на соединении A и B",
+        "GET /status"
+      ],
+      [
+        "Узел доставляет запрос сервису",
+        "Узел B передаёт запрос программе состояния в сети офиса.",
+        "",
+        "GET /status → LOCAL_IP:8080"
+      ],
+      [
+        "Ответ возвращается браузеру",
+        "Ответ программы проходит через узел B и сервер A и доходит до браузера.",
+        "Повторная упаковка между B и A",
+        "200 OK"
+      ]
+    ],
+    "direct": [
+      "Прямой запрос не доходит до офиса",
+      "Устройство пользователя вне офиса не имеет пути к частному адресу. Запрос останавливается до сервиса.",
+      "",
+      "LOCAL_IP:8080"
+    ]
+  },
+  "ar": {
+    "steps": [
+      [
+        "عقدة المكتب تنشئ الاتصال",
+        "تتصل العقدة B من داخل المكتب بالخادم العام A. في هذا النمط العكسي، يرسل الخادم A الطلبات اللاحقة عبر هذا الاتصال نفسه.",
+        "A وB طرفا الاتصال",
+        "B → A"
+      ],
+      [
+        "يصل الطلب إلى الخادم العام",
+        "يتصل المتصفح بالعنوان العام، ويستقبل الخادم A طلب صفحة الحالة.",
+        "",
+        "GET /status"
+      ],
+      [
+        "يمرّ الطلب عبر النفق",
+        "يغلّف الخادم A بيانات الطلب بصيغة البروتوكول ويرسلها عبر الاتصال القائم. وتنزع العقدة B الغلاف.",
+        "الغلاف الخارجي على اتصال A وB",
+        "GET /status"
+      ],
+      [
+        "العقدة تسلّم الطلب إلى الخدمة",
+        "تسلّم العقدة B الطلب إلى برنامج الحالة في شبكة المكتب.",
+        "",
+        "GET /status → LOCAL_IP:8080"
+      ],
+      [
+        "تعود الاستجابة إلى المتصفح",
+        "تمرّ استجابة البرنامج عبر العقدة B والخادم A وتصل إلى المتصفح.",
+        "إعادة التغليف بين B وA",
+        "200 OK"
+      ]
+    ],
+    "direct": [
+      "الطلب المباشر لا يصل إلى المكتب",
+      "جهاز المستخدم خارج المكتب ليس له مسار إلى العنوان الخاص. يتوقف الطلب قبل الوصول إلى الخدمة.",
+      "",
+      "LOCAL_IP:8080"
+    ]
+  },
+  "tr": {
+    "steps": [
+      [
+        "Ofis düğümü bağlantıyı kurar",
+        "B düğümü ofisin içinden genel sunucu A’ya bağlanır. Bu ters düzende sonraki istekleri sunucu A aynı bağlantı üzerinden gönderir.",
+        "A ve B bağlantının iki ucu",
+        "B → A"
+      ],
+      [
+        "İstek genel sunucuya ulaşır",
+        "Tarayıcı genel adrese bağlanır ve sunucu A durum sayfasının isteğini alır.",
+        "",
+        "GET /status"
+      ],
+      [
+        "İstek tünelden geçer",
+        "Sunucu A istek verisini protokol biçiminde paketler ve kurulu bağlantı üzerinden gönderir. B düğümü sarmalı kaldırır.",
+        "A ve B bağlantısındaki dış sarmal",
+        "GET /status"
+      ],
+      [
+        "Düğüm isteği hizmete ulaştırır",
+        "B düğümü isteği ofis ağındaki durum uygulamasına teslim eder.",
+        "",
+        "GET /status → LOCAL_IP:8080"
+      ],
+      [
+        "Yanıt tarayıcıya döner",
+        "Uygulamanın yanıtı B düğümünden ve sunucu A’dan geçer ve tarayıcıya ulaşır.",
+        "B ile A arasında yeniden paketleme",
+        "200 OK"
+      ]
+    ],
+    "direct": [
+      "Doğrudan istek ofise ulaşmaz",
+      "Kullanıcı cihazının ofis dışından özel adrese rotası yoktur. İstek hizmete ulaşmadan durur.",
+      "",
+      "LOCAL_IP:8080"
+    ]
+  },
+  "es": {
+    "steps": [
+      [
+        "El nodo de la oficina establece la conexión",
+        "El nodo B se conecta desde dentro de la oficina al servidor público A. En este patrón inverso, el servidor A envía las solicitudes siguientes por esta misma conexión.",
+        "A y B son los dos extremos de la conexión",
+        "B → A"
+      ],
+      [
+        "La solicitud llega al servidor público",
+        "El navegador se conecta a la dirección pública y el servidor A recibe la solicitud de la página de estado.",
+        "",
+        "GET /status"
+      ],
+      [
+        "La solicitud atraviesa el túnel",
+        "El servidor A empaqueta los datos de la solicitud en el protocolo y los envía por la conexión establecida. El nodo B quita la envoltura.",
+        "Envoltorio exterior sobre la conexión A y B",
+        "GET /status"
+      ],
+      [
+        "El nodo entrega la solicitud al servicio",
+        "El nodo B entrega la solicitud a la aplicación de estado en la red de la oficina.",
+        "",
+        "GET /status → LOCAL_IP:8080"
+      ],
+      [
+        "La respuesta vuelve al navegador",
+        "La respuesta de la aplicación pasa por el nodo B y el servidor A y llega al navegador.",
+        "Empaquetado de nuevo entre B y A",
+        "200 OK"
+      ]
+    ],
+    "direct": [
+      "La solicitud directa no llega a la oficina",
+      "El dispositivo del usuario, fuera de la oficina, no tiene ruta a la dirección privada. La solicitud se detiene antes de llegar al servicio.",
+      "",
+      "LOCAL_IP:8080"
+    ]
+  }
+}

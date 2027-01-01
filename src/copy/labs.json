@@ -1,0 +1,982 @@
+{
+  "root": {
+    "ui": {
+      "hint": "برای چرخاندن بکشید",
+      "reset": "زاویه‌ی اولیه",
+      "user": "کاربر {n}",
+      "foreign": "سرور خارج",
+      "middle": "سرور میانی",
+      "app": "برنامه",
+      "tunnel": "تانل {n}",
+      "cut": "قطع تانل {n}",
+      "fix": "وصل تانل {n}",
+      "ok": "سالم",
+      "down": "قطع",
+      "current": "مسیر فعلی",
+      "miss": "بی‌جواب: {n} از ۳",
+      "heal": "جواب درست: {n} از ۲",
+      "fast": "زمان در این مدل تندتر می‌گذرد",
+      "fallback": "مرورگر این دستگاه مدل سه‌بعدی را نشان نمی‌دهد. همه‌ی توضیح در متن صفحه هست."
+    },
+    "failover": {
+      "title": "مسیر پشتیبان را امتحان کنید",
+      "label": "مدل سه‌بعدی: کاربرها، سرور ایران و دو تانل به فنلاند و آلمان",
+      "tip": "روی خود تانل هم می‌شود زد",
+      "say": {
+        "calm": [
+          "کاربرها از تانل ۱ رد می‌شوند",
+          "تانل ۲ روشن و منتظر است. تانل ۱ را قطع کنید تا ببینید چه می‌شود."
+        ],
+        "miss": [
+          "نود جواب نمی‌گیرد",
+          "نود سرور ایران هر ۵ ثانیه تانل را می‌سنجد. بعد از ۳ پیام بی‌جواب، تانل «قطع» حساب می‌شود."
+        ],
+        "moved": [
+          "کاربرها روی تانل ۲ رفتند",
+          "حدود ۱۵ ثانیه بعد از قطعی، نود سرویس را خودش جابه‌جا کرد. اگر پنل خاموش باشد هم همین اتفاق می‌افتد."
+        ],
+        "heal": [
+          "تانل ۱ دوباره سالم است",
+          "نود ۵ دقیقه صبر می‌کند تا از سالم ماندن تانل اصلی مطمئن شود."
+        ],
+        "back": [
+          "سرویس به تانل ۱ برگشت",
+          "تانل اصلی ۵ دقیقه سالم ماند. تانل ۲ دوباره منتظر است."
+        ],
+        "spare": [
+          "تانل پشتیبان قطع است",
+          "کاربرها روی تانل ۱ هستند و چیزی حس نمی‌کنند. ولی اگر تانل ۱ هم قطع شود، جایی برای رفتن نیست."
+        ],
+        "none": [
+          "هیچ تانلی سالم نیست",
+          "نود سرویس را به تانل ناسالم نمی‌برد. سرویس همان‌جا می‌ماند تا یکی از تانل‌ها سالم شود."
+        ]
+      }
+    },
+    "balance": {
+      "title": "سه روش پخش بار",
+      "label": "مدل سه‌بعدی: سه کاربر، سرور ایران و سه تانل",
+      "modes": {
+        "turn": "نوبتی",
+        "fast": "کم‌ترین تأخیر",
+        "sticky": "ثابت برای هر IP"
+      },
+      "say": {
+        "turn": [
+          "هر اتصال تازه، تانل بعدی",
+          "اتصال اول به تانل ۱ می‌رود، دومی به ۲، سومی به ۳ و چهارمی دوباره به ۱."
+        ],
+        "fast": [
+          "همه به سریع‌ترین تانل",
+          "اتصال‌های تازه به تانلی می‌روند که زودتر جواب می‌دهد. بقیه منتظر می‌مانند."
+        ],
+        "sticky": [
+          "هر کاربر، یک تانل ثابت",
+          "همه‌ی اتصال‌های یک IP از یک تانل می‌روند. رنگ بسته‌ها کاربرها را از هم جدا می‌کند."
+        ],
+        "down": [
+          "تانل قطع‌شده کنار رفت",
+          "اتصال‌های تازه فقط بین تانل‌های سالم پخش می‌شوند."
+        ]
+      }
+    },
+    "chain": {
+      "title": "مستقیم یا زنجیره",
+      "label": "مدل سه‌بعدی: مسیر سرور ایران تا سرور خارج، مستقیم و از راه سرور میانی",
+      "modes": {
+        "direct": "مسیر مستقیم",
+        "chain": "زنجیره"
+      },
+      "say": {
+        "direct": [
+          "مسیر مستقیم کند یا ناپایدار است",
+          "بعضی بسته‌ها در راه می‌مانند، با این‌که هر دو سرور به یک سرور سوم مسیر خوبی دارند."
+        ],
+        "chain": [
+          "دو گام پشت سر هم",
+          "گام اول از سرور ایران به سرور میانی است و گام دوم از آن‌جا به سرور خارج. هر گام موتور خودش را دارد."
+        ]
+      }
+    },
+    "finder": {
+      "title": "تانل‌یاب چطور انتخاب می‌کند؟",
+      "label": "مدل سه‌بعدی: چهار روش انتقال بین سرور ایران و سرور خارج",
+      "start": "شروع تست",
+      "again": "تست دوباره",
+      "score": "امتیاز {n}",
+      "closed": "بسته است",
+      "say": {
+        "idle": [
+          "چهار راه بین همین دو سرور",
+          "هنوز معلوم نیست کدام یکی روی این مسیر کار می‌کند."
+        ],
+        "run": [
+          "همه‌ی راه‌ها امتحان می‌شوند",
+          "تانل‌یاب از هر راه بسته می‌فرستد و سرعت و تأخیرش را اندازه می‌گیرد."
+        ],
+        "done": [
+          "بهترین راه پیدا شد",
+          "یک راه بسته بود و سه راه کار کرد. راهی که بیشترین امتیاز را گرفت آماده‌ی اضافه شدن به سرویس است. عددها نمونه‌اند."
+        ]
+      }
+    },
+    "forward": {
+      "title": "فوروارد یا تانل؟",
+      "label": "مدل سه‌بعدی: بسته‌ی کاربر از سرور ایران به آدرس مقصد می‌رود",
+      "modes": {
+        "forward": "فوروارد پورت",
+        "tunnel": "تانل"
+      },
+      "say": {
+        "forward": [
+          "نامه همان‌طور که هست می‌رود",
+          "سرور ایران بسته را بی‌تغییر به آدرس مقصد می‌فرستد. فقط همین یک سرور نود لازم دارد."
+        ],
+        "tunnel": [
+          "نامه داخل پاکت دیگری می‌رود",
+          "بسته روی سرور ایران داخل اتصال تانل قرار می‌گیرد و روی سرور خارج باز می‌شود. هر دو سرور نود لازم دارند."
+        ]
+      }
+    }
+  },
+  "en": {
+    "ui": {
+      "hint": "Drag to rotate",
+      "reset": "Initial angle",
+      "user": "User {n}",
+      "foreign": "Foreign server",
+      "middle": "Middle server",
+      "app": "App",
+      "tunnel": "Tunnel {n}",
+      "cut": "Cut tunnel {n}",
+      "fix": "Restore tunnel {n}",
+      "ok": "Healthy",
+      "down": "Disconnected",
+      "current": "Current route",
+      "miss": "No answer: {n} of 3",
+      "heal": "Correct answers: {n} of 2",
+      "fast": "Time runs faster in this model",
+      "fallback": "This browser cannot show the 3D model. The text on this page explains everything."
+    },
+    "failover": {
+      "title": "Try the backup route",
+      "label": "3D model: users, the Iran server and two tunnels to Finland and Germany",
+      "tip": "You can click a tunnel too",
+      "say": {
+        "calm": [
+          "Users go through tunnel 1",
+          "Tunnel 2 is on and waiting. Cut tunnel 1 to see what happens."
+        ],
+        "miss": [
+          "The node gets no answer",
+          "The Iran server’s node checks the tunnel every 5 seconds. After 3 unanswered messages, the tunnel counts as “Disconnected”."
+        ],
+        "moved": [
+          "Users moved to tunnel 2",
+          "About 15 seconds after the failure, the node moved the service itself. This happens even if the panel is off."
+        ],
+        "heal": [
+          "Tunnel 1 is healthy again",
+          "The node waits 5 minutes to be sure the main tunnel stays healthy."
+        ],
+        "back": [
+          "The service returned to tunnel 1",
+          "The main tunnel stayed healthy for 5 minutes. Tunnel 2 is waiting again."
+        ],
+        "spare": [
+          "The backup tunnel is down",
+          "Users are on tunnel 1 and notice nothing. But if tunnel 1 fails too, there is nowhere to go."
+        ],
+        "none": [
+          "No tunnel is healthy",
+          "The node never moves the service to an unhealthy tunnel. The service stays where it is until one of the tunnels is healthy."
+        ]
+      }
+    },
+    "balance": {
+      "title": "Three load balancing methods",
+      "label": "3D model: three users, the Iran server and three tunnels",
+      "modes": {
+        "turn": "Round robin",
+        "fast": "Lowest latency",
+        "sticky": "Fixed per IP"
+      },
+      "say": {
+        "turn": [
+          "Each new connection, the next tunnel",
+          "The first connection goes to tunnel 1, the second to 2, the third to 3 and the fourth back to 1."
+        ],
+        "fast": [
+          "Everyone to the fastest tunnel",
+          "New connections go to the tunnel that answers first. The others wait."
+        ],
+        "sticky": [
+          "Each user, one fixed tunnel",
+          "All connections of one IP go through one tunnel. The packet colors tell the users apart."
+        ],
+        "down": [
+          "The failed tunnel was set aside",
+          "New connections are spread only across the healthy tunnels."
+        ]
+      }
+    },
+    "chain": {
+      "title": "Direct or a chain",
+      "label": "3D model: the path from the Iran server to the foreign server, direct and through a middle server",
+      "modes": {
+        "direct": "Direct path",
+        "chain": "Chain"
+      },
+      "say": {
+        "direct": [
+          "The direct path is slow or unstable",
+          "Some packets are lost on the way, although both servers have a good path to a third server."
+        ],
+        "chain": [
+          "Two hops in a row",
+          "The first hop goes from the Iran server to the middle server, the second from there to the foreign server. Each hop has its own engine."
+        ]
+      }
+    },
+    "finder": {
+      "title": "How does Tunnel Finder choose?",
+      "label": "3D model: four transport methods between the Iran server and the foreign server",
+      "start": "Start test",
+      "again": "Run test again",
+      "score": "Score {n}",
+      "closed": "Closed",
+      "say": {
+        "idle": [
+          "Four ways between the same two servers",
+          "It is not yet clear which one works on this path."
+        ],
+        "run": [
+          "Every way is being tested",
+          "Tunnel Finder sends packets through each way and measures its speed and latency."
+        ],
+        "done": [
+          "The best way was found",
+          "One way was closed and three worked. The one with the highest score is ready to be added to a service. The numbers are examples."
+        ]
+      }
+    },
+    "forward": {
+      "title": "Forwarding or a tunnel?",
+      "label": "3D model: the user’s packet goes from the Iran server to the target address",
+      "modes": {
+        "forward": "Port forwarding",
+        "tunnel": "Tunnel"
+      },
+      "say": {
+        "forward": [
+          "The letter goes as it is",
+          "The Iran server sends the packet to the target address unchanged. Only this one server needs a node."
+        ],
+        "tunnel": [
+          "The letter goes inside another envelope",
+          "On the Iran server the packet is put inside the tunnel connection, and on the foreign server it is taken out. Both servers need a node."
+        ]
+      }
+    }
+  },
+  "zh-cn": {
+    "ui": {
+      "hint": "拖动以旋转",
+      "reset": "初始角度",
+      "user": "用户 {n}",
+      "foreign": "国外服务器",
+      "middle": "中转服务器",
+      "app": "应用",
+      "tunnel": "隧道 {n}",
+      "cut": "断开隧道 {n}",
+      "fix": "恢复隧道 {n}",
+      "ok": "正常",
+      "down": "已断开",
+      "current": "当前路由",
+      "miss": "无回应：{n}/3",
+      "heal": "正确回应：{n}/2",
+      "fast": "此模型中的时间过得更快",
+      "fallback": "此浏览器无法显示 3D 模型。页面文字已包含全部说明。"
+    },
+    "failover": {
+      "title": "试试备用线路",
+      "label": "3D 模型：用户、伊朗服务器以及通往芬兰和德国的两条隧道",
+      "tip": "也可以直接点击隧道",
+      "say": {
+        "calm": [
+          "用户走隧道 1",
+          "隧道 2 已开启并待命。断开隧道 1，看看会发生什么。"
+        ],
+        "miss": [
+          "节点没有收到回应",
+          "伊朗服务器的节点每 5 秒检查一次隧道。连续 3 条消息没有回应后，隧道就算“已断开”。"
+        ],
+        "moved": [
+          "用户已切到隧道 2",
+          "中断约 15 秒后，节点自己切换了服务。即使面板关闭也是如此。"
+        ],
+        "heal": [
+          "隧道 1 恢复正常",
+          "节点会等待 5 分钟，确认主隧道保持正常。"
+        ],
+        "back": [
+          "服务已切回隧道 1",
+          "主隧道保持正常 5 分钟。隧道 2 重新待命。"
+        ],
+        "spare": [
+          "备用隧道已断开",
+          "用户在隧道 1 上，没有任何感觉。但如果隧道 1 也中断，就无处可去了。"
+        ],
+        "none": [
+          "没有正常的隧道",
+          "节点绝不会把服务切到不正常的隧道。服务会留在原处，直到有一条隧道恢复正常。"
+        ]
+      }
+    },
+    "balance": {
+      "title": "三种负载均衡方式",
+      "label": "3D 模型：三个用户、伊朗服务器和三条隧道",
+      "modes": {
+        "turn": "轮询",
+        "fast": "最低延迟",
+        "sticky": "按 IP 固定"
+      },
+      "say": {
+        "turn": [
+          "每个新连接走下一条隧道",
+          "第一个连接走隧道 1，第二个走 2，第三个走 3，第四个又回到 1。"
+        ],
+        "fast": [
+          "都走最快的隧道",
+          "新连接走回应最快的那条隧道，其余隧道待命。"
+        ],
+        "sticky": [
+          "每个用户固定一条隧道",
+          "同一 IP 的所有连接都走同一条隧道。数据包的颜色用来区分用户。"
+        ],
+        "down": [
+          "中断的隧道已移出",
+          "新连接只分配到正常的隧道。"
+        ]
+      }
+    },
+    "chain": {
+      "title": "直连还是隧道链",
+      "label": "3D 模型：从伊朗服务器到国外服务器的直连线路和经中转服务器的线路",
+      "modes": {
+        "direct": "直连线路",
+        "chain": "隧道链"
+      },
+      "say": {
+        "direct": [
+          "直连线路慢或不稳定",
+          "有些数据包在途中丢失，尽管两台服务器到第三台服务器的线路都很好。"
+        ],
+        "chain": [
+          "连续两段",
+          "第一段从伊朗服务器到中转服务器，第二段从那里到国外服务器。每一段都有自己的引擎。"
+        ]
+      }
+    },
+    "finder": {
+      "title": "隧道查找如何选择？",
+      "label": "3D 模型：伊朗服务器与国外服务器之间的四种传输方式",
+      "start": "开始测试",
+      "again": "重新测试",
+      "score": "评分 {n}",
+      "closed": "不通",
+      "say": {
+        "idle": [
+          "同样两台服务器之间的四条路",
+          "还不知道哪一条在这条线路上可用。"
+        ],
+        "run": [
+          "正在测试每一条路",
+          "隧道查找通过每条路发送数据包，并测量速度和延迟。"
+        ],
+        "done": [
+          "找到了最好的路",
+          "一条不通，三条可用。评分最高的那条可以添加到服务中。数字仅为示例。"
+        ]
+      }
+    },
+    "forward": {
+      "title": "端口转发还是隧道？",
+      "label": "3D 模型：用户的数据包从伊朗服务器发往目标地址",
+      "modes": {
+        "forward": "端口转发",
+        "tunnel": "隧道"
+      },
+      "say": {
+        "forward": [
+          "信件原样送出",
+          "伊朗服务器把数据包原样发到目标地址。只有这一台服务器需要节点。"
+        ],
+        "tunnel": [
+          "信件装在另一个信封里",
+          "数据包在伊朗服务器上装进隧道连接，在国外服务器上取出。两台服务器都需要节点。"
+        ]
+      }
+    }
+  },
+  "ru": {
+    "ui": {
+      "hint": "Потяните, чтобы повернуть",
+      "reset": "Исходный угол",
+      "user": "Пользователь {n}",
+      "foreign": "Зарубежный сервер",
+      "middle": "Промежуточный сервер",
+      "app": "Программа",
+      "tunnel": "Туннель {n}",
+      "cut": "Оборвать туннель {n}",
+      "fix": "Восстановить туннель {n}",
+      "ok": "Исправно",
+      "down": "Связь прервана",
+      "current": "Текущий маршрут",
+      "miss": "Нет ответа: {n} из 3",
+      "heal": "Верных ответов: {n} из 2",
+      "fast": "Время в этой модели идёт быстрее",
+      "fallback": "Этот браузер не может показать 3D-модель. Всё объяснение есть в тексте страницы."
+    },
+    "failover": {
+      "title": "Проверьте резервный маршрут",
+      "label": "3D-модель: пользователи, иранский сервер и два туннеля в Финляндию и Германию",
+      "tip": "Можно нажать и на сам туннель",
+      "say": {
+        "calm": [
+          "Пользователи идут через туннель 1",
+          "Туннель 2 включён и ждёт. Оборвите туннель 1 и посмотрите, что произойдёт."
+        ],
+        "miss": [
+          "Узел не получает ответа",
+          "Узел иранского сервера проверяет туннель каждые 5 секунд. После 3 сообщений без ответа туннель считается «Связь прервана»."
+        ],
+        "moved": [
+          "Пользователи перешли на туннель 2",
+          "Примерно через 15 секунд после сбоя узел сам перевёл сервис. Так происходит, даже если панель выключена."
+        ],
+        "heal": [
+          "Туннель 1 снова исправен",
+          "Узел ждёт 5 минут, чтобы убедиться, что основной туннель остаётся исправным."
+        ],
+        "back": [
+          "Сервис вернулся на туннель 1",
+          "Основной туннель был исправен 5 минут. Туннель 2 снова ждёт."
+        ],
+        "spare": [
+          "Резервный туннель оборван",
+          "Пользователи на туннеле 1 и ничего не замечают. Но если оборвётся и туннель 1, переходить будет некуда."
+        ],
+        "none": [
+          "Исправных туннелей нет",
+          "Узел никогда не переводит сервис на неисправный туннель. Сервис остаётся на месте, пока один из туннелей не станет исправным."
+        ]
+      }
+    },
+    "balance": {
+      "title": "Три способа балансировки",
+      "label": "3D-модель: три пользователя, иранский сервер и три туннеля",
+      "modes": {
+        "turn": "По кругу",
+        "fast": "Минимальная задержка",
+        "sticky": "Привязка по IP"
+      },
+      "say": {
+        "turn": [
+          "Каждое новое подключение — в следующий туннель",
+          "Первое подключение идёт в туннель 1, второе — в 2, третье — в 3, четвёртое — снова в 1."
+        ],
+        "fast": [
+          "Все в самый быстрый туннель",
+          "Новые подключения идут в туннель, который отвечает первым. Остальные ждут."
+        ],
+        "sticky": [
+          "У каждого пользователя свой туннель",
+          "Все подключения одного IP идут через один туннель. Цвет пакетов показывает, чьи они."
+        ],
+        "down": [
+          "Оборванный туннель исключён",
+          "Новые подключения распределяются только по исправным туннелям."
+        ]
+      }
+    },
+    "chain": {
+      "title": "Напрямую или цепочкой",
+      "label": "3D-модель: путь от иранского сервера к зарубежному напрямую и через промежуточный сервер",
+      "modes": {
+        "direct": "Прямой путь",
+        "chain": "Цепочка"
+      },
+      "say": {
+        "direct": [
+          "Прямой путь медленный или нестабильный",
+          "Часть пакетов теряется в пути, хотя у обоих серверов хороший путь к третьему серверу."
+        ],
+        "chain": [
+          "Два участка подряд",
+          "Первый участок идёт от иранского сервера к промежуточному, второй — оттуда к зарубежному. У каждого участка свой движок."
+        ]
+      }
+    },
+    "finder": {
+      "title": "Как выбирает поиск туннелей?",
+      "label": "3D-модель: четыре способа передачи между иранским и зарубежным сервером",
+      "start": "Начать тест",
+      "again": "Повторить тест",
+      "score": "Оценка {n}",
+      "closed": "Закрыт",
+      "say": {
+        "idle": [
+          "Четыре пути между теми же двумя серверами",
+          "Пока неизвестно, какой из них работает на этом маршруте."
+        ],
+        "run": [
+          "Проверяются все пути",
+          "Поиск туннелей отправляет пакеты по каждому пути и измеряет скорость и задержку."
+        ],
+        "done": [
+          "Лучший путь найден",
+          "Один путь был закрыт, три сработали. Путь с наивысшей оценкой можно добавить в сервис. Числа приведены для примера."
+        ]
+      }
+    },
+    "forward": {
+      "title": "Проброс или туннель?",
+      "label": "3D-модель: пакет пользователя идёт с иранского сервера на целевой адрес",
+      "modes": {
+        "forward": "Проброс портов",
+        "tunnel": "Туннель"
+      },
+      "say": {
+        "forward": [
+          "Письмо идёт как есть",
+          "Иранский сервер отправляет пакет на целевой адрес без изменений. Узел нужен только на этом сервере."
+        ],
+        "tunnel": [
+          "Письмо идёт в другом конверте",
+          "На иранском сервере пакет помещается в соединение туннеля, а на зарубежном извлекается. Узел нужен на обоих серверах."
+        ]
+      }
+    }
+  },
+  "tr": {
+    "ui": {
+      "hint": "Döndürmek için sürükleyin",
+      "reset": "İlk açı",
+      "user": "Kullanıcı {n}",
+      "foreign": "Yurt dışı sunucusu",
+      "middle": "Ara sunucu",
+      "app": "Uygulama",
+      "tunnel": "Tünel {n}",
+      "cut": "Tünel {n} bağlantısını kes",
+      "fix": "Tünel {n} bağlantısını geri getir",
+      "ok": "Sağlıklı",
+      "down": "Bağlantı kesildi",
+      "current": "Geçerli rota",
+      "miss": "Yanıt yok: {n}/3",
+      "heal": "Doğru yanıt: {n}/2",
+      "fast": "Bu modelde zaman daha hızlı akar",
+      "fallback": "Bu tarayıcı 3B modeli gösteremiyor. Sayfadaki metin her şeyi açıklıyor."
+    },
+    "failover": {
+      "title": "Yedek yolu deneyin",
+      "label": "3B model: kullanıcılar, İran sunucusu ve Finlandiya ile Almanya’ya giden iki tünel",
+      "tip": "Tünelin kendisine de tıklanabilir",
+      "say": {
+        "calm": [
+          "Kullanıcılar tünel 1’den geçiyor",
+          "Tünel 2 açık ve bekliyor. Ne olacağını görmek için tünel 1’i kesin."
+        ],
+        "miss": [
+          "Düğüm yanıt alamıyor",
+          "İran sunucusunun düğümü tüneli her 5 saniyede bir ölçer. Yanıtsız 3 mesajdan sonra tünel “Bağlantı kesildi” sayılır."
+        ],
+        "moved": [
+          "Kullanıcılar tünel 2’ye geçti",
+          "Kesintiden yaklaşık 15 saniye sonra düğüm hizmeti kendisi taşıdı. Panel kapalı olsa da böyle olur."
+        ],
+        "heal": [
+          "Tünel 1 yeniden sağlıklı",
+          "Düğüm, ana tünelin sağlıklı kaldığından emin olmak için 5 dakika bekler."
+        ],
+        "back": [
+          "Hizmet tünel 1’e döndü",
+          "Ana tünel 5 dakika sağlıklı kaldı. Tünel 2 yeniden bekliyor."
+        ],
+        "spare": [
+          "Yedek tünel kesik",
+          "Kullanıcılar tünel 1’de ve bir şey fark etmiyor. Ama tünel 1 de kesilirse gidecek yer yok."
+        ],
+        "none": [
+          "Sağlıklı tünel yok",
+          "Düğüm hizmeti sağlıksız bir tünele asla taşımaz. Tünellerden biri sağlıklı olana kadar hizmet olduğu yerde kalır."
+        ]
+      }
+    },
+    "balance": {
+      "title": "Üç yük dengeleme yöntemi",
+      "label": "3B model: üç kullanıcı, İran sunucusu ve üç tünel",
+      "modes": {
+        "turn": "Dönüşümlü",
+        "fast": "En düşük gecikme",
+        "sticky": "IP’ye göre sabit"
+      },
+      "say": {
+        "turn": [
+          "Her yeni bağlantı sıradaki tünele",
+          "İlk bağlantı tünel 1’e, ikincisi 2’ye, üçüncüsü 3’e, dördüncüsü yeniden 1’e gider."
+        ],
+        "fast": [
+          "Herkes en hızlı tünele",
+          "Yeni bağlantılar en önce yanıt veren tünele gider. Diğerleri bekler."
+        ],
+        "sticky": [
+          "Her kullanıcıya tek sabit tünel",
+          "Bir IP’nin tüm bağlantıları tek tünelden geçer. Paket renkleri kullanıcıları ayırt eder."
+        ],
+        "down": [
+          "Kesilen tünel ayrıldı",
+          "Yeni bağlantılar yalnızca sağlıklı tünellere dağıtılır."
+        ]
+      }
+    },
+    "chain": {
+      "title": "Doğrudan mı, zincir mi",
+      "label": "3B model: İran sunucusundan yurt dışı sunucusuna doğrudan ve ara sunucu üzerinden giden yol",
+      "modes": {
+        "direct": "Doğrudan yol",
+        "chain": "Zincir"
+      },
+      "say": {
+        "direct": [
+          "Doğrudan yol yavaş ya da kararsız",
+          "Her iki sunucunun da üçüncü bir sunucuya iyi bir yolu olmasına rağmen bazı paketler yolda kayboluyor."
+        ],
+        "chain": [
+          "Art arda iki adım",
+          "İlk adım İran sunucusundan ara sunucuya, ikincisi oradan yurt dışı sunucusuna gider. Her adımın kendi motoru vardır."
+        ]
+      }
+    },
+    "finder": {
+      "title": "Tünel Bulucu nasıl seçer?",
+      "label": "3B model: İran sunucusu ile yurt dışı sunucusu arasında dört taşıma yöntemi",
+      "start": "Testi başlat",
+      "again": "Testi yeniden çalıştır",
+      "score": "Puan {n}",
+      "closed": "Kapalı",
+      "say": {
+        "idle": [
+          "Aynı iki sunucu arasında dört yol",
+          "Bu rotada hangisinin çalıştığı henüz belli değil."
+        ],
+        "run": [
+          "Bütün yollar deneniyor",
+          "Tünel Bulucu her yoldan paket gönderir, hızını ve gecikmesini ölçer."
+        ],
+        "done": [
+          "En iyi yol bulundu",
+          "Bir yol kapalıydı, üçü çalıştı. En yüksek puanı alan yol bir hizmete eklenmeye hazır. Sayılar örnektir."
+        ]
+      }
+    },
+    "forward": {
+      "title": "Yönlendirme mi, tünel mi?",
+      "label": "3B model: kullanıcının paketi İran sunucusundan hedef adrese gider",
+      "modes": {
+        "forward": "Port yönlendirme",
+        "tunnel": "Tünel"
+      },
+      "say": {
+        "forward": [
+          "Mektup olduğu gibi gider",
+          "İran sunucusu paketi hedef adrese değiştirmeden gönderir. Yalnızca bu sunucuda düğüm gerekir."
+        ],
+        "tunnel": [
+          "Mektup başka bir zarfın içinde gider",
+          "Paket İran sunucusunda tünel bağlantısının içine konur, yurt dışı sunucusunda çıkarılır. İki sunucuda da düğüm gerekir."
+        ]
+      }
+    }
+  },
+  "es": {
+    "ui": {
+      "hint": "Arrastra para girar",
+      "reset": "Ángulo inicial",
+      "user": "Usuario {n}",
+      "foreign": "Servidor exterior",
+      "middle": "Servidor intermedio",
+      "app": "Aplicación",
+      "tunnel": "Túnel {n}",
+      "cut": "Cortar el túnel {n}",
+      "fix": "Restaurar el túnel {n}",
+      "ok": "Operativo",
+      "down": "Desconectado",
+      "current": "Ruta actual",
+      "miss": "Sin respuesta: {n} de 3",
+      "heal": "Respuestas correctas: {n} de 2",
+      "fast": "En este modelo el tiempo va más rápido",
+      "fallback": "Este navegador no puede mostrar el modelo 3D. El texto de la página lo explica todo."
+    },
+    "failover": {
+      "title": "Prueba la ruta de respaldo",
+      "label": "Modelo 3D: usuarios, el servidor de Irán y dos túneles a Finlandia y Alemania",
+      "tip": "También puedes pulsar el túnel",
+      "say": {
+        "calm": [
+          "Los usuarios pasan por el túnel 1",
+          "El túnel 2 está encendido y en espera. Corta el túnel 1 para ver qué ocurre."
+        ],
+        "miss": [
+          "El nodo no recibe respuesta",
+          "El nodo del servidor de Irán comprueba el túnel cada 5 segundos. Tras 3 mensajes sin respuesta, el túnel cuenta como «Desconectado»."
+        ],
+        "moved": [
+          "Los usuarios pasaron al túnel 2",
+          "Unos 15 segundos después de la caída, el nodo movió el servicio por sí mismo. Ocurre aunque el panel esté apagado."
+        ],
+        "heal": [
+          "El túnel 1 vuelve a estar operativo",
+          "El nodo espera 5 minutos para asegurarse de que el túnel principal sigue operativo."
+        ],
+        "back": [
+          "El servicio volvió al túnel 1",
+          "El túnel principal estuvo operativo 5 minutos. El túnel 2 vuelve a esperar."
+        ],
+        "spare": [
+          "El túnel de respaldo está caído",
+          "Los usuarios están en el túnel 1 y no notan nada. Pero si también cae el túnel 1, no hay a dónde ir."
+        ],
+        "none": [
+          "Ningún túnel está operativo",
+          "El nodo nunca lleva el servicio a un túnel que no esté operativo. El servicio se queda donde está hasta que un túnel se recupere."
+        ]
+      }
+    },
+    "balance": {
+      "title": "Tres métodos de balanceo",
+      "label": "Modelo 3D: tres usuarios, el servidor de Irán y tres túneles",
+      "modes": {
+        "turn": "Por turnos",
+        "fast": "Menor latencia",
+        "sticky": "Fijo por IP"
+      },
+      "say": {
+        "turn": [
+          "Cada conexión nueva, al siguiente túnel",
+          "La primera conexión va al túnel 1, la segunda al 2, la tercera al 3 y la cuarta otra vez al 1."
+        ],
+        "fast": [
+          "Todos al túnel más rápido",
+          "Las conexiones nuevas van al túnel que responde antes. Los demás esperan."
+        ],
+        "sticky": [
+          "Cada usuario, un túnel fijo",
+          "Todas las conexiones de una IP pasan por un solo túnel. El color de los paquetes distingue a los usuarios."
+        ],
+        "down": [
+          "El túnel caído quedó fuera",
+          "Las conexiones nuevas se reparten solo entre los túneles operativos."
+        ]
+      }
+    },
+    "chain": {
+      "title": "Directo o en cadena",
+      "label": "Modelo 3D: la ruta del servidor de Irán al servidor exterior, directa y a través de un servidor intermedio",
+      "modes": {
+        "direct": "Ruta directa",
+        "chain": "Cadena"
+      },
+      "say": {
+        "direct": [
+          "La ruta directa es lenta o inestable",
+          "Algunos paquetes se pierden por el camino, aunque los dos servidores tienen buena ruta a un tercero."
+        ],
+        "chain": [
+          "Dos saltos seguidos",
+          "El primer salto va del servidor de Irán al intermedio y el segundo de ahí al servidor exterior. Cada salto tiene su propio motor."
+        ]
+      }
+    },
+    "finder": {
+      "title": "¿Cómo elige el buscador de túneles?",
+      "label": "Modelo 3D: cuatro métodos de transporte entre el servidor de Irán y el servidor exterior",
+      "start": "Iniciar prueba",
+      "again": "Repetir prueba",
+      "score": "Puntuación {n}",
+      "closed": "Cerrado",
+      "say": {
+        "idle": [
+          "Cuatro caminos entre los mismos dos servidores",
+          "Aún no se sabe cuál funciona en esta ruta."
+        ],
+        "run": [
+          "Se prueban todos los caminos",
+          "El buscador envía paquetes por cada camino y mide su velocidad y su latencia."
+        ],
+        "done": [
+          "Se encontró el mejor camino",
+          "Un camino estaba cerrado y tres funcionaron. El de mayor puntuación está listo para añadirse a un servicio. Los números son de ejemplo."
+        ]
+      }
+    },
+    "forward": {
+      "title": "¿Reenvío o túnel?",
+      "label": "Modelo 3D: el paquete del usuario va del servidor de Irán a la dirección objetivo",
+      "modes": {
+        "forward": "Reenvío de puertos",
+        "tunnel": "Túnel"
+      },
+      "say": {
+        "forward": [
+          "La carta va tal cual",
+          "El servidor de Irán envía el paquete a la dirección objetivo sin cambios. Solo este servidor necesita un nodo."
+        ],
+        "tunnel": [
+          "La carta va dentro de otro sobre",
+          "En el servidor de Irán el paquete se mete en la conexión del túnel y en el servidor exterior se saca. Los dos servidores necesitan un nodo."
+        ]
+      }
+    }
+  },
+  "ar": {
+    "ui": {
+      "hint": "اسحب للتدوير",
+      "reset": "الزاوية الأولى",
+      "user": "المستخدم {n}",
+      "foreign": "الخادم الخارجي",
+      "middle": "خادم وسيط",
+      "app": "البرنامج",
+      "tunnel": "النفق {n}",
+      "cut": "قطع النفق {n}",
+      "fix": "إعادة النفق {n}",
+      "ok": "سليم",
+      "down": "غير متصل",
+      "current": "المسار الحالي",
+      "miss": "بلا جواب: {n} من 3",
+      "heal": "أجوبة صحيحة: {n} من 2",
+      "fast": "يمرّ الوقت أسرع في هذا النموذج",
+      "fallback": "لا يستطيع هذا المتصفح عرض النموذج ثلاثي الأبعاد. نص الصفحة يشرح كل شيء."
+    },
+    "failover": {
+      "title": "جرّب المسار الاحتياطي",
+      "label": "نموذج ثلاثي الأبعاد: المستخدمون وخادم إيران ونفقان إلى فنلندا وألمانيا",
+      "tip": "يمكن النقر على النفق نفسه أيضًا",
+      "say": {
+        "calm": [
+          "يمرّ المستخدمون عبر النفق 1",
+          "النفق 2 يعمل وينتظر. اقطع النفق 1 لترى ما يحدث."
+        ],
+        "miss": [
+          "لا تتلقى العقدة جوابًا",
+          "تفحص عقدة خادم إيران النفق كل 5 ثوانٍ. بعد 3 رسائل بلا جواب يُعدّ النفق «غير متصل»."
+        ],
+        "moved": [
+          "انتقل المستخدمون إلى النفق 2",
+          "بعد نحو 15 ثانية من الانقطاع نقلت العقدة الخدمة بنفسها. يحدث هذا حتى لو كانت اللوحة متوقفة."
+        ],
+        "heal": [
+          "عاد النفق 1 سليمًا",
+          "تنتظر العقدة 5 دقائق لتتأكد من بقاء النفق الرئيسي سليمًا."
+        ],
+        "back": [
+          "عادت الخدمة إلى النفق 1",
+          "بقي النفق الرئيسي سليمًا 5 دقائق. والنفق 2 ينتظر من جديد."
+        ],
+        "spare": [
+          "النفق الاحتياطي منقطع",
+          "المستخدمون على النفق 1 ولا يلاحظون شيئًا. لكن إذا انقطع النفق 1 أيضًا فلا مكان للانتقال إليه."
+        ],
+        "none": [
+          "لا يوجد نفق سليم",
+          "لا تنقل العقدة الخدمة أبدًا إلى نفق غير سليم. تبقى الخدمة في مكانها حتى يعود أحد الأنفاق سليمًا."
+        ]
+      }
+    },
+    "balance": {
+      "title": "ثلاث طرق لموازنة الحمل",
+      "label": "نموذج ثلاثي الأبعاد: ثلاثة مستخدمين وخادم إيران وثلاثة أنفاق",
+      "modes": {
+        "turn": "بالتناوب",
+        "fast": "أقل زمن استجابة",
+        "sticky": "ثابت حسب IP"
+      },
+      "say": {
+        "turn": [
+          "كل اتصال جديد إلى النفق التالي",
+          "يذهب الاتصال الأول إلى النفق 1 والثاني إلى 2 والثالث إلى 3 والرابع إلى 1 من جديد."
+        ],
+        "fast": [
+          "الجميع إلى أسرع نفق",
+          "تذهب الاتصالات الجديدة إلى النفق الذي يجيب أولًا. وتنتظر الأنفاق الأخرى."
+        ],
+        "sticky": [
+          "لكل مستخدم نفق ثابت",
+          "تمرّ جميع اتصالات عنوان IP الواحد عبر نفق واحد. ألوان الحزم تميّز المستخدمين."
+        ],
+        "down": [
+          "استُبعد النفق المنقطع",
+          "تُوزَّع الاتصالات الجديدة على الأنفاق السليمة فقط."
+        ]
+      }
+    },
+    "chain": {
+      "title": "مباشر أم سلسلة",
+      "label": "نموذج ثلاثي الأبعاد: المسار من خادم إيران إلى الخادم الخارجي مباشرة وعبر خادم وسيط",
+      "modes": {
+        "direct": "المسار المباشر",
+        "chain": "سلسلة"
+      },
+      "say": {
+        "direct": [
+          "المسار المباشر بطيء أو غير مستقر",
+          "تضيع بعض الحزم في الطريق، مع أن لدى الخادمين مسارًا جيدًا إلى خادم ثالث."
+        ],
+        "chain": [
+          "قفزتان متتاليتان",
+          "القفزة الأولى من خادم إيران إلى الخادم الوسيط، والثانية من هناك إلى الخادم الخارجي. لكل قفزة محركها."
+        ]
+      }
+    },
+    "finder": {
+      "title": "كيف يختار مكتشف الأنفاق؟",
+      "label": "نموذج ثلاثي الأبعاد: أربع طرق نقل بين خادم إيران والخادم الخارجي",
+      "start": "بدء الاختبار",
+      "again": "إعادة الاختبار",
+      "score": "النتيجة {n}",
+      "closed": "مغلق",
+      "say": {
+        "idle": [
+          "أربعة طرق بين الخادمين نفسيهما",
+          "لا يُعرف بعد أيها يعمل على هذا المسار."
+        ],
+        "run": [
+          "يجري اختبار كل الطرق",
+          "يرسل مكتشف الأنفاق حزمًا عبر كل طريق ويقيس سرعته وزمن استجابته."
+        ],
+        "done": [
+          "عُثر على أفضل طريق",
+          "كان طريق واحد مغلقًا ونجحت ثلاثة. الطريق صاحب أعلى نتيجة جاهز للإضافة إلى خدمة. الأرقام للمثال فقط."
+        ]
+      }
+    },
+    "forward": {
+      "title": "إعادة توجيه أم نفق؟",
+      "label": "نموذج ثلاثي الأبعاد: تذهب حزمة المستخدم من خادم إيران إلى العنوان المستهدف",
+      "modes": {
+        "forward": "إعادة توجيه المنافذ",
+        "tunnel": "نفق"
+      },
+      "say": {
+        "forward": [
+          "تذهب الرسالة كما هي",
+          "يرسل خادم إيران الحزمة إلى العنوان المستهدف دون تغيير. هذا الخادم وحده يحتاج إلى عقدة."
+        ],
+        "tunnel": [
+          "تذهب الرسالة داخل مظروف آخر",
+          "تُوضع الحزمة على خادم إيران داخل اتصال النفق وتُخرَج على الخادم الخارجي. يحتاج كلا الخادمين إلى عقدة."
+        ]
+      }
+    }
+  }
+}

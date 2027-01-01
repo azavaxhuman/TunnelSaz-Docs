@@ -1,0 +1,18 @@
+---
+import NavIcon from './sidebar/NavIcon.astro';
+import { linkIcon, slugOf } from '../sidebar.mjs';
+const { pagination: { prev, next }, locale } = Astro.locals.starlightRoute;
+const links = [
+  prev && { ...prev, rel: 'prev', hint: Astro.locals.t('page.previousLink'), arrow: 'ArrowLeft' },
+  next && { ...next, rel: 'next', hint: Astro.locals.t('page.nextLink'), arrow: 'ArrowRight' },
+].filter((link) => !!link);
+---
+<div class="ts-next print:hidden">
+  {links.map(({ href, rel, label, hint, arrow }) => (
+    <a href={href} rel={rel}>
+      <span class="ts-tile"><NavIcon name={linkIcon(slugOf(href, locale))} class="ts-tile-icon" size={20} draw /></span>
+      <span class="ts-next-text"><small>{hint}</small><strong>{label}</strong></span>
+      <NavIcon name={arrow} class="ts-next-arrow" size={18} />
+    </a>
+  ))}
+</div>

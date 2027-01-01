@@ -1,0 +1,12 @@
+{
+  "search.label": "Buscar en la documentación",
+  "pagefind.search_label": "Buscar en la documentación",
+  "pagefind.clear_search": "Borrar",
+  "pagefind.load_more": "Mostrar más resultados",
+  "pagefind.zero_results": "No se encontraron resultados para «[SEARCH_TERM]»",
+  "pagefind.one_result": "[COUNT] resultado para «[SEARCH_TERM]»",
+  "pagefind.many_results": "[COUNT] resultados para «[SEARCH_TERM]»",
+  "pagefind.alt_search": "No se encontraron resultados para «[SEARCH_TERM]». Mira los resultados de «[DIFFERENT_TERM]»",
+  "pagefind.search_suggestion": "No se encontraron resultados para «[SEARCH_TERM]». Prueba una de las frases sugeridas",
+  "pagefind.searching": "Buscando «[SEARCH_TERM]»…"
+}

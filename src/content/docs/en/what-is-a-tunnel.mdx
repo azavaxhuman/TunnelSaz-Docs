@@ -1,0 +1,43 @@
+---
+title: How does a tunnel work?
+description: See how data travels from one server to another through a tunnel, and what the engine and transport method do along the way.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+This page is for someone who wants to know what happens inside a tunnel. You do not need to read it to work with TunnelSaz. If you have not read [What is TunnelSaz?](../what-is-tunnelsaz/) yet, see that first.
+
+## The tunnel in one sentence
+
+A tunnel is a path between two servers that carries an app's data from the first server to the second. The user sees only the first server and gets the answer from that same server.
+
+Remember the two buildings from the previous page. A guest enters through the door of the first building and reaches the second building through the corridor. The tunnel is that corridor.
+
+## How data passes through the tunnel
+
+In this guide's standard example, users connect to input port `18080` of the Iran server (`IP_IR`) and the app is on target port `8080` of the foreign server (`IP_KHAREJ`).
+
+1. The node on the Iran server takes the user's connection.
+1. The engine packages the data and sends it through the tunnel to the foreign server. Packaging means the user's data is placed inside the tunnel connection, like a letter put inside another envelope.
+1. The engine on the foreign server opens the envelope and delivers the data to the app on port `8080`.
+1. The app's answer comes back the same way.
+
+## 3D model
+
+The model below shows this same path with generic names. “Public server A” stands for the Iran server, “Office node B” stands for the foreign server, and “Private service” stands for the app on port `8080`. Try “Direct access” and “Via tunnel” to see where the data is at each step.
+
+<Lab scene="tunnel" />
+
+In this model, B connects to A first. This is called a reverse tunnel. Then every request that reaches A goes to B over that same connection. The difference between a direct and a reverse tunnel is in [Tunnel types and choosing an engine](../engines/).
+
+## Engine and transport method
+
+An engine is the program that builds the tunnel, such as Rathole or GOST. The transport method is the shape of the traffic between the two servers, for example plain `tcp` or `wss`, which looks like web traffic. Some methods encrypt the data so servers on the way do not see its content, like a letter written in code whose key only the receiver has. Some only carry it. Which engine and method works better on your path depends on the network between the two servers. [Tunnel Finder](../tunnel-finder/) tests this for you.
+
+## If the panel is not reachable
+
+The panel only manages the tunnels. User traffic does not go through the panel; it goes directly between the nodes of the two servers. That is why free-plan tunnels also work without the panel. Paid tunnels are different. They work only while the license's online check is valid, and this check comes through the panel. If the panel cannot reach the license service for 4 days, or a server reboots while the panel is off (meaning it turns off and on again), paid tunnels stay stopped until the connection returns. Details are in [License and online check](../license/#online-check).
+
+## Next step
+
+To create the first tunnel, see [Quick start](../getting-started/).

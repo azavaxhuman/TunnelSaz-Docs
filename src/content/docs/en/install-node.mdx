@@ -1,0 +1,102 @@
+---
+title: Install node and connect to the panel
+description: Install the node on the foreign server with the command the panel creates, and connect it to the panel.
+---
+
+If you do not know what a node is, first read [What is a node?](../what-is-a-node/). With this page you install the node on the foreign server (`IP_KHAREJ`) and connect it to the panel. After that, both servers are seen as “Connected” on the “Servers” page. The panel creates the install command itself, because the connection token for that server is inside it, so the work starts from the panel.
+
+Prerequisite: the foreign server must be Linux with `systemd`, and you must have `root` access to it. `systemd` is the part of Linux that keeps programs on, and Ubuntu and Debian have it.
+
+## First: add the server in the panel
+
+1. On the “Servers” page, click “Add server”.
+1. Set “Server name” to `Foreign server`. This name is just for you and any name can be given. In “IP address or domain”, write your own foreign server's IP, the one this guide calls `IP_KHAREJ`.
+1. Click “Create install command”.
+
+The panel goes to the “Install node” step and shows three tabs in “Install method”. Under the command, “Install command validity” says until when the command works. Do not give this command to anyone, because the connection token for this server to the panel (token) is inside it.
+
+![The “Add server” window in the “Install node” step with the “GitHub”, “Panel command” and “Offline” tabs](../../../assets/shots/en/install-node-command.png)
+
+## One-line online install (recommended)
+
+1. Choose the “GitHub” tab and click “Copy install command”.
+1. Paste and run the command on the foreign server as the `root` user.
+
+:::tip[Where do I paste the command?]
+In a fresh terminal window, enter the foreign server with `ssh root@IP_KHAREJ` (replace `IP_KHAREJ` with your own foreign server's IP). Then paste the copied command and press Enter. In Windows PowerShell you paste with a right click, in a Linux terminal with `Ctrl+Shift+V` and in macOS with `Cmd+V`. Do not run the command in the Iran server's terminal, because the node must be installed on the foreign server.
+:::
+
+The command gets the node file and its signature from TunnelSaz's official release page on GitHub, checks the signature and installs the node. If the signature is not correct, nothing is installed. Now go to [Connect to the panel](#connect-to-the-panel).
+
+## Install with the panel command
+
+This method is for when the foreign server cannot reach GitHub but can reach the panel.
+
+1. Choose the “Panel command” tab and click “Copy install command”.
+1. Paste and run the command on the foreign server as the `root` user.
+
+This command gets the node file from the panel itself and checks it before installing.
+
+## Offline install
+
+This method is for when the foreign server can reach neither GitHub nor the panel.
+
+1. Choose the “Offline” tab. Under “Download from this panel”, download the “node file” and “signature” for the foreign server's architecture. Most servers are `amd64`. If you are not sure, run `uname -m` on the foreign server: `x86_64` means `amd64` and `aarch64` means `arm64`.
+1. Send the two files to the foreign server. Run this command on your own computer, in the folder where the files are. Only replace `IP_KHAREJ` with your own foreign server's IP.
+
+   ```sh
+   scp tunnelsaz-node-* root@IP_KHAREJ:/root/
+   ```
+
+1. Click “Copy install command”.
+1. On the foreign server as the `root` user, first run this and then paste the copied command.
+
+   ```sh
+   cd /root
+   ```
+
+The command checks the file's signature before installing, and if it is not correct, nothing is installed.
+
+## Connect to the panel
+
+1. After the install finishes, in the “Add server” window click “Next”.
+1. Click “Connect”.
+1. On the “Servers” page, check that the foreign server's status is “Connected”.
+
+![The “Servers” page with the Iran server and the foreign server in the “Connected” status](../../../assets/shots/en/install-node-servers.png)
+
+The IPs in this image are examples. In your panel you see your own servers' IPs.
+
+## Advanced
+
+### Node port
+
+The panel talks to the node over the node port. The default value is `28443`. To change it, before “Create install command”, open “Advanced settings” in the “Add server” window and write the “Node port”. The Iran server must be able to reach this port on the foreign server.
+
+### If the server did not connect
+
+On the foreign server, check that the node is on.
+
+```sh
+sudo systemctl is-active tunnelsaz-node
+```
+
+If the answer is `active`, on the Iran server check whether you can reach the foreign server's node port. Only replace `IP_KHAREJ` with your own foreign server's IP. `nc` is like someone knocking on a port and saying whether it opened or not.
+
+```sh
+nc -vz -w 5 IP_KHAREJ 28443
+```
+
+If `succeeded` does not come, the foreign server's firewall has closed port `28443` or the address is wrong. If the “Install command validity” has run out, click “New install command” on that server's page and run the new command.
+
+### When the “Offline” tab has no download link
+
+A version of the panel built without node signing explains, instead of links, where to put the node file. Get the node file for the server's architecture from the same panel release and put it where the panel says. If the panel says the file must already be installed, put it in `/usr/local/bin` with the name `tunnelsaz-node` and give it execute permission.
+
+### Node console
+
+On the node server, `sudo tunnelsaz-node` opens a numbered menu: status and connection, node port, logs, update from file, restart, firewall check and delete. Each option is also a command, such as `sudo tunnelsaz-node status` or `sudo tunnelsaz-node logs -f`.
+
+## Next step
+
+[Get a free license from the bot](../license/#get-a-free-license).

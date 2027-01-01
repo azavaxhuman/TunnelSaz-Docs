@@ -1,0 +1,11 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+
+const base = import.meta.env.BASE_URL;
+const { lang, isFallback } = Astro.locals.starlightRoute;
+const vazir = ['Vazir-Regular', 'Vazir-Medium', 'Vazir-Bold'];
+const latin = ['en', 'ru', 'tr', 'es'].includes(lang) ? ['Inter'] : [];
+const fonts = lang === 'fa' || lang === 'ar' || isFallback ? [...vazir, ...latin] : latin;
+---
+{fonts.map((name) => <link rel="preload" href={`${base}fonts/${name}.woff2`} as="font" type="font/woff2" crossorigin />)}
+<Default />

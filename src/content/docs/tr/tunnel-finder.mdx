@@ -1,0 +1,34 @@
+---
+title: Tünel Bulucu
+description: İki sunucu arasında birkaç motor ve taşıma yöntemi deneyin ve sonuçları yan yana görün.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+Bu sayfa, Tünel Bulucu ile iki sunucunuz arasında hangi motorun ve taşıma yönteminin çalıştığını nasıl bulacağınızı anlatır. Tünel Bulucu birkaç motoru ve taşıma yöntemini aynı iki sunucu arasında dener ve trafiğin hangisinden geçtiğini, her birinin hızının ve gecikmesinin ne kadar olduğunu gösterir. Ücretsiz planda Tünel Bulucu panelin tüm ömrü boyunca 3 kez çalışır.
+
+<Lab scene="finder" />
+
+## Ön koşullar
+
+“Sunucular” sayfasında en az iki “Bağlı” sunucunuz olsun, örneğin İran sunucusu ve yurt dışı sunucusu. Denenebilecek yöntemler seçilen sunuculara ve panelin lisansına bağlıdır.
+
+## Testi çalıştırma
+
+1. “Tünel Bulucu” sayfasını açın.
+1. “Sunucular” adımında İran sunucusunu “Kaynak sunucu”, yurt dışı sunucusunu “Varış sunucusu” olarak seçin.
+1. “Test ayarları” adımında denemek istediğiniz taşıma yöntemlerini seçin. Başlamak için test süresi ayarlarını panelin önerdiği değerde bırakabilirsiniz.
+1. “Çalıştırma ve sonuç” adımında “Testi başlat” düğmesine basın. Aynı iki sunucu için zaten bir sonucunuz varsa bu düğme “Testi yeniden çalıştır” olur.
+1. Test bitince “Tüneller” görünümünde yöntemlerin sonucunu ve puanını görün. Bir testin nerede durduğunu öğrenmek istiyorsanız “Çalıştırma günlüğü”nü açın.
+
+![“Tünel Bulucu” sayfası ve iki sunucu arasındaki birkaç taşıma yönteminin sonucu](../../../assets/shots/tr/tunnel-finder.png)
+
+## Sonucu kullanma
+
+Hızlı yanıta ihtiyaç duyan bir hizmet için gecikmesini ve dalgalanmasını hızının yanında okuyun. Yöntemlerden birini kendi hizmetinizde denemek istiyorsanız ve “Bu tüneli bir hizmete ekle” düğmesini görüyorsanız oradan hizmeti seçin. Sonra kullanıcı tarafından hizmete bağlanın ki sonucu kendi gerçek trafiğinizle ölçün.
+
+Test için hiç seçenek yoksa başka bir sunucu çifti seçin. Bir yöntem çalıştı ama hız testi sonuç vermediyse “Çalıştırma günlüğü”ne bakın ve test adresine erişimi kontrol edin.
+
+## Sonraki adım
+
+Tüneli seçtikten sonra hızını ve kararlılığını kendi hizmetinizde ölçün: [hız ve kararlılık ölçümü](../performance/).

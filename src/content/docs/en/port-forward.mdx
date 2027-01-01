@@ -1,0 +1,61 @@
+---
+title: Port forwarding
+description: Send one port or several ports from a server directly to a target address and port.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+This page says how to send one or several ports of a server directly to a target address without a tunnel. With port forwarding, a server opens a port and sends traffic directly to the target address and target port. For example, the Iran server opens port `18080` and sends traffic to `IP_KHAREJ` and port `8080`. One server connected to the panel is enough, and no node is needed on the target address. Port forwarding itself does not encrypt traffic.
+
+<Lab scene="forward" />
+
+:::tip[What is the difference between port forwarding and a tunnel?]
+Port forwarding is like a courier who takes the letter as it is to the new address. A tunnel first puts the letter inside another envelope and carries it on its own path. Forwarding is simpler and faster and needs only one server with a node, but it does not change the shape of the traffic. If the path between the two servers works well directly, forwarding is enough.
+:::
+
+## Prerequisites
+
+- The server that opens the port must be connected to the panel.
+- That same server must reach the target address and target port.
+- The input port must be free and the user must be able to reach it.
+
+## Create a forward
+
+1. Open “Port forwarding” and click “New port forwarding”.
+1. Specify “Name” and “Server”.
+1. In “Protocol”, choose the app's protocol.
+1. Enter “Server port”. If you enter a range, the “Target port” range must have the same number of ports. For example, “Server port” `20000-20009` and “Target port” `30000-30009` means 10 ports to 10 ports: `20000` to `30000`, `20001` to `30001`, and so on to the end.
+1. Enter “Target address” and “Target port”.
+1. If you need to, change the “Forwarding method”. On “Automatic”, if the server has `nftables`, the panel uses it. Otherwise it uses GOST. `nftables` is part of Linux itself and moves traffic without a separate program, so it is faster. If you are not sure, keep “Automatic”.
+1. Click “Create rule”.
+
+![The “New port forwarding” window with one input port and one target port](../../../assets/shots/en/port-forward.png)
+
+The IP in this picture is an example. Write your own server's IP.
+
+### Data cap and time
+
+If you fill in “Data cap (GB)”, download and upload are counted together. Pick the “End date” from the calendar or use a ready button such as “30 days”. If it stays empty, the forward never ends. Usage is counted exactly with all three methods. Once the cap is reached, the forward closes within 10 seconds at most. With `nftables`, Linux itself also holds back extra traffic during those seconds, so it is the better choice for a data cap.
+
+## Check the result
+
+From the user's side, connect to the server port and see the app's answer. The forward's status is also shown on the “Port forwarding” page.
+
+If you see “Target address not answering”, connect to that same target address and port from the server that runs the forward. If the app answers from that server, check the input port and the firewall.
+
+Under “Usage”, download and upload are shown separately. This is the amount the user's app really sent or received, without the extra data the network adds. If you see “Approximate” next to it, the server's exact counter is not answering right now, or the server has no `nftables`. Until it is back, the number is worked out from the total traffic of the forwarding program.
+
+The “Usage chart” button of each forward shows its usage over time. The “Usage” tab shows the usage of all forwards together, for the period you choose.
+
+A forward whose protocol is UDP only shows “Health not measured”. The reason is a technical limit, explained in full in [tunnel troubleshooting](../troubleshooting/tunnels/#health-not-measured). Counting the data and the cap do not depend on it.
+
+## SOCKS5 gateway and testing with a config
+
+- If you want only someone with a username and password to pass through the forward's port, turn on “SOCKS5-only sign-in” ([SOCKS5 gateway](../socks/)).
+- If the forward's target address is a v2ray server, “Test with a config” in the forward's menu says what speed the user gets this way ([My configs and tunnel testing](../configs/#other-things-to-do-with-configs)).
+
+Both are in the Pro and Plus plans.
+
+## Next step
+
+If traffic must be encrypted or pass through another server, instead of forwarding [create the first tunnel](../quickstart/).

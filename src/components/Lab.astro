@@ -1,0 +1,74 @@
+---
+import labs from '../copy/labs.json';
+import homeCopy from '../copy/home.json';
+import tunnelCopy from '../copy/lab.json';
+import stepCopy from '../copy/steps.json';
+import NavIcon from './sidebar/NavIcon.astro';
+import '../lab.css';
+
+interface Props {
+  scene: 'failover' | 'balance' | 'chain' | 'finder' | 'forward' | 'tunnel';
+}
+const { scene } = Astro.props;
+const route = Astro.locals.starlightRoute;
+const locale = (route.locale ?? 'root') as keyof typeof labs;
+const all = labs[locale] ?? labs.root;
+const { how } = (homeCopy[locale] ?? homeCopy.root).hero;
+const old = tunnelCopy[locale] ?? tunnelCopy.root;
+const words = stepCopy[(route.lang as keyof typeof stepCopy) in stepCopy ? (route.lang as keyof typeof stepCopy) : 'fa'];
+
+const tunnel = {
+  title: old.title, label: old.sceneLabel, modes: { direct: old.before, tunnel: old.after },
+  say: Object.fromEntries([...words.steps.map((step, i) => [String(i), step]), ['direct', words.direct]]),
+};
+const own = (scene === 'tunnel' ? tunnel : all[scene]) as { title: string; label: string; tip?: string; modes?: Record<string, string>; say: Record<string, string[]>; start?: string };
+const nodes = scene === 'tunnel' ? old.nodes : { users: how.users, iran: how.iran, exitA: how.exitA, exitB: how.exitB };
+const icon = { failover: 'Route', balance: 'Split', chain: 'Link2', finder: 'Radar', forward: 'ArrowLeftRight', tunnel: 'Box' }[scene];
+const modes = Object.entries(own.modes ?? {});
+const picked = { balance: 'turn', chain: 'chain', forward: 'forward', tunnel: 'tunnel' }[scene as string];
+const acts: Record<string, string[]> = { failover: ['cut-0', 'cut-1'], balance: ['cut-0', 'cut-1'], finder: ['run'], tunnel: ['again'] };
+const text = (n: number) => all.ui.cut.replace('{n}', locale === 'root' ? '۰۱۲'[n] : String(n));
+const label = (act: string) => (act === 'run' ? own.start! : act === 'again' ? old.replay : text(Number(act.at(-1)) + 1));
+const [first] = Object.values(own.say).slice(picked && scene !== 'tunnel' ? Object.keys(own.say).indexOf(picked) : 0);
+const data = JSON.stringify({ ...own, ui: all.ui, nodes }).replaceAll('<', '\\u003c');
+---
+<section class="ts-lab not-content" data-lab={scene} aria-label={own.label}>
+  <header class="lab-head">
+    <span class="lab-title"><NavIcon name={icon} class="lab-title-icon" size={18} />{own.title}</span>
+    {modes.length > 0 && (
+      <div class="lab-tabs" role="group" aria-label={own.title}>
+        {modes.map(([id, name]) => <button type="button" data-mode={id} aria-pressed={String(id === picked)}>{name}</button>)}
+      </div>
+    )}
+  </header>
+  <div class="lab-stage" data-stage>
+    <p class="lab-fallback" hidden>{all.ui.fallback}</p>
+    <p class="lab-clock" data-clock><NavIcon name="Timer" class="lab-icon" size={16} /><time dir="ltr">00:00</time><span>{all.ui.fast}</span></p>
+    <p class="lab-hint"><NavIcon name="Rotate3d" class="lab-icon" size={16} />{all.ui.hint}</p>
+    <button type="button" class="lab-home" data-home aria-label={all.ui.reset} title={all.ui.reset}><NavIcon name="RotateCcw" class="lab-icon" size={16} /></button>
+  </div>
+  {scene === 'tunnel' && (
+    <div class="lab-steps" role="group" aria-label={old.stage}>
+      {old.steps.map((step, i) => <button type="button" data-step={String(i)} aria-pressed={String(i === 0)}><b>{locale === 'root' ? '۱۲۳۴۵'[i] : i + 1}</b><span>{step}</span></button>)}
+    </div>
+  )}
+  <footer class="lab-foot">
+    <div class="lab-say" data-say aria-live="polite"><strong>{first[0]}</strong><p>{first[1]}</p></div>
+    {scene === 'tunnel' && <div class="lab-inside" data-inside><span>{first[2]}</span><code dir="ltr">{first[3]}</code></div>}
+    {acts[scene] && (
+      <div class="lab-acts">
+        {acts[scene].map((act) => (
+          <button type="button" data-act={act} data-icon={act === 'run' ? 'play' : act === 'again' ? 'replay' : 'unplug'}>
+            <NavIcon name="Unplug" class="lab-icon is-unplug" size={16} /><NavIcon name="Plug" class="lab-icon is-plug" size={16} />
+            <NavIcon name="Play" class="lab-icon is-play" size={16} /><NavIcon name="RotateCw" class="lab-icon is-replay" size={16} />
+            <span>{label(act)}</span>
+          </button>
+        ))}
+      </div>
+    )}
+  </footer>
+  <script type="application/json" data-copy is:inline set:html={data} />
+</section>
+<script>
+  import '../lab/mount';
+</script>

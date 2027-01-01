@@ -1,0 +1,50 @@
+---
+title: Tünel zinciri
+description: Trafiği birkaç sunucudan arka arkaya geçirin; örneğin İran sunucusundan bir ara sunucuya, ardından yurt dışı sunucusuna.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+Tünel zincirinde (chain) trafik tek bir doğrudan tünel yerine birkaç sunucudan arka arkaya geçer. Uzak bir şehre gitmek için önce yol ortasındaki şehre gidip oradan devam etmeniz gibidir. Bu sayfa, zincirin ne zaman işe yaradığını ve nasıl oluşturulacağını anlatır.
+
+Zincir şu durumlarda işe yarar:
+
+- İran sunucusu ile yurt dışı sunucusu arasındaki doğrudan rota yavaş ya da kararsızsa, ama ikisinin de üçüncü bir sunucuya iyi bir rotası varsa.
+- Trafiğin, varış sunucunuzun bulunmadığı belirli bir ülkeden çıkmasını istiyorsanız.
+
+Zincir 3 ila 5 sunucudan oluşur ve Pro ile Plus planlarında yer alır ([planlar](../plans/)).
+
+<Lab scene="chain" />
+
+## Örnek
+
+Bu sayfadaki sabit kılavuz örneği için üçüncü bir sunucu gerekir: `IP_MIANI` adresli “Ara sunucu”. Rota şöyledir:
+
+**İran sunucusu** (kaynak sunucu, kullanıcılar `18080` portuna bağlanır) → **Ara sunucu** → **Yurt dışı sunucusu** (varış sunucusu, uygulama `8080` portunda)
+
+Üç sunucunun da önceden panele bağlı olması gerekir ([düğüm kurulumu](../install-node/)).
+
+## Zincir oluşturma
+
+1. “Tüneller” sayfasında “Yeni zincir” düğmesine basın.
+1. Bir “Ad” yazın, örneğin `web-chain`.
+1. “Kaynak sunucu” olarak İran sunucusunu, “Varış sunucusu” olarak yurt dışı sunucusunu seçin.
+1. “Ara sunucu” olarak ara sunucuyu seçin. “Ara sunucu ekle” ile en fazla üç ara sunucu ekleyin. Her sunucu zincirde yalnızca bir kez yer alır.
+1. Zincirdeki her halka için “Halka motoru …” ve “taşıma yöntemi” seçeneğini seçin. Halka, arka arkaya iki sunucu arasındaki yol parçasıdır. Bu örnekte iki halka vardır: İran’dan ara sunucuya ve ara sunucudan yurt dışına. Her halkanın kendi motoru olabilir.
+1. Protokolü ve portları [ilk tüneli oluşturma](../quickstart/) bölümündeki gibi yazın: giriş portu `18080` ve hedef adres `127.0.0.1`, hedef port `8080`.
+1. “Zincir oluştur” düğmesine basın.
+
+## Zincir panelde nasıl görünür?
+
+Panel her halka için ayrı bir hizmet oluşturur. Yukarıdaki örnekte “Tüneller” sayfasında “Zincir 1 / 2” ve “Zincir 2 / 2” etiketleriyle iki hizmet görürsünüz; bir de üç sunucunun adını sırayla veren bir “Rota:” satırı.
+
+- Yalnızca ilk halka sizin portlarınızı İran sunucusunda açar. Sonraki halkalar ara sunucuda `20000` ile `29999` arasında panelin kendi seçtiği portları alır. Bu portlara yalnızca aynı sunucunun içinden erişilebilir ve güvenlik duvarında açılmaları gerekmez.
+- Her halka bir hizmet sayılır. Bu yüzden iki halkalı bir zincir, planınızın hizmet sınırından iki hizmet düşer.
+- Bir halkanın portları ve protokolü yalnızca tüm zincirle birlikte değişir.
+- Halkalardan birini silmek tüm zinciri siler. Panel silmeden önce şunu söyler: “... bir zincirin 2 halkasından biri. Zincirin tüm halkaları tünelleriyle birlikte silinir ve trafiği kesilir.”
+
+Sunucu çekirdeğinin içinde çalışan motorlar (Kernel Link, Kernel Forward, IPX ve WireGuard) ile AmneziaWG yalnızca ilk halka olabilir. “Protokoller” sayfasında çekirdek motorlarının yanında “Panele yerleşik” yazar ([motor seçimi](../engines/#paneldeki-protokoller-sayfası)).
+
+## Sonraki adım
+
+Her halka normal bir hizmet gibidir ve günlük işleri [hizmet ve tünel yönetimi](../services/) bölümünde anlatılır.

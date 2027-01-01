@@ -1,0 +1,191 @@
+{
+  "root": {
+    "title": "مسیر ترافیک",
+    "sceneLabel": "مدل سه‌بعدی مسیر دستگاه کاربر تا سرویس خصوصی دفتر",
+    "before": "دسترسی مستقیم",
+    "after": "از راه تانل",
+    "nodes": [
+      "دستگاه کاربر",
+      "سرور عمومی A",
+      "نود دفتر B",
+      "سرویس خصوصی"
+    ],
+    "turn": "چرخاندن نما",
+    "reset": "زاویه‌ی اولیه",
+    "replay": "نمایش دوباره‌ی حرکت بسته",
+    "hint": "برای چرخاندن مدل، آن را بکشید یا از کلیدهای جهت استفاده کنید.",
+    "steps": [
+      "برقراری اتصال",
+      "دریافت درخواست",
+      "انتقال درخواست",
+      "تحویل به سرویس",
+      "بازگشت پاسخ"
+    ],
+    "packet": "داخل بسته",
+    "stage": "مرحله‌ی انتقال ترافیک",
+    "mode": "روش دسترسی",
+    "fallback": "دستگاه کاربر ← سرور عمومی A ← نود دفتر B ← سرویس خصوصی"
+  },
+  "en": {
+    "title": "Traffic path",
+    "sceneLabel": "3D model of the path from the user's device to the office's private service",
+    "before": "Direct access",
+    "after": "Through a tunnel",
+    "nodes": [
+      "User device",
+      "Public server A",
+      "Office node B",
+      "Private service"
+    ],
+    "turn": "Rotate view",
+    "reset": "Initial angle",
+    "replay": "Replay packet movement",
+    "hint": "To rotate the model, drag it or use the arrow keys.",
+    "steps": [
+      "Establishing the connection",
+      "Receiving the request",
+      "Forwarding the request",
+      "Delivering to the service",
+      "Returning the response"
+    ],
+    "packet": "Inside the packet",
+    "stage": "Traffic transport stage",
+    "mode": "Access method",
+    "fallback": "User device → Public server A → Office node B → Private service"
+  },
+  "zh-cn": {
+    "title": "流量路径",
+    "sceneLabel": "用户设备到办公室私有服务的三维路径模型",
+    "before": "直连访问",
+    "after": "通过隧道",
+    "nodes": [
+      "用户设备",
+      "公网服务器 A",
+      "办公室节点 B",
+      "私有服务"
+    ],
+    "turn": "旋转视图",
+    "reset": "初始角度",
+    "replay": "重新播放数据包移动",
+    "hint": "拖动模型或使用方向键可以旋转。",
+    "steps": [
+      "建立连接",
+      "接收请求",
+      "转发请求",
+      "交付给服务",
+      "返回响应"
+    ],
+    "packet": "数据包内部",
+    "stage": "流量传输阶段",
+    "mode": "访问方式",
+    "fallback": "用户设备 → 公网服务器 A → 办公室节点 B → 私有服务"
+  },
+  "ru": {
+    "title": "Путь трафика",
+    "sceneLabel": "Трёхмерная модель пути от устройства пользователя до частного сервиса офиса",
+    "before": "Прямой доступ",
+    "after": "Через туннель",
+    "nodes": [
+      "Устройство пользователя",
+      "Публичный сервер A",
+      "Узел офиса B",
+      "Частный сервис"
+    ],
+    "turn": "Повернуть модель",
+    "reset": "Исходный угол",
+    "replay": "Показать движение пакета снова",
+    "hint": "Чтобы повернуть модель, потяните её или используйте клавиши со стрелками.",
+    "steps": [
+      "Установка соединения",
+      "Получение запроса",
+      "Передача запроса",
+      "Доставка в сервис",
+      "Возврат ответа"
+    ],
+    "packet": "Внутри пакета",
+    "stage": "Этап передачи трафика",
+    "mode": "Способ доступа",
+    "fallback": "Устройство пользователя → Публичный сервер A → Узел офиса B → Частный сервис"
+  },
+  "ar": {
+    "title": "مسار حركة البيانات",
+    "sceneLabel": "مجسّم ثلاثي الأبعاد لمسار جهاز المستخدم إلى الخدمة الخاصة في المكتب",
+    "before": "الوصول المباشر",
+    "after": "عبر النفق",
+    "nodes": [
+      "جهاز المستخدم",
+      "الخادم العام A",
+      "عقدة المكتب B",
+      "الخدمة الخاصة"
+    ],
+    "turn": "تدوير العرض",
+    "reset": "الزاوية الأولية",
+    "replay": "إعادة عرض حركة الحزمة",
+    "hint": "لتدوير المجسّم، اسحبه أو استخدم مفاتيح الأسهم.",
+    "steps": [
+      "إنشاء الاتصال",
+      "استقبال الطلب",
+      "نقل الطلب",
+      "تسليمه إلى الخدمة",
+      "عودة الاستجابة"
+    ],
+    "packet": "داخل الحزمة",
+    "stage": "مرحلة نقل حركة البيانات",
+    "mode": "طريقة الوصول",
+    "fallback": "جهاز المستخدم ← الخادم العام A ← عقدة المكتب B ← الخدمة الخاصة"
+  },
+  "tr": {
+    "title": "Trafik yolu",
+    "sceneLabel": "Kullanıcı cihazından ofisin özel hizmetine giden trafik yolunun 3B modeli",
+    "before": "Doğrudan erişim",
+    "after": "Tünel üzerinden",
+    "nodes": [
+      "Kullanıcı cihazı",
+      "Genel sunucu A",
+      "Ofis düğümü B",
+      "Özel hizmet"
+    ],
+    "turn": "Görünümü döndür",
+    "reset": "İlk açı",
+    "replay": "Paket hareketini yeniden göster",
+    "hint": "Modeli döndürmek için sürükle ya da yön tuşlarını kullan.",
+    "steps": [
+      "Bağlantı kurulur",
+      "İstek alınır",
+      "İstek iletilir",
+      "Hizmete teslim edilir",
+      "Yanıt döner"
+    ],
+    "packet": "Paketin içi",
+    "stage": "Trafik aktarım aşaması",
+    "mode": "Erişim yöntemi",
+    "fallback": "Kullanıcı cihazı → Genel sunucu A → Ofis düğümü B → Özel hizmet"
+  },
+  "es": {
+    "title": "Ruta del tráfico",
+    "sceneLabel": "Modelo 3D de la ruta del dispositivo del usuario al servicio privado de la oficina",
+    "before": "Acceso directo",
+    "after": "A través del túnel",
+    "nodes": [
+      "Dispositivo del usuario",
+      "Servidor público A",
+      "Nodo de oficina B",
+      "Servicio privado"
+    ],
+    "turn": "Girar la vista",
+    "reset": "Ángulo inicial",
+    "replay": "Volver a mostrar el movimiento del paquete",
+    "hint": "Para girar el modelo, arrástralo o usa las teclas de dirección.",
+    "steps": [
+      "Establecer la conexión",
+      "Recibir la solicitud",
+      "Transferir la solicitud",
+      "Entregar al servicio",
+      "Devolver la respuesta"
+    ],
+    "packet": "Dentro del paquete",
+    "stage": "Etapa de transporte del tráfico",
+    "mode": "Método de acceso",
+    "fallback": "Dispositivo del usuario → Servidor público A → Nodo de oficina B → Servicio privado"
+  }
+}

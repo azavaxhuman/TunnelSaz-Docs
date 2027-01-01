@@ -1,0 +1,40 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import LangMenu from './LangMenu.astro';
+import ThemeMenu from './ThemeMenu.astro';
+import TopicsNav from './TopicsNav.astro';
+import SocialLinks from './SocialLinks.astro';
+const base = import.meta.env.BASE_URL;
+const { locale } = Astro.locals.starlightRoute;
+const home = base + (locale ? locale + '/' : '');
+---
+<div class="ts-header">
+  <a class="wordmark" href={home}>
+    <img class="brand-mark" src={base + 'brand/tunnelsaz-logo.svg'} width="36" height="36" alt="" />
+    <span class="wordmark-text">{!locale ? 'تانل‌ساز' : 'TunnelSaz'}</span>
+  </a>
+  <TopicsNav />
+  <div class="ts-header-actions">
+    <Search class="ts-native-search" />
+    <div class="ts-social"><SocialLinks /></div>
+    <ThemeMenu />
+    <LangMenu />
+  </div>
+</div>
+
+<script>
+  const page = document.documentElement;
+  const edgeWidth = 14;
+
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+    const gutterWidth = window.innerWidth - page.clientWidth;
+    const hasLeftGutter = page.clientLeft > 0 || document.body.getBoundingClientRect().left > 0;
+    const left = gutterWidth > 0 ? hasLeftGutter : getComputedStyle(page).direction === 'rtl';
+    const fromEdge = left ? event.clientX : window.innerWidth - event.clientX;
+    page.toggleAttribute('data-scrollbar-hover', fromEdge <= Math.max(edgeWidth, gutterWidth));
+  }, { passive: true });
+
+  page.addEventListener('pointerleave', () => page.removeAttribute('data-scrollbar-hover'));
+  window.addEventListener('blur', () => page.removeAttribute('data-scrollbar-hover'));
+</script>

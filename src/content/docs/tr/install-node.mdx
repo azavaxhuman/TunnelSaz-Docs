@@ -1,0 +1,102 @@
+---
+title: Düğüm kurulumu ve panele bağlanma
+description: Düğümü panelin oluşturduğu komutla yurt dışı sunucusuna kurun ve panele bağlayın.
+---
+
+Düğümün ne olduğunu bilmiyorsanız önce [Düğüm nedir?](../what-is-a-node/) bölümünü okuyun. Bu sayfayla düğümü yurt dışı sunucusuna (`IP_KHAREJ`) kurarsınız ve panele bağlarsınız. Ondan sonra iki sunucu da “Sunucular” sayfasında “Bağlı” görünür. Kurulum komutunu panelin kendisi oluşturur, çünkü aynı sunucunun bağlantı parolası içindedir; bu yüzden iş panele başlanır.
+
+Ön koşul: Yurt dışı sunucusunun Linux ve `systemd` olması ve ona `root` erişiminiz olması. `systemd`, Linux’un programları açık tutan aynı bölümüdür ve Ubuntu ile Debian’da vardır.
+
+## Önce: sunucuyu panele ekleyin
+
+1. “Sunucular” sayfasında “Sunucu ekle” düğmesine basın.
+1. “Sunucu adı” alanını `Yurt dışı sunucusu` yapın. Bu ad yalnızca sizin içindir ve herhangi bir ad konabilir. “IP adresi veya alan adı” alanına kendi yurt dışı sunucunuzun IP’sini yazın; bu kılavuzun `IP_KHAREJ` dediği aynı IP.
+1. “Kurulum komutu oluştur” düğmesine basın.
+
+Panel “Düğümü kur” adımına gider ve “Kurulum yöntemi”nde üç sekme gösterir. Komutun altında “Kurulum komutunun geçerliliği” komutun ne zamana kadar çalışacağını söyler. Bu komutu kimseye vermeyin, çünkü bu sunucunun panele bağlantı parolası (token) içindedir.
+
+![“Sunucu ekle” penceresi, “Düğümü kur” adımında “GitHub”, “Panel komutu” ve “Çevrimdışı” sekmeleriyle](../../../assets/shots/tr/install-node-command.png)
+
+## Tek satırlık çevrimiçi kurulum (önerilen)
+
+1. “GitHub” sekmesini seçin ve “Kurulum komutunu kopyala” düğmesine basın.
+1. Komutu `root` kullanıcısıyla yurt dışı sunucusunda yapıştırın ve çalıştırın.
+
+:::tip[Komutu nereye yapıştırayım?]
+Yeni bir terminal penceresinde `ssh root@IP_KHAREJ` ile yurt dışı sunucusuna girin (`IP_KHAREJ` yerine kendi yurt dışı sunucunuzun IP’sini koyun). Sonra kopyalanan komutu yapıştırın ve Enter’a basın. Windows’ta PowerShell’de sağ tıklayarak, Linux terminalinde `Ctrl+Shift+V` ile ve macOS’ta `Cmd+V` ile yapıştırılır. Komutu İran sunucusunun terminalinde çalıştırmayın, çünkü düğüm yurt dışı sunucusuna kurulmalıdır.
+:::
+
+Komut, düğüm dosyasını ve imzasını GitHub’daki TunnelSaz resmi sürüm sayfasından alır, imzayı doğrular ve düğümü kurar. İmza doğru değilse hiçbir şey kurulmaz. Şimdi [panele bağlanma](#panele-bağlanma) bölümüne gidin.
+
+## Panel komutuyla kurulum
+
+Bu yöntem, yurt dışı sunucusu GitHub’a ulaşamıyor ama panele ulaşıyorsa içindir.
+
+1. “Panel komutu” sekmesini seçin ve “Kurulum komutunu kopyala” düğmesine basın.
+1. Komutu `root` kullanıcısıyla yurt dışı sunucusunda yapıştırın ve çalıştırın.
+
+Bu komut düğüm dosyasını panelin kendisinden alır ve kurmadan önce kontrol eder.
+
+## Çevrimdışı kurulum
+
+Bu yöntem, yurt dışı sunucusu ne GitHub’a ne de panele ulaşıyorsa içindir.
+
+1. “Çevrimdışı” sekmesini seçin. “Bu panelden indir” altından yurt dışı sunucusunun mimarisi için “node dosyası” ve “imza”yı indirin. Çoğu sunucu `amd64`tür. Emin değilseniz yurt dışı sunucusunda `uname -m` çalıştırın: `x86_64` yani `amd64` ve `aarch64` yani `arm64`.
+1. İki dosyayı yurt dışı sunucusuna gönderin. Bu komutu kendi bilgisayarınızda, dosyaların bulunduğu klasörde çalıştırın. Yalnızca `IP_KHAREJ` yerine kendi yurt dışı sunucunuzun IP’sini koyun.
+
+   ```sh
+   scp tunnelsaz-node-* root@IP_KHAREJ:/root/
+   ```
+
+1. “Kurulum komutunu kopyala” düğmesine basın.
+1. Yurt dışı sunucusunda `root` kullanıcısıyla önce şunu çalıştırın, sonra kopyalanan komutu yapıştırın.
+
+   ```sh
+   cd /root
+   ```
+
+Komut kurmadan önce dosyanın imzasını kontrol eder ve doğru değilse hiçbir şey kurulmaz.
+
+## Panele bağlanma
+
+1. Kurulum bitince “Sunucu ekle” penceresinde “İleri” düğmesine basın.
+1. “Bağlan” düğmesine basın.
+1. “Sunucular” sayfasında yurt dışı sunucusunun durumunun “Bağlı” olduğunu görün.
+
+![“Sunucular” sayfası, İran sunucusu ve yurt dışı sunucusu “Bağlı” durumunda](../../../assets/shots/tr/install-node-servers.png)
+
+Bu fotoğraftaki IP’ler örnektir. Sizin panelinizde kendi sunucularınızın IP’si görünür.
+
+## Gelişmiş
+
+### Düğüm portu
+
+Panel, düğümle düğüm portu üzerinden konuşur. Varsayılan değer `28443`tür. Değiştirmek için “Kurulum komutu oluştur”dan önce “Sunucu ekle” penceresinde “Gelişmiş ayarlar”ı açın ve “Düğüm portu”nu yazın. İran sunucusu yurt dışı sunucusunda bu porta erişebilmelidir.
+
+### Sunucu bağlanmadıysa
+
+Yurt dışı sunucusunda düğümün açık olduğuna bakın.
+
+```sh
+sudo systemctl is-active tunnelsaz-node
+```
+
+Yanıt `active` ise İran sunucusunda yurt dışı sunucusunun düğüm portuna ulaşıp ulaşamadığınıza bakın. Yalnızca `IP_KHAREJ` yerine kendi yurt dışı sunucunuzun IP’sini koyun. `nc`, bir portun kapısını çalıp açıldı mı diye söyleyen biri gibidir.
+
+```sh
+nc -vz -w 5 IP_KHAREJ 28443
+```
+
+`succeeded` gelmezse yurt dışı sunucusunun güvenlik duvarı `28443` portunu kapatmıştır ya da adres yanlıştır. “Kurulum komutunun geçerliliği” bittiyse aynı sunucunun sayfasında “Yeni kurulum komutu” düğmesine basın ve yeni komutu çalıştırın.
+
+### “Çevrimdışı” sekmesinde indirme bağlantısı yoksa
+
+Düğüm imzası olmadan oluşturulmuş bir panel sürümü, bağlantılar yerine düğüm dosyasını nereye koyacağınızı anlatır. Sunucu mimarisine uygun düğüm dosyasını aynı panel sürümünden alın ve panelin söylediği yere koyun. Panel dosyanın önceden kurulu olması gerektiğini söylüyorsa onu `tunnelsaz-node` adıyla `/usr/local/bin` içine koyun ve çalıştırma izni verin.
+
+### Düğüm konsolu
+
+Düğüm sunucusunda `sudo tunnelsaz-node` numaralı bir menü açar: durum ve bağlantı, düğüm portu, günlükler, dosyadan güncelleme, yeniden başlatma, güvenlik duvarı kontrolü ve silme. Her seçeneğin bir komutu da vardır; örneğin `sudo tunnelsaz-node status` ya da `sudo tunnelsaz-node logs -f`.
+
+## Sonraki adım
+
+[Ücretsiz lisansı bottan alın](../license/#ücretsiz-lisans-alma).

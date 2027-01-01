@@ -1,0 +1,17 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import release from '../copy/install.json';
+interface Props {
+  name: keyof typeof release;
+  as?: 'code' | 'link' | 'channel';
+  label?: string;
+}
+const { name, as = 'link', label } = Astro.props;
+const value = release[name].trim();
+const pending = '[بعد از انتشار اینجا می‌آید]';
+const channel = value.replace(/^@/, '');
+---
+{!value && (as === 'code' ? <p class="ts-pending">{pending}</p> : <span class="ts-pending">{pending}</span>)}
+{value && as === 'code' && <Code code={value} lang="sh" />}
+{value && as === 'link' && <a href={value}>{label ?? value}</a>}
+{value && as === 'channel' && <a href={`https://t.me/${channel}`} dir="ltr">@{channel}</a>}

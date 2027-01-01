@@ -1,0 +1,11 @@
+{
+  "pagefind.search_label": "البحث في التوثيق",
+  "pagefind.clear_search": "مسح",
+  "pagefind.load_more": "عرض المزيد من النتائج",
+  "pagefind.zero_results": "لا توجد نتائج لـ «[SEARCH_TERM]»",
+  "pagefind.one_result": "نتيجة واحدة لـ «[SEARCH_TERM]»",
+  "pagefind.many_results": "[COUNT] نتائج لـ «[SEARCH_TERM]»",
+  "pagefind.alt_search": "لا توجد نتائج لـ «[SEARCH_TERM]». تُعرض نتائج «[DIFFERENT_TERM]»",
+  "pagefind.search_suggestion": "لا توجد نتائج لـ «[SEARCH_TERM]». جرّب إحدى العبارات المقترحة",
+  "pagefind.searching": "جارٍ البحث عن «[SEARCH_TERM]»…"
+}

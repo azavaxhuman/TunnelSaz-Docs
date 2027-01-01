@@ -1,0 +1,71 @@
+---
+title: Balanceo de carga entre túneles
+description: Todos los túneles operativos de un servicio trabajan juntos y las conexiones nuevas se reparten entre ellos.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+Con el balanceo de carga, todos los túneles operativos de un servicio trabajan al mismo tiempo y cada conexión nueva de los usuarios va a uno de ellos. Después de leer esta página puede activar el balanceo de carga y elegir, entre sus tres métodos, el adecuado para su aplicación. El nombre en inglés de esta función es load balancing.
+
+La diferencia con la [ruta de respaldo automática](../failover/) es que en la ruta de respaldo solo trabaja un túnel y los demás esperan, pero en el balanceo de carga todos llevan la carga juntos. La tabla de comparación de los dos está arriba de esa misma página.
+
+<Lab scene="balance" />
+
+## Tres métodos de balanceo de carga
+
+| Método en el panel | ¿A qué túnel va una conexión nueva? | Adecuado para |
+| --- | --- | --- |
+| «Por turnos» | Al siguiente túnel operativo, por turnos. La primera conexión va al túnel 1, la segunda al túnel 2, la tercera al túnel 3 y la cuarta de nuevo al túnel 1 | La mayoría de las aplicaciones, como sitios web, descargas o un servidor V2Ray con muchos usuarios |
+| «Menor latencia» | Todas las conexiones nuevas a un túnel: el túnel operativo que responde más rápido | Juegos y llamadas de voz y vídeo, donde cada milisegundo importa |
+| «Fijo por IP» | Todas las conexiones de un usuario a un túnel. Cada IP va siempre al mismo túnel | Una aplicación que reconoce al usuario por IP y no debe cambiar su IP a mitad de camino |
+
+«Por turnos» es por cada conexión nueva, no por tiempo. Ningún método cambia de túnel con el paso del tiempo, por ejemplo cada pocos minutos.
+
+La latencia (latency) es cuántos milisegundos tarda un mensaje en ir y volver su respuesta. Un número menor significa una ruta más rápida.
+
+## Activar el balanceo de carga
+
+1. Tenga una licencia Pro o Plus y el servicio debe tener al menos dos túneles. Para el segundo túnel, en los detalles del servicio pulse «Añadir túnel».
+1. En la página «Túneles», abra el menú de tres puntos del servicio y pulse «Modo del servicio».
+1. En «Modo», seleccione «Balanceo de carga entre túneles». Ahora aparece la sección «Método de balanceo de carga».
+1. En «Método de balanceo de carga», seleccione uno de los tres métodos.
+1. Pulse «Guardar».
+
+Junto al nombre del servicio se escribe, por ejemplo, «Modo: balanceo de carga, por turnos». En la tarjeta de cada túnel hay una de estas etiquetas: «En el balanceo de carga» significa que este túnel recibe ahora conexiones nuevas. «Fuera del balanceo de carga» significa que el túnel no está operativo o se ha pausado y no recibe conexiones nuevas. En «Menor latencia» solo el túnel más rápido está «En el balanceo de carga» y los demás túneles operativos se muestran «En espera», para que ocupen su lugar si se vuelven más rápidos. El historial y el aviso de Telegram solo llegan para un túnel que de verdad ha dejado de estar operativo.
+
+Pasar de «Manual» o «Ruta de respaldo automática» (sin «Configuración de prueba») al balanceo de carga, o al revés, mueve los puertos de los túneles en el servidor de Irán. Así que los túneles del servicio se reinician una vez y las conexiones abiertas se cortan. Cambiar solo el «Método de balanceo de carga» no reinicia ningún túnel.
+
+## ¿Qué pasa exactamente?
+
+- **¿Quién hace el balanceo?** El nodo del servidor de Irán, con una regla en el núcleo de Linux en los mismos puertos a los que se conectan los usuarios. El panel no tiene papel en esto, así que el balanceo de carga sigue también con el panel apagado.
+- **¿Qué túneles están en el balanceo?** Los túneles con estado «Operativo». El estado de los túneles se mide como en la ruta de respaldo y tiene los mismos ajustes de «Comprobación de estado». Si ningún túnel está operativo, se usan los túneles que aún están «Comprobando». Si tampoco hay de esos, el nodo conserva esa misma lista anterior para que el servicio no quede sin túnel.
+- **Un túnel que se cortó:** con los valores predeterminados, unos 15 segundos después (3 sondeos sin respuesta, uno cada 5 segundos) pasa a «Desconectado» y sale del balanceo de carga. Después de 2 respuestas correctas seguidas vuelve a estar operativo y regresa. Los detalles y cómo cambiar estos números están en [Ajustes de «Comprobación de estado»](../failover/#ajustes-de-comprobación-de-estado).
+- **Conexiones abiertas:** cuando un túnel sale o regresa, solo las conexiones nuevas toman la ruta nueva. Las conexiones que estaban abiertas se quedan en el mismo túnel anterior y ningún túnel se reinicia. La conexión que se quedó en un túnel averiado normalmente se corta, porque ese túnel ya no funciona. La aplicación del usuario se vuelve a conectar y esta vez va a un túnel operativo.
+- **«Menor latencia»:** el nodo conoce la latencia de cada túnel por esa misma comprobación de estado. Si el servicio tiene [«Configuración de prueba»](../failover/#medir-la-ruta-completa-con-una-configuración-de-prueba), se usa la latencia de la «Ruta completa». Para que el servicio no se mueva con cada cambio pequeño, el nodo cambia de túnel solo cuando se cumplen tres condiciones a la vez: han pasado al menos 30 segundos desde el cambio anterior, el otro túnel es al menos 5 milisegundos más rápido y su latencia es menor que el 80 por ciento de la latencia del túnel actual. Ejemplo: el túnel actual tiene 100 milisegundos. Un túnel con 90 milisegundos no ocupa su lugar, porque 90 es más que 80. Un túnel con 75 milisegundos sí ocupa su lugar.
+- **«Fijo por IP»:** el nodo calcula a partir de la IP del usuario a qué túnel ir. Mientras la lista de túneles operativos no cambie, cada IP va siempre al mismo túnel. Cuando un túnel sale o regresa, el cálculo se hace de nuevo y la mayoría de las IP obtienen otro túnel. Por ejemplo, con tres túneles, si uno sale, cerca de dos tercios de los usuarios cambian de túnel. Las conexiones que estaban abiertas se quedan en el túnel anterior y solo las conexiones nuevas de ese usuario van al túnel nuevo.
+
+## ¿Qué método elijo?
+
+- **¿No sabe?** Pulse «Por turnos». Es el método más sencillo y reparte la carga entre todos los túneles.
+- **Juegos o llamadas:** «Menor latencia». Este método usa en cada momento un solo túnel, pero siempre el más rápido. Si ese túnel se corta, las conexiones nuevas van al siguiente túnel operativo más rápido.
+- **Una aplicación que reconoce al usuario por IP:** «Fijo por IP». Ejemplo: los túneles del servicio van a dos servidores extranjeros diferentes y la aplicación final, por ejemplo un sitio con inicio de sesión, ve cada conexión desde la IP del servidor extranjero por el que llegó. Si las conexiones de un usuario se reparten entre dos túneles, ese sitio lo ve con dos IP y puede sacarlo de su cuenta. Con «Fijo por IP», todas las conexiones de cada usuario van por un túnel y un servidor extranjero.
+- **Solo un túnel bueno y otro para imprevistos:** el balanceo de carga no hace falta. Pulse [Ruta de respaldo automática](../failover/).
+
+:::tip[¿El balanceo de carga aumenta la velocidad de una descarga?]
+No. Cada conexión se queda de principio a fin en un túnel. Así que una descarga de una sola conexión, como descargar un archivo con el navegador, avanza a la velocidad de ese único túnel. El balanceo de carga ayuda cuando hay muchas conexiones, por ejemplo muchos usuarios, o una aplicación que descarga con varias conexiones a la vez.
+:::
+
+## Historial y aviso de Telegram
+
+Cada vez que un túnel sale del balanceo de carga o regresa, se registra en el «Historial de cambios de túnel» del servicio y en los «Eventos recientes» del tablero: «El túnel 2 salió del balanceo de carga» o «El túnel 2 volvió al balanceo de carga». Si el [aviso de Telegram](../telegram-alerts/) está activado, el grupo «Cambios automáticos y balanceo de carga» envía mensajes como estos:
+
+- El túnel 2 (gost/tls) salió del balanceo de carga del servicio «web» (no estaba operativo).
+- El túnel 2 (gost/tls) volvió al balanceo de carga del servicio «web».
+
+Como en la ruta de respaldo, estos mensajes los envía el panel. Si el panel está apagado, el balanceo de carga hace su trabajo, pero el mensaje llega después de encender el panel.
+
+Si la licencia no tiene la opción de balanceo de carga, el nodo ejecuta el servicio como en modo manual solo con el túnel preferido y el panel dice: «El balanceo de carga está activado, pero la licencia actual no lo incluye. El servidor de origen, como en modo manual, solo conserva el túnel preferido.»
+
+## Siguiente paso
+
+Para saber qué túneles son más rápidos, lea [Medir velocidad y estabilidad](../performance/).

@@ -1,0 +1,163 @@
+---
+import NavIcon from './sidebar/NavIcon.astro';
+import { groupIcon, linkIcon, slugOf } from '../sidebar.mjs';
+const { locale, sidebar } = Astro.locals.starlightRoute;
+const labels: Record<string, string> = { en: 'Docs', 'zh-cn': '文档', ru: 'Разделы', tr: 'Konular', es: 'Temas', ar: 'المواضيع' };
+const topicsLabel = (locale && labels[locale]) || 'مطالب';
+type Entry = (typeof sidebar)[number];
+const linksOf = (entries: Entry[]): Extract<Entry, { type: 'link' }>[] =>
+  entries.flatMap((item) => (item.type === 'link' ? [item] : linksOf(item.entries)));
+const topics = sidebar.filter((item) => item.type === 'group').map((group) => ({
+  label: group.label,
+  icon: groupIcon(group.label),
+  links: linksOf(group.entries),
+}));
+---
+<nav class="topics-nav" aria-label={topicsLabel} data-doc-topics>
+  <div class="topics-desktop">
+    {topics.map(({ label, links }) => (
+      <details name="tunnelsaz-topic">
+        <summary>{label}</summary>
+        <ul class="topic-panel">
+          {links.map(({ href, label, isCurrent }) => (
+            <li><a href={href} aria-current={isCurrent ? 'page' : undefined}><NavIcon name={linkIcon(slugOf(href, locale))} class="ts-topic-icon" />{label}</a></li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </div>
+  <details class="topics-mobile">
+    <summary aria-label={topicsLabel}><span>{topicsLabel}</span></summary>
+    <div class="topic-panel">
+      {topics.map(({ label, icon, links }) => (
+        <section aria-label={label}>
+          <p><NavIcon name={icon} class="ts-topic-icon" />{label}</p>
+          <ul>
+            {links.map(({ href, label, isCurrent }) => (
+              <li><a href={href} aria-current={isCurrent ? 'page' : undefined}><NavIcon name={linkIcon(slugOf(href, locale))} class="ts-topic-icon" />{label}</a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </details>
+</nav>
+
+<style>
+  .topics-nav { margin-inline-end: auto; }
+  .topics-desktop { display: none; }
+  details { position: relative; }
+  summary {
+    display: flex;
+    min-block-size: 2.25rem;
+    align-items: center;
+    gap: .4rem;
+    padding-inline: .55rem;
+    border-radius: .55rem;
+    color: var(--ts-muted);
+    cursor: pointer;
+    font-size: .875rem;
+    font-weight: 650;
+    list-style: none;
+    white-space: nowrap;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details[open] summary, .topics-desktop details:has(a[aria-current="page"]) summary {
+    color: var(--ts-text);
+    background: var(--ts-menu-hover);
+  }
+  .topics-mobile summary { justify-content: center; min-inline-size: 2.15rem; block-size: 2.15rem; min-block-size: 0; }
+  summary:focus-visible { outline: 2px solid var(--ts-accent); outline-offset: 2px; }
+  .topics-desktop summary::after {
+    content: '';
+    inline-size: .35rem;
+    block-size: .35rem;
+    margin-inline-start: .12rem;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .topic-panel {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: calc(100% + .55rem);
+    inset-inline-start: 0;
+    min-inline-size: 14rem;
+    max-block-size: min(65vh, 28rem);
+    overflow: auto;
+    padding: .4rem;
+    margin: 0;
+    border: 1px solid var(--ts-menu-line);
+    border-radius: .8rem;
+    background: var(--ts-menu-bg);
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / .6);
+  }
+  ul { list-style: none; }
+  section ul { padding: 0; margin: 0; }
+  a {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .45rem .7rem;
+    border-radius: .55rem;
+    color: var(--ts-text);
+    font-size: .875rem;
+    text-decoration: none;
+  }
+  .topics-nav :global(.ts-topic-icon) { flex: none; color: var(--ts-muted); transition: color var(--ts-dur-press) var(--ts-ease-out); }
+  a:hover, a[aria-current="page"] { background: var(--ts-menu-hover); }
+  a:is(:hover, [aria-current="page"]) :global(.ts-topic-icon) { color: var(--ts-accent); }
+  .topics-mobile .topic-panel {
+    position: fixed;
+    inset-block-start: calc(var(--sl-nav-height) - .2rem);
+    inset-inline: var(--sl-nav-pad-x);
+  }
+  section { padding: .35rem; }
+  section + section { border-block-start: 1px solid var(--ts-line); }
+  section p {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0;
+    padding: .2rem .65rem;
+    color: var(--ts-muted);
+    font-size: .875rem;
+    font-weight: 700;
+  }
+  .topics-mobile summary::before {
+    content: '';
+    inline-size: .95rem;
+    block-size: .6rem;
+    border-block: 1px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  }
+  @media (min-width: 70rem) {
+    .topics-desktop { display: flex; gap: .2rem; }
+    .topics-mobile { display: none; }
+  }
+  @media (max-width: 31rem) {
+    .topics-mobile summary span { display: none; }
+  }
+</style>
+
+<script>
+  const topics = document.querySelector('[data-doc-topics]');
+  if (topics) {
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !topics.contains(event.target)) {
+        for (const disclosure of topics.querySelectorAll<HTMLDetailsElement>('details[open]')) {
+          disclosure.open = false;
+        }
+      }
+    });
+    topics.addEventListener('keydown', (event) => {
+      if (!(event instanceof KeyboardEvent) || event.key !== 'Escape') return;
+      const disclosure = event.target instanceof Element
+        ? event.target.closest<HTMLDetailsElement>('details[open]')
+        : null;
+      if (!disclosure) return;
+      disclosure.open = false;
+      disclosure.querySelector('summary')?.focus();
+    });
+  }
+</script>

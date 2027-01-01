@@ -1,0 +1,300 @@
+---
+import homeCopy from '../copy/home.json';
+import featuresCopy from '../copy/features.json';
+import labs from '../copy/labs.json';
+import NavIcon from './sidebar/NavIcon.astro';
+import { groupIcon, linkIcon, slugOf } from '../sidebar.mjs';
+import '../home.css';
+import '../lab.css';
+const base = import.meta.env.BASE_URL;
+const { locale: route, sidebar } = Astro.locals.starlightRoute;
+const locale = (route ?? 'root') as keyof typeof homeCopy;
+const { hero } = homeCopy[locale] ?? homeCopy.root;
+const ex = (featuresCopy[locale] ?? featuresCopy.root).examples;
+const { ui } = labs[locale] ?? labs.root;
+const home = base + (locale === 'root' ? '' : locale + '/');
+const link = (href: string) => (href === 'bot' ? hero.pricing.bot : home + href + '/');
+
+type Entry = (typeof sidebar)[number];
+type Link = Extract<Entry, { type: 'link' }>;
+const linksOf = (entries: Entry[]): Link[] => entries.flatMap((item) => (item.type === 'link' ? [item] : linksOf(item.entries)));
+const iconOf = (item: Link) => linkIcon(slugOf(item.href, route));
+const guides = linksOf(sidebar);
+const quick = ['install-panel', 'install-node', 'quickstart', 'tunnel-finder'].map((slug) => guides.find((item) => slugOf(item.href, route) === slug)!);
+// A group inside a group stands in the map as one line that opens its first guide.
+const map = sidebar.flatMap((group) => (group.type === 'group' ? [{
+  label: group.label,
+  links: group.entries.map((item) => (item.type === 'link'
+    ? { label: item.label, href: item.href, icon: iconOf(item) }
+    : { label: item.label, href: linksOf([item])[0].href, icon: groupIcon(item.label) })),
+}] : []));
+
+const chapterIcons: Record<string, string> = { install: 'SquareTerminal', finder: 'Radar', engines: 'Cpu', failover: 'Route', alerts: 'BellRing', security: 'ShieldCheck', daily: 'Command' };
+const order = ['install', 'engines', 'finder', 'failover', 'alerts', 'security', 'daily'];
+const chapters = order.map((anchor) => hero.chapters.find((chapter) => chapter.anchor === anchor)!);
+const planIcons = ['Server', 'Layers', 'Cable', 'Plug', 'Route', 'Cpu', 'Radar', 'Bell', 'ScanEye', 'Users'];
+const latin = (text: string) => Number(text.replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/\D/g, ''));
+const words = JSON.stringify({ live: ex.failover.live, down: ex.failover.down, spare: hero.showcase.routes.rows[1][3] });
+const journey = JSON.stringify({ label: hero.how.label, ui, say: {}, nodes: { users: hero.how.users, iran: hero.how.iran, exitA: hero.how.exitA, exitB: hero.how.exitB } }).replaceAll('<', '\\u003c');
+---
+<div class="ts-land not-content">
+  <section class="ts-hero" aria-labelledby="_top">
+    <div class="ts-hero-copy">
+      <h1 id="_top">{hero.title.map((line) => <span class="ts-hero-line">{line}</span>)}</h1>
+      <p class="ts-hero-text">{hero.text}</p>
+      <div class="ts-actions">
+        <a class="ts-btn ts-btn-main" href={home + hero.startSlug + '/'}><NavIcon name="BookOpen" class="ts-btn-icon" size={18} />{hero.start}<NavIcon name="ArrowRight" class="ts-btn-go" size={18} /></a>
+        <a class="ts-btn ts-btn-line" href={home + hero.featuresSlug + '/'}><NavIcon name="Sparkles" class="ts-btn-icon" size={18} />{hero.features}</a>
+      </div>
+      <ul class="ts-quick">
+        {quick.map((item) => (
+          <li><a class="ts-card" href={item.href}><NavIcon name={iconOf(item)} class="ts-quick-icon" size={22} draw /><span>{item.label}</span></a></li>
+        ))}
+      </ul>
+    </div>
+    <figure class="ts-stage">
+      <div class="ts-globe" data-globe>
+        <img class="ts-globe-poster is-dark" src={base + 'home/globe.webp'} width="1080" height="1080" alt={hero.sceneLabel} loading="lazy" decoding="async" />
+        <img class="ts-globe-poster is-light" src={base + 'home/globe-light.webp'} width="1080" height="1080" alt={hero.sceneLabel} loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="ts-globe-legend">
+        <span class="ts-globe-entry">{hero.entry}</span>
+        <span class="ts-globe-exit">{hero.exit}</span>
+        <span class="ts-globe-hint"><NavIcon name="Rotate3d" class="ts-btn-icon" size={16} />{ui.hint}</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="ts-section" aria-labelledby="ts-showcase">
+    <header class="ts-head" data-reveal>
+      <h2 id="ts-showcase">{hero.showcase.title}</h2>
+      <p>{hero.showcase.text}</p>
+    </header>
+    <div class="ts-panes" aria-label={hero.showcase.label} role="group" data-live data-words={words} data-reveal>
+      <article class="ts-pane" data-i="0">
+        <h3 class="ts-pane-head"><NavIcon name="Network" class="ts-pane-icon" size={18} />{hero.showcase.routes.title}</h3>
+        <ul class="ts-routes">
+          {hero.showcase.routes.rows.map(([name, engine, to, state, ms], index) => (
+            <li class={index === 0 ? 'is-live' : ''} data-route={latin(ms)}>
+              <span class="ts-route-name">{name}</span>
+              <span class="ts-route-state">{state}</span>
+              <span class="ts-route-to"><bdi>{engine}</bdi> {to}</span>
+              <span class="ts-route-ms" dir="ltr">{ms}</span>
+              <svg class="ts-spark" viewBox="0 0 150 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16H150" /></svg>
+            </li>
+          ))}
+        </ul>
+      </article>
+      <article class="ts-pane" data-i="1">
+        <h3 class="ts-pane-head"><NavIcon name="Radar" class="ts-pane-icon" size={18} />{hero.showcase.finder.title}</h3>
+        <p class="ts-finder-sum">{hero.showcase.finder.summary}</p>
+        <ol class="ts-finder">
+          {hero.showcase.finder.rows.map(([engine, score]) => (
+            <li><bdi>{engine}</bdi><span data-count>{score}</span><i class="ts-bar" style={`--w:${latin(score)}%`}></i></li>
+          ))}
+        </ol>
+        <p class="ts-finder-fail"><NavIcon name="Unplug" class="ts-pane-icon" size={16} />{hero.showcase.finder.failed}</p>
+      </article>
+      <article class="ts-pane" data-i="2">
+        <h3 class="ts-pane-head"><img src={base + 'brand/tunnelsaz-logo.svg'} width="22" height="22" alt="" />{hero.showcase.alerts.title}</h3>
+        {hero.showcase.alerts.messages.map((message) => <p class="ts-bubble">{message}</p>)}
+      </article>
+    </div>
+  </section>
+
+  <section class="ts-section" aria-labelledby="ts-bento">
+    <header class="ts-head" data-reveal>
+      <h2 id="ts-bento">{hero.bento.title}</h2>
+    </header>
+    <ul class="ts-bento" data-reveal>
+      {chapters.map((chapter, index) => (
+        <li class={'ts-card is-' + chapter.anchor} data-i={index}>
+          <span class="ts-tile"><NavIcon name={chapterIcons[chapter.anchor]} class="ts-tile-icon" size={22} draw /></span>
+          <h3><a href={home + hero.featuresSlug + '/#' + chapter.anchor}>{chapter.title}</a></h3>
+          <p>{chapter.pain}</p>
+          {chapter.anchor === 'install' && (
+            <div class="ts-shot ts-term" dir="ltr" aria-hidden="true"><span class="ts-type" style={`--n:${ex.install.lines[0].length}`}>{ex.install.lines[0]}</span><span class="is-out">{ex.install.lines[1]}</span></div>
+          )}
+          {chapter.anchor === 'engines' && (
+            <div class="ts-shot ts-belts" dir="ltr" aria-hidden="true">
+              {[ex.engines.free, [...ex.engines.paid, ...ex.engines.free.slice(0, 3)]].map((names) => <div class="ts-belt">{[0, 1].map(() => <div>{names.map((name) => <span>{name}</span>)}</div>)}</div>)}
+            </div>
+          )}
+          {chapter.anchor === 'daily' && (
+            <div class="ts-shot ts-find" aria-hidden="true">
+              <p><NavIcon name="Search" class="ts-pane-icon" size={16} /><span>{ex.daily.query}</span><kbd dir="ltr">Ctrl K</kbd></p>
+              <ul>{ex.daily.results.map((result) => <li>{result}</li>)}</ul>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="ts-section" aria-labelledby="ts-how">
+    <header class="ts-head" data-reveal>
+      <h2 id="ts-how">{hero.how.title}</h2>
+    </header>
+    <div class="ts-how-body" data-lab="journey" data-play="1">
+      <ol class="ts-how-steps">
+        {hero.how.steps.map(([title, text], index) => (
+          <li>
+            <button type="button" data-step={String(index)} aria-pressed={String(index === 0)}>
+              <b>{locale === 'root' ? '۱۲۳۴'[index] : index + 1}</b>
+              <strong>{title}</strong>
+              <span>{text}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div class="lab-stage" data-stage>
+        <p class="lab-fallback" hidden>{ui.fallback}</p>
+        <p class="lab-hint"><NavIcon name="Rotate3d" class="lab-icon" size={16} />{ui.hint}</p>
+        <button type="button" class="lab-home" data-home aria-label={ui.reset} title={ui.reset}><NavIcon name="RotateCcw" class="lab-icon" size={16} /></button>
+      </div>
+      <script type="application/json" data-copy is:inline set:html={journey} />
+    </div>
+  </section>
+
+  <section class="ts-section" aria-labelledby="ts-docs">
+    <header class="ts-head" data-reveal>
+      <h2 id="ts-docs">{hero.docs.title}</h2>
+      <p>{hero.docs.text}</p>
+    </header>
+    <div class="ts-map" data-reveal>
+      {map.map((group, index) => (
+        <section class="ts-card" aria-label={group.label} data-i={index}>
+          <h3><NavIcon name={groupIcon(group.label)} class="ts-map-icon" size={22} draw />{group.label}</h3>
+          <ul>{group.links.map((item) => <li><a href={item.href}><NavIcon name={item.icon} class="ts-map-link" size={16} />{item.label}</a></li>)}</ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="ts-section" aria-labelledby="ts-pricing">
+    <header class="ts-head" data-reveal>
+      <h2 id="ts-pricing">{hero.pricing.title}</h2>
+      <p>{hero.pricing.text}</p>
+    </header>
+    <div class="ts-plans" data-reveal>
+      {hero.pricing.plans.map((plan, index) => (
+        <article class={'ts-plan' + (plan.featured ? ' is-featured' : '')} aria-labelledby={'ts-plan-' + plan.name} data-i={index}>
+          <header class="ts-plan-head">
+            <h3 id={'ts-plan-' + plan.name}>{plan.name}</h3>
+            {plan.featured && <p class="ts-plan-tag">{hero.pricing.popular}</p>}
+          </header>
+          <p class="ts-plan-price"><strong>{plan.price}</strong>{plan.href === 'bot' && <span>{hero.pricing.month}</span>}</p>
+          <p class="ts-plan-for">{plan.for}</p>
+          <dl class="ts-plan-rows">
+            {hero.pricing.rows.map((row, n) => {
+              const value = plan.values[n];
+              return (
+                <div class={value ? '' : 'is-off'}>
+                  <dt><NavIcon name={planIcons[n]} class="ts-plan-icon" size={16} />{row}</dt>
+                  <dd>
+                    {value === true && <><NavIcon name="Check" class="ts-plan-yes" size={18} /><span class="sr-only">{hero.pricing.yes}</span></>}
+                    {value === '' && <><NavIcon name="Minus" class="ts-plan-no" size={18} /><span class="sr-only">{hero.pricing.no}</span></>}
+                    {typeof value === 'string' && value}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+          <a class={'ts-btn ' + (plan.featured ? 'ts-btn-main' : 'ts-btn-line')} href={link(plan.href)}>{plan.cta}</a>
+        </article>
+      ))}
+    </div>
+    <p class="ts-compare"><a href={home + hero.pricing.compareSlug + '/'}>{hero.pricing.compare}</a></p>
+  </section>
+
+  <section class="ts-end" aria-labelledby="ts-end" data-reveal>
+    <div>
+      <h2 id="ts-end">{hero.endTitle}</h2>
+      <p>{hero.endText}</p>
+    </div>
+    <div class="ts-actions">
+      <a class="ts-btn ts-btn-main" href={home + hero.startSlug + '/'}><NavIcon name="BookOpen" class="ts-btn-icon" size={18} />{hero.start}<NavIcon name="ArrowRight" class="ts-btn-go" size={18} /></a>
+      <a class="ts-btn ts-btn-line" href={home + hero.featuresSlug + '/'}><NavIcon name="Sparkles" class="ts-btn-icon" size={18} />{hero.features}</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { smoothScroll } from '../land/scroll';
+  import { livePanel } from '../land/live';
+  import { reveal } from '../motion/reveal';
+  import '../lab/mount';
+  const land = document.querySelector<HTMLElement>('.ts-land');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function canDraw(): boolean {
+    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    if (nav.connection?.saveData) return false;
+    if ((nav.deviceMemory ?? 8) < 4 || (nav.hardwareConcurrency ?? 8) < 4) return false;
+    try {
+      const probe = document.createElement('canvas');
+      return !!(probe.getContext('webgl2') || probe.getContext('webgl'));
+    } catch {
+      return false;
+    }
+  }
+
+  const themeMode = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+
+  async function wake(host: HTMLElement) {
+    const { showGlobe, LOOP } = await import('../globe/scene');
+    let beat = 0;
+    let mode = themeMode();
+    let globe = showGlobe(host, mode, still);
+    host.dataset.live = 'true';
+    let visible = true;
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) globe.start();
+      else globe.stop();
+    }).observe(host);
+    new MutationObserver(() => {
+      if (themeMode() === mode) return;
+      mode = themeMode();
+      globe.dispose();
+      globe = showGlobe(host, mode, still, LOOP[beat]);
+      if (!visible) globe.stop();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (still) return;
+
+    // The globe leans a little toward the pointer, and can be turned by hand; let go, it finds its way back.
+    let from: { x: number; y: number } | null = null;
+    let back = 0;
+    addEventListener('pointermove', (event) => {
+      if (from) globe.lean(((event.clientX - from.x) / host.clientWidth) * 14, ((event.clientY - from.y) / host.clientHeight) * 9);
+      else if (visible && !back && event.pointerType === 'mouse') globe.lean(event.clientX / innerWidth - 0.5, event.clientY / innerHeight - 0.5);
+    }, { passive: true });
+    host.addEventListener('pointerdown', (event) => {
+      from = { x: event.clientX, y: event.clientY };
+      host.setPointerCapture(event.pointerId);
+    });
+    for (const type of ['pointerup', 'pointercancel']) host.addEventListener(type, () => {
+      from = null;
+      clearTimeout(back);
+      back = window.setTimeout(() => { back = 0; globe.lean(0, 0); }, 1600);
+    });
+
+    setInterval(() => {
+      if (!visible || document.hidden) return;
+      beat = (beat + 1) % LOOP.length;
+      globe.show(LOOP[beat]);
+    }, 5200);
+  }
+
+  if (land) {
+    smoothScroll();
+    reveal(land);
+    livePanel(land.querySelector<HTMLElement>('[data-live]')!);
+    const host = land.querySelector<HTMLElement>('[data-globe]');
+    if (host && canDraw()) {
+      const later = () => wake(host).catch(() => undefined);
+      if (document.readyState === 'complete') setTimeout(later, 300);
+      else addEventListener('load', () => setTimeout(later, 300), { once: true });
+    }
+  }
+</script>

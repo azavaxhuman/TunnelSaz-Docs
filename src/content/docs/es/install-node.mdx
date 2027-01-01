@@ -1,0 +1,102 @@
+---
+title: Instalar el nodo y conectarse al panel
+description: Instala el nodo en el servidor extranjero con el comando que crea el panel y conéctalo al panel.
+---
+
+Si no sabes qué es un nodo, lee primero [¿Qué es un nodo?](../what-is-a-node/). Con esta página instalas el nodo en el servidor extranjero (`IP_KHAREJ`) y lo conectas al panel. Después de eso, los dos servidores se ven como «Conectados» en la página «Servidores». El comando de instalación lo crea el propio panel, porque dentro lleva el token de conexión de ese servidor; por eso el trabajo empieza en el panel.
+
+Requisito previo: el servidor extranjero debe ser Linux con `systemd` y debes tener acceso `root` a él. `systemd` es la parte de Linux que mantiene los programas en marcha, y Ubuntu y Debian lo tienen.
+
+## Primero: añade el servidor en el panel
+
+1. En la página «Servidores», pulsa «Añadir servidor».
+1. Pon en «Nombre del servidor» `Servidor extranjero`. Este nombre es solo para ti y se puede poner cualquier nombre. En «Dirección IP o dominio», escribe la IP de tu servidor extranjero, la que esta guía llama `IP_KHAREJ`.
+1. Pulsa «Crear comando de instalación».
+
+El panel pasa al paso «Instalar nodo» y muestra tres pestañas en «Método de instalación». Debajo del comando, «Validez del comando de instalación» indica hasta cuándo funciona el comando. No des este comando a nadie, porque dentro lleva el token de conexión de este servidor al panel (token).
+
+![Ventana «Añadir servidor» en el paso «Instalar nodo» con las pestañas «GitHub», «Comando del panel» y «Sin conexión»](../../../assets/shots/es/install-node-command.png)
+
+## Instalación en línea de una línea (recomendada)
+
+1. Elige la pestaña «GitHub» y pulsa «Copiar comando de instalación».
+1. Pega el comando y ejecútalo en el servidor extranjero con el usuario `root`.
+
+:::tip[¿Dónde pego el comando?]
+En una ventana de terminal nueva, entra en el servidor extranjero con `ssh root@IP_KHAREJ` (cambia `IP_KHAREJ` por la IP de tu servidor extranjero). Después pega el comando copiado y pulsa Enter. En PowerShell de Windows se pega con clic derecho, en la terminal de Linux con `Ctrl+Shift+V` y en macOS con `Cmd+V`. No ejecutes el comando en la terminal del servidor de Irán, porque el nodo debe instalarse en el servidor extranjero.
+:::
+
+El comando obtiene el archivo del nodo y su firma de la página de versiones oficial de TunnelSaz en GitHub, comprueba la firma e instala el nodo. Si la firma no es correcta, no se instala nada. Ahora ve a [Conectar al panel](#conectar-al-panel).
+
+## Instalación con el comando del panel
+
+Este método sirve para cuando el servidor extranjero no llega a GitHub pero sí llega al panel.
+
+1. Elige la pestaña «Comando del panel» y pulsa «Copiar comando de instalación».
+1. Pega el comando y ejecútalo en el servidor extranjero con el usuario `root`.
+
+Este comando obtiene el archivo del nodo del propio panel y lo comprueba antes de instalar.
+
+## Instalación sin conexión
+
+Este método sirve para cuando el servidor extranjero no llega ni a GitHub ni al panel.
+
+1. Elige la pestaña «Sin conexión». En «Descargar desde este panel», descarga el «archivo del nodo» y la «firma» para la arquitectura del servidor extranjero. La mayoría de los servidores son `amd64`. Si no estás seguro, ejecuta `uname -m` en el servidor extranjero: `x86_64` significa `amd64` y `aarch64` significa `arm64`.
+1. Envía los dos archivos al servidor extranjero. Ejecuta este comando en tu propio ordenador, en la carpeta donde están los archivos. Solo cambia `IP_KHAREJ` por la IP de tu servidor extranjero.
+
+   ```sh
+   scp tunnelsaz-node-* root@IP_KHAREJ:/root/
+   ```
+
+1. Pulsa «Copiar comando de instalación».
+1. En el servidor extranjero con el usuario `root`, ejecuta primero esto y después pega el comando copiado.
+
+   ```sh
+   cd /root
+   ```
+
+El comando comprueba la firma del archivo antes de instalar y, si no es correcta, no se instala nada.
+
+## Conectar al panel
+
+1. Cuando termine la instalación, en la ventana «Añadir servidor» pulsa «Siguiente».
+1. Pulsa «Conectar».
+1. En la página «Servidores», comprueba que el estado del servidor extranjero sea «Conectados».
+
+![Página «Servidores» con el servidor de Irán y el servidor extranjero en el estado «Conectados»](../../../assets/shots/es/install-node-servers.png)
+
+Las IP de esta imagen son de ejemplo. En tu panel se ven las IP de tus propios servidores.
+
+## Avanzado
+
+### Puerto del nodo
+
+El panel habla con el nodo por el puerto del nodo. El valor predeterminado es `28443`. Para cambiarlo, antes de «Crear comando de instalación», abre «Opciones avanzadas» en la ventana «Añadir servidor» y escribe el «Puerto del nodo». El servidor de Irán debe poder llegar a este puerto en el servidor extranjero.
+
+### Si el servidor no se conectó
+
+En el servidor extranjero, comprueba que el nodo esté activado.
+
+```sh
+sudo systemctl is-active tunnelsaz-node
+```
+
+Si la respuesta es `active`, en el servidor de Irán comprueba si llegas al puerto del nodo del servidor extranjero. Solo cambia `IP_KHAREJ` por la IP de tu servidor extranjero. `nc` es como alguien que llama a una puerta y dice si se abrió o no.
+
+```sh
+nc -vz -w 5 IP_KHAREJ 28443
+```
+
+Si no llega `succeeded`, el cortafuegos del servidor extranjero ha cerrado el puerto `28443` o la dirección es incorrecta. Si la «Validez del comando de instalación» ha caducado, en la página de ese servidor pulsa «Nuevo comando de instalación» y ejecuta el comando nuevo.
+
+### Cuando la pestaña «Sin conexión» no tiene enlace de descarga
+
+Una versión del panel creada sin la firma del nodo explica, en lugar de enlaces, dónde poner el archivo del nodo. Obtén el archivo del nodo adecuado para la arquitectura del servidor de esa misma versión del panel y ponlo donde dice el panel. Si el panel dice que el archivo ya debe estar instalado, ponlo con el nombre `tunnelsaz-node` en `/usr/local/bin` y dale permiso de ejecución.
+
+### Consola del nodo
+
+En el servidor del nodo, `sudo tunnelsaz-node` abre un menú numerado: estado y conexión, puerto del nodo, registros, actualización desde archivo, reinicio, comprobación del cortafuegos y eliminación. Cada opción es también un comando, como `sudo tunnelsaz-node status` o `sudo tunnelsaz-node logs -f`.
+
+## Siguiente paso
+
+[Obtén la licencia gratuita del bot](../license/#obtener-una-licencia-gratuita).

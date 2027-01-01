@@ -1,0 +1,50 @@
+---
+title: Tunnel chain
+description: Pass traffic through several servers in a row, for example from the Iran server to a middle server and then to the foreign server.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+In a tunnel chain (chain), traffic does not go through one direct tunnel; it goes through several servers in a row. It is like going to a far city: first you go to a city on the way and continue from there. This page says when a chain is useful and how to build one.
+
+A chain helps here:
+
+- The direct path between the Iran server and the foreign server is slow or unstable, but both have a good path to a third server.
+- You want traffic to exit from a specific country where your destination server is not located.
+
+A chain has 3 to 5 servers and is in the Pro and Plus plans ([Plans](../plans/)).
+
+<Lab scene="chain" />
+
+## Example
+
+For this page, the guide's standard example needs a third server: the “Middle server” with address `IP_MIANI`. The route is:
+
+**Iran server** (the source server; users connect to its port `18080`) → **Middle server** → **Foreign server** (the destination server; the app runs on port `8080`)
+
+All three servers must already be connected to the panel ([Install node](../install-node/)).
+
+## Create a chain
+
+1. On the “Tunnels” page, click the “New chain” button.
+1. Write a “Name”, for example `web-chain`.
+1. Set “Source server” to the Iran server and “Destination server” to the foreign server.
+1. Set “Middle server” to the middle server. With “Add middle server”, add up to three middle servers. Each server appears only once in the chain.
+1. For each chain hop, choose the “Hop engine …” and “transport”. A hop is a piece of the path between two servers in a row. In this example there are two hops: Iran to middle and middle to foreign. Each hop can have its own engine.
+1. Enter the protocol and ports as in [Create the first tunnel](../quickstart/): input port `18080` and target address `127.0.0.1` with target port `8080`.
+1. Click “Create chain”.
+
+## What does a chain look like in the panel?
+
+The panel creates a separate service for each hop. In the example above, you see two services on the “Tunnels” page, with the labels “Chain 1 of 2” and “Chain 2 of 2” and a line “Route:” that lists the names of the three servers in order.
+
+- Only the first hop opens your ports on the Iran server. The following hops take ports between `20000` and `29999` on the middle server, which the panel chooses itself. These ports are reachable only from inside that same server and do not need to be opened in the firewall.
+- Each hop counts as a service. So a chain with two hops takes two services from your plan's service limit.
+- The ports and protocol of a hop change only together with the whole chain.
+- Deleting one of the hops deletes the whole chain. Before deleting, the panel says: “... is one of 2 hops in a chain. All the chain's hops and their tunnels are deleted and its traffic is cut.”
+
+Engines that run in the server kernel itself (Kernel Link, Kernel Forward, IPX and WireGuard) and AmneziaWG can only be the first hop. On the “Protocols” page, next to the kernel engines it says “Built into the panel” ([Choose the engine](../engines/#the-protocols-page-in-the-panel)).
+
+## Next step
+
+Each hop is like a normal service, and its everyday tasks are described in [Service and tunnel management](../services/).

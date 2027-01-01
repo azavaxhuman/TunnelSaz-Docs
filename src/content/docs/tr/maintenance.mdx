@@ -1,0 +1,110 @@
+---
+title: Yedekleme, geri yükleme ve güncelleme
+description: Verilerden ve panel kimliğinden yedek kopyası tutun, paneli ve sunucuları güncelleyin ve paneli başka bir sunucuya taşıyın.
+---
+
+import Release from '../../../components/Release.astro';
+
+Bu sayfa panelden nasıl yedek alacağınızı, paneli ve sunucuların düğümlerini nasıl güncelleyeceğinizi ve paneli başka bir sunucuya nasıl taşıyacağınızı anlatır. İran sunucusu kaybolursa aynı yedekle her şey geri gelir.
+
+## Yedek alma ve kontrol etme
+
+Yedek, panelin veritabanını, ayarlarını ve CA’sını tek bir dosyada tutar. “Yapılandırma”nın “Güncelleme, yedek ve saat” bölümünde hemen şimdi yedek alabilir, otomatik yedeği açabilir ve yedekler için parola koyabilirsiniz. Panel parolayı kendisi saklamaz; bu yüzden onu sunucu dışında bir yere not edin. O olmadan hiçbir parolalı yedek geri yüklenmez.
+
+![“Yapılandırma” sayfası, “Güncelleme, yedek ve saat” bölümüyle](../../../assets/shots/tr/maintenance.png)
+
+Terminalden de yedek alınabilir. İlk komut `Backup written to /var/lib/tunnelsaz/backups/tunnelsaz-backup-20261214T103000Z.tar.gz` gibi bir satır yazar. İkinci komutta `BACKUP_FILE` yerine aynı tam yolu koyun.
+
+```sh
+sudo tunnelsaz-panel backup
+sudo tunnelsaz-panel backup verify BACKUP_FILE
+```
+
+Yedeğin parolası varsa parolasız doğrulama yalnızca dosyanın başlığını denetler. Tam doğrulama için parolanın bulunduğu dosyayı `--passphrase-file` ile verin.
+
+Tüm sunucular panelin CA’sına güvenir. CA, panelinizin özel mührüdür ve her sunucunun düğümü yalnızca bu mührü taşıyan panele yanıt verir. Onu kaybederseniz her sunucu sıfırdan kurulup panele bağlanmalıdır. Bu yüzden bir yedeği panel sunucusunun dışında ve parolasından ayrı tutun.
+
+:::tip[Yedeği sunucudan nasıl çıkarırım?]
+Bu komutu sunucuda değil, kendi bilgisayarınızda çalıştırın ve yalnızca `IP_IR` yerine kendi İran sunucunuzun IP adresini koyun. Bu komut panelin yedek klasöründeki tüm yedekleri kopyalar. Komutun sonundaki nokta “şu anda içinde bulunduğum klasör” demektir; yani dosyalar aynı klasördeki diğer dosyaların yanına kaydedilir.
+
+```sh
+scp 'root@IP_IR:/var/lib/tunnelsaz/backups/tunnelsaz-backup-*' .
+```
+:::
+
+## Paneli güncelleme
+
+Panel kendisi hiçbir şey indirmez ya da kurmaz. Yeni sürüm çıktığında “Yapılandırma”nın “Güncelleme, yedek ve saat” bölümünde “... sürümü çıktı” iletisi görünür.
+
+1. Bir [yedek alın](#yedek-alma-ve-kontrol-etme) ve onu sunucu dışında tutun.
+1. Aynı çevrimiçi kurulum komutunu `root` kullanıcısıyla İran sunucusunda yeniden çalıştırın.
+
+   <Release name="panelOnlineCommand" as="code" />
+
+1. Panele girin ve sunucuların “Bağlı” olduğunu görün. Ücretli lisansınız varsa “Lisans” sayfasında “Çevrimiçi doğrulama bitişi”nin yeni bir tarih gösterdiğine bakın.
+1. Panelden sonra [sunucuların düğümlerini güncelleyin](#düğümleri-güncelleme).
+
+İran sunucusu sürüm sayfasına ulaşamıyorsa yeni paketi, `SHA256SUMS` ve `SHA256SUMS.sig` dosyalarını [çevrimdışı kurulum](../install-panel/#çevrimdışı-kurulum) bölümündeki gibi alın ve İran sunucusunun `/root` klasörüne gönderin. Sonra bu komutu çalıştırın. Komut yalnızca sürüm imzası doğruysa bir şey kurar.
+
+```sh
+cd /root && sudo tunnelsaz-panel update tunnelsaz-panel-*.tar.gz
+```
+
+Kurulum betiği önceki kurulumu yerinde günceller; ayarlar ve veriler kalır. Her değişiklikten önce veritabanı ve panelin CA’sından yedek alınır; yeni sürüm açılmazsa önceki sürüm geri döner. İran sunucusunun düğümü de panelle birlikte güncellenir; ancak `./install.sh` komutunu `--skip-local-node` ile çalıştırırsanız bu olmaz. Eski bir sürüm yeni bir sürümün üzerine yalnızca `--allow-downgrade` ile kurulur.
+
+Ücretsiz planda tüneller güncelleme sırasında çalışır. Ücretli planda İran sunucusunun düğümünü güncellemek o sunucunun tünellerini birkaç saniye keser; sonra ücretli tüneller ilk yeni [çevrimiçi doğrulamaya](../license/#çevrimiçi-doğrulama) kadar bekler. Panelin lisans hizmetine yolu varsa bu bekleme birkaç saniyeden fazla olmaz.
+
+## Düğümleri güncelleme
+
+Her panel paketi aynı sürümün imzalı düğüm dosyasını içerir. Paneli güncelledikten sonra her sunucunun sayfasına gidin. “Düğüm güncellemesi” kartı mevcut sürümü ve panelle gelen sürümü gösterir ve tek bir düğmeyle düğümü günceller. Yeni sürüm 90 saniye içinde açılmazsa düğüm kendisi önceki sürüme döner. Sunucunun panele bağlantısı da kalır.
+
+Ücretsiz planda tüneller düğüm güncellemesi sırasında çalışır. Ücretli lisansınız varsa o sunucunun tüm tünelleri birkaç saniye kesilir ve düğüm açılıp paneldan yeni [çevrimiçi doğrulamayı](../license/#çevrimiçi-doğrulama) aldıktan sonra kendiliğinden yeniden çalışır. Bu yüzden güncellemeye bir sunucudan başlayın ve trafiğin az olduğu saatte yapın.
+
+Panel bir sunucuya ulaşamıyorsa panel paketindeki `node` klasöründen `tunnelsaz-node-linux-<ARCH>` dosyasını ve yanındaki `.release` dosyasını o sunucuda bir klasöre aynı adlarla koyun (`<ARCH>` çoğu sunucuda `amd64`’dir ve sunucuda `uname -m` bunu söyler: `x86_64` yani `amd64`, `aarch64` yani `arm64`) ve aynı klasörde `root` kullanıcısıyla bu komutu çalıştırın. Bu komut dosyanın imzasını `.release` dosyasıyla doğrular.
+
+```sh
+tunnelsaz-node update ./tunnelsaz-node-linux-<ARCH>
+```
+
+## Geri yükleme
+
+Geri yükleme yalnızca panel kapalıyken yapılır. İkinci komutta `BACKUP_FILE` yerine yedek dosyasının aynı sunucudaki tam yolunu koyun.
+
+```sh
+sudo tunnelsaz-panel stop
+sudo tunnelsaz-panel restore BACKUP_FILE
+sudo tunnelsaz-panel start
+```
+
+Yedeğin parolası varsa komut parolayı sorar. Komutu bir betikte çalıştırıyorsanız parolayı bir dosyaya koyun ve yolunu `--passphrase-file` ile verin. Geri yüklemeden sonra her sunucunun bağlantı durumunu kontrol edin. Bir sunucunun durumu yeni panelin durumundan daha yeni ise hizmet kartında bir ileti gelir ve panel sizin onayınız olmadan onu değiştirmez.
+
+### Paneli yeni sunucuya taşıma
+
+Yeni sunucuda önce yedeği geri yükleyin, sonra kurun. Geri yükleme panelin CA’sını başka bir CA ile değiştirmez; bu yüzden kurulum betiği o sunucuda yeni bir panel oluşturmuşsa önceki panelin yedeği reddedilir. Paketi açın ve klasöründe `root` kullanıcısıyla şunları çalıştırın. `BACKUP_FILE` yerine yedek dosyasının yeni sunucudaki tam yolunu koyun:
+
+```sh
+./bin/tunnelsaz-panel restore BACKUP_FILE
+./install.sh
+```
+
+Kurulum betiği geri yüklenen verileri bulur ve paneli onların üzerine kurar. Etkinleştirme kodu aynı kalır. Ücretli lisansınız varsa [her anda tek panel](../license/#her-anda-tek-panel) bölümünü okuyun: önceki panel açık ve bağlı olduğu sürece lisans onda kalır ve bot hangisini tutacağınızı sorar.
+
+Yeni sunucuda şu işler kalır:
+
+- **Panel sunucusunun kendi düğümü:** Önceki panelin kendi sunucusunda düğümü varsa o sunucu listede kalır, ama düğümü yeni sunucuda kurulu değildir. O sunucunun sayfasını açın, menüden “Yeniden bağlan” seçin ve panelin verdiği komutu yeni sunucuda çalıştırın. Diğer sunucular kendiliğinden bağlanır.
+- **Yeni IP:** Sunucunun IP’si değiştiyse panel sunucusunu düzenleyin ve “Sunucunun genel adresi” alanına yeni IP’yi yazın. Bunu yapana kadar ters tünelin diğer sunucusu önceki IP’ye bağlanmaya devam eder. Bir tünel için belirli bir kaynak IP seçtiyseniz ya da önceki IP’yi kullanıcı yapılandırmalarına yazdıysanız onları da değiştirin.
+- **Alan adı sertifikası:** Alan adının HTTPS sertifikası yedekte yoktur. Panel kendinden imzalı sertifikayla açılır. Alan adını yeni sunucunun IP’sine yönlendirin ve sertifikayı yeniden alın ([Panel HTTPS](../configuration/#panel-httpssi)).
+
+## Kaldırma
+
+```sh
+sudo tunnelsaz-panel uninstall
+```
+
+Bu komut panel verilerini tutar. `--purge` seçeneği verileri ve panelin CA’sını da siler; `--with-node` ise bu sunucunun düğümünü ve tünellerini de kaldırır. Bu seçeneklerden önce sunucu dışında bir yedek tutun ve hangi hizmetlerin bu sunucunun düğümüne bağlı olduğuna bakın.
+
+Bir sunucudan düğümü kaldırmak için aynı sunucuda `tunnelsaz-node uninstall` komutunu çalıştırın. Bu komut düğüm hizmetini ve dosyasını kaldırır. `--purge` seçeneği tünelleri, ayarları, düğüm anahtarını ve panele bağlantısını da siler ve [sunucu optimizasyonu](../optimize/) ayarlarını TunnelSaz’dan önceki duruma döndürür. Sonra sunucuyu “Sunucular” sayfasından da silin.
+
+## Sonraki adım
+
+Geri yükleme ya da güncellemeden sonra bir şey çalışmadıysa [bağlantı sorun giderme](../troubleshooting/) bölümüne bakın.

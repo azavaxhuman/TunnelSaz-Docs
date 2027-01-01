@@ -1,0 +1,125 @@
+---
+title: Otomatik yedek rota
+description: Bir hizmetin ana tüneli kesilirse kullanıcılar otomatik olarak sonraki tünele geçsin ve ana tünel düzelince geri dönsün.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+Bir hizmetin ana tüneli kesilirse kullanıcılar otomatik olarak sonraki tünele geçer. Bu sayfayı okuduktan sonra bir hizmete yedek tünel koyabilir, tünelin tam olarak ne zaman ve nasıl değiştiğini bilebilir ve “Sağlık kontrolü” sayılarını işinizin ölçüsüne göre ayarlayabilirsiniz. Bu işin İngilizce adı failover’dır.
+
+<Lab scene="failover" />
+
+## Yedek mi, yük dengeleme mi?
+
+Birden fazla tüneli olan her hizmetin üç modu vardır: “Manuel”, “Otomatik yedek yol” ve “Tüneller arasında yük dengeleme”. Bu tablo iki otomatik modun farkını söyler:
+
+| | Otomatik yedek yol | Tüneller arasında yük dengeleme |
+| --- | --- | --- |
+| Hangi tünel trafik taşır? | Yalnızca ilk sağlıklı tünel. Diğerleri açıktır ve bekler | Tüm sağlıklı tüneller birlikte. Her yeni bağlantı birine gider |
+| Bir tünel kesildiğinde | Hizmet bir sonraki sağlıklı tünele geçer | Kesilen tünel ayrılır, diğerleri işe devam eder |
+| Değişim sırasında açık bağlantılar | Kesilir ve kullanıcı yeniden bağlanır (“Test yapılandırması” ile kalır) | Aynı önceki tünelde kalır |
+| Şunun için uygun | İyi bir tüneliniz varsa ve ikinci tünel yalnızca kötü gün içinse | Birkaç iyi tüneliniz varsa ve yükün birine binmesini istemiyorsanız |
+| Plan | Pro ve Plus | Pro ve Plus |
+
+Hiçbirinde tünel zamanla değişmez. “Her 10 dakikada bir tünel” gibi bir mod yoktur. Yedek rotada tünel yalnızca bozulduğunda ya da ana tünel düzeldiğinde değişir. Yük dengeleme [tüneller arasında yük dengeleme](../load-balancing/) bölümünde anlatılmıştır.
+
+“Manuel” modda her zaman tek bir tünel trafiği taşır ve siz başka bir tünelin kartında “Bu tünele geç” düğmesine basana kadar değişmez. Varsayılan mod ve Free planının tek modu budur.
+
+## Tüneli kim değiştirir?
+
+Panel değil, kaynak sunucunun düğümü. Düğüm (node), her sunucudaki TunnelSaz programıdır. İran sunucusunun düğümü tünellerin sağlığını kendisi ölçer ve tüneli kendisi değiştirir. Yani panel kapalıysa ya da İran sunucusuna ulaşamıyorsa yedek rota yine de çalışır. Panel yalnızca ayarları düğüme verir ve geçmişi gösterir.
+
+Yedek rota ücretli bir özelliktir ve diğer ücretli özellikler gibi [lisansın çevrimiçi doğrulamasına](../license/) bağlıdır. Lisans bu özelliğe sahip değilse düğüm hizmeti manuel moddaki gibi çalıştırır ve panel şu iletiyi gösterir: “Otomatik yedek yol açık, ama geçerli lisansta bu yok. Kaynak sunucu manuel moddaki gibi yalnızca tercih edilen tüneli tutar.”
+
+## Ön koşullar
+
+- Pro ya da Plus lisansı. [Planlar](../plans/) bölümüne bakın.
+- En az iki tüneli olan bir hizmet. İkinci tünel için “Tüneller” sayfasında hizmet ayrıntılarını açın ve “Tünel ekle” düğmesine basın. İkinci tünelin başka bir motoru ya da taşıma yöntemi olması daha iyidir; böylece bir yöntem kapanırsa ikincisi yine açık olur.
+- Her tünel ayrı ayrı çalışsın. Otomatik modu açmadan önce “Bu tünele geç” ile her birini bir kez deneyin.
+
+## Yedek rotayı açma
+
+1. “Tüneller” sayfasında hizmetin üç noktalı menüsünü açın ve “Hizmet modu”na basın.
+1. “Mod” alanında “Otomatik yedek yol” seçeneğini seçin.
+1. “Tünel sırası”nda ana tüneli listenin en üstüne koyun. Sırayı sürükleyerek ya da yukarı ve aşağı düğmeleriyle değiştirin. İlk tünel “Tercih edilen tünel”dir ve diğerleri bu sırayla yedektir.
+1. Gerekirse “Sağlık kontrolü” sayılarını değiştirin. Başlamak için varsayılanlar iyidir.
+1. “Kaydet” düğmesine basın.
+
+![“Hizmet modu” penceresi, “Otomatik yedek yol”, “Tünel sırası” ve “Sağlık kontrolü” ile](../../../assets/shots/tr/failover.png)
+
+Artık hizmetin adının yanında “Mod: Otomatik yedek yol” yazar. Tünel kartlarında şu anda trafiği taşıyan tünel “Geçerli rota” etiketi taşır. Hizmet yedek tünele geçtiğinde ilk tünel “Tercih edilen tünel” etiketini alır; böylece hizmetin sonradan nereye döneceği belli olur.
+
+## Tam olarak ne olur?
+
+Bu sayılar varsayılandır ve sonraki bölümde değiştirilir.
+
+1. **Ölçüm:** İran sunucusunun düğümü her 5 saniyede her tünel üzerinden yurt dışı sunucusunun düğümüne küçük bir mesaj gönderir ve 4 saniyeye kadar yanıt bekler. Bu, nabız yoklamak gibidir. Yurt dışı sunucusunun düğümü yanıtında hedef adrese de erişilip erişilemediğini söyler.
+1. **Kesilme:** Arka arkaya 3 kez yanıt gelmezse tünel “Bağlantı kesildi” olur. Tünel çalışıyor ama hedef adresteki uygulama yanıt vermiyorsa tünel “Hedef adrese erişilemiyor” olur. İkisi de bu tünelin kullanıcıyı bir yere götürmediği anlamına gelir. Yani varsayılanlarla tünelin kesilmesi yaklaşık 15 saniye sonra görülür.
+1. **Yedeğe geçme:** Düğüm hizmeti listedeki ilk “Sağlıklı” tünele taşır. Hizmeti hiçbir zaman sağlıklı olmayan bir tünele taşımaz. Hiçbir tünel sağlıklı değilse hizmet aynı tünelde kalır.
+1. **Açık bağlantılar:** Önceki tünel hizmetin portlarını bırakır ve yeni tünel onları alır. Açık olan bağlantılar kesilir ve kullanıcının uygulaması yeniden bağlanır. Tarayıcı ve V2Ray uygulamaları gibi çoğu uygulama kendisi yeniden bağlanır.
+1. **Yeni tünel açılmazsa:** Örneğin başka bir program hizmet portunu aldıysa düğüm önceki tünele geri döner ve geçmişe “Geri alındı” olarak yazılır. En az 5 dakika sonra yeniden dener.
+1. **İki geçiş arasındaki süre:** Bir hizmetin iki otomatik geçişi arasında en az bir dakika vardır; sürekli kesilip açılan bir tünel hizmeti sürekli taşımasın diye.
+1. **Ana tünelle geri dönme:** Kesilen tünel arka arkaya 2 doğru yanıttan sonra yeniden “Sağlıklı” olur. Tercih edilen tünel 300 saniye, yani 5 dakika sağlıklı kaldığında düğüm hizmeti ona geri döndürür. Bu dönüş de açık bağlantıları bir kez keser.
+
+Varsayılan sayılarla örnek: Hizmet tünel 1’de (Rathole). Saat 10:00:00’da tünel 1’in rotası kapanır. Saat 10:00:15’te üç mesaj yanıtsız kalır ve tünel 1 “Bağlantı kesildi” olur; bu yüzden hizmet tünel 2’ye (GOST) geçer ve kullanıcılar yeniden bağlanır. Saat 10:20’de tünel 1’in rotası açılır ve sonraki iki mesaj yanıt alır. Saat 10:25’te, 5 dakika sağlıktan sonra hizmet tünel 1’e geri döner.
+
+## “Sağlık kontrolü” ayarları
+
+Bu bölüm aynı “Hizmet modu” penceresindedir ve yalnızca iki otomatik moddan birini seçtiğinizde görünür. Her hizmetin kendi sayıları vardır.
+
+| Alan | Varsayılan | Aralık | Anlamı |
+| --- | --- | --- | --- |
+| “Kontrol aralığı (saniye)” | 5 | 3 - 120 | Her kaç saniyede her tünelden bir ölçüm mesajı geçeceği |
+| “Devre dışı saymak için başarısız kontrol sayısı” | 3 | 1 - 10 | Tünelin “Bağlantı kesildi” olması için arka arkaya kaç yanıtsız mesaj gerektiği |
+| “Sağlıklı saymak için başarılı kontrol sayısı” | 2 | 1 - 10 | Kesilen tünelin yeniden “Sağlıklı” olması için arka arkaya kaç doğru yanıt gerektiği. Yeni açılmış ve hâlâ “Kontrol ediliyor” olan tünel ilk doğru yanıtla sağlıklı olur |
+| “Ana tünele dönmeden önce bekleme süresi (saniye)” | 300 | 30 - 3600 | Tercih edilen tünelin hizmet ona dönene kadar ne kadar sağlıklı kalacağı. Yalnızca yedek rotada |
+| “Yedek tünele geçtikten sonra ana tünele dönme” | Kapalı | | Açıksa hizmet siz kendiniz değiştirene kadar yedek tünelde kalır. Yalnızca yedek rotada |
+
+“Varsayılanları geri yükle” hepsini tablodaki sayılara döndürür. UDP hizmetlerinde de hedef adres ölçülür: Hedef adresten portun kapalı olduğu yanıtı gelirse tünel “Hedef adrese erişilemiyor” olur.
+
+:::tip[Bu sayıları nasıl seçerim?]
+Kesintiyi görme süresi yaklaşık olarak “Kontrol aralığı” ile “Devre dışı saymak için başarısız kontrol sayısı”nın çarpımıdır. 5 ve 3 ile 15 saniye olur. Yedeğe daha hızlı geçmek istiyorsanız aralığı 3 yapın: 9 saniye. Ama rotanız bazen bir iki saniye takılıyorsa çok küçük bir sayı hizmetin boş yere taşınmasına yol açar. O durumda “Devre dışı saymak için başarısız kontrol sayısı”nı artırın. Ana tünel sürekli kesilip açılıyorsa ve hizmetin her seferinde dönmesini istemiyorsanız “Ana tünele dönmeden önce bekleme süresi”ni artırın ya da dönüşü kapatın.
+:::
+
+Birkaç saniyede bir gönderilen ölçüm mesajı kısa bir bağlantıdır ve hizmetin trafiğinden sayılmaz.
+
+Tek bir durum dışında bütün motorlar ve aktarım yöntemleri ölçülür: hedef adresi varış sunucusunun kendisinde olmayan, yalnızca UDP bir hizmetin Kernel Forward tüneli. Panel bu tüneli “Durum ölçülmüyor” diye işaretler. Düğüm böyle bir tünelin kesildiğini göremez ve hizmeti kendiliğinden ona taşımaz, bu yüzden yedek olarak başka bir tünel kullanın. Teknik nedeni [tünel sorunlarını giderme](../troubleshooting/tunnels/#durum-ölçülmüyor) sayfasındadır.
+
+## “Uçtan uca rota”nın “Test yapılandırması” ile ölçümü
+
+Ölçüm normali yalnızca tünelin yurt dışı sunucusuna kadar açık olduğunu ve hedef adresteki uygulamanın bağlantıyı kabul ettiğini söyler. Bazen bunların hepsi doğrudur ama kullanıcı yine de bağlanamaz; örneğin kullanıcının V2Ray yapılandırması o rotadan çalışmıyordur. Böyle bir hizmet için bir “Test yapılandırması” koyabilirsiniz.
+
+1. Yapılandırmayı “Config’lerim” bölümüne ekleyin.
+1. “Tüneller” sayfasında hizmette “Düzenle” düğmesine basın ve “Test yapılandırması” alanında aynı yapılandırmayı seçin.
+1. Kaydedin.
+
+Artık İran sunucusunun düğümü, her seferinde tünelin kendi ölçümünden sonra aynı yapılandırmayla her tünel üzerinden kısa bir HTTP isteği de gönderir. Her tünelin kartında durumun iki bölümü vardır: tünelin kendisi için “Tünel” ve aynı yapılandırmayla sona kadar olan rota için “Uçtan uca rota”. Her iki bölümü de sağlıklı olan tünel trafik taşır. “Uçtan uca rota” da aynı “Devre dışı saymak için başarısız kontrol sayısı” ve “Sağlıklı saymak için başarılı kontrol sayısı” sayılarını kullanır.
+
+Birkaç not:
+
+- Bu ölçüm yalnızca otomatik modlarda, yalnızca TCP’si olan hizmet için ve yalnızca Pro ve Plus’ta vardır. Yalnızca UDP olan hizmet test yapılandırması almaz.
+- İran sunucusunda Xray kurulu olmalıdır, çünkü düğüm yapılandırmayı onunla başlatır.
+- Uçtan uca rota ölçülemezse; örneğin yapılandırma “Config’lerim”den silinmişse ya da Xray kurulu değilse; panel nedenini gösterir ve tünel yalnızca kendi ölçümüyle değerlendirilir. Ölçülmemiş bir rota hiçbir zaman bir tüneli eler. Yalnızca ölçülmüş ve çalışmamış rota hesaba katılır.
+- Test yapılandırmasıyla tünel değişimi tünelleri yeniden başlatmakla değil, Linux çekirdeğindeki bir kuralla yapılır. Bu yüzden açık bağlantılar önceki tünelde kalır ve yalnızca yeni bağlantılar yeni tünele gider. Tünel yeniden başlamadığı için “Geri alındı” da olmaz ve iki geçiş arasındaki bir dakikalık süre de geçerli değildir. Ana tünele dönmeden önceki bekleme eskisi gibidir.
+- Yedek rotada olan bir hizmette test yapılandırmasını koymak ya da kaldırmak hizmetin tünellerini bir kez yeniden başlatır.
+
+## Geçmiş ve Telegram bildirimi
+
+Her hizmetin ayrıntısında “Geçiş geçmişi” tüm taşımaları gösterir: hangi tünelden hangisine, neden ve sonuç; yani “Tamam”, “Geri alındı” ya da “Başarısız”. Manuel geçişte onu yapan yöneticinin adı yazar. Otomatik nedenler şunlardır:
+
+- “Tünel devre dışı kaldığı için otomatik geçiş yapıldı”
+- “Otomatik geçiş: tercih edilen tünele dönüldü”
+
+Panodaki “Son olaylar” kartı da aynılarını tüm hizmetler için gösterir. Düğüm son 100 olayı kendisi saklar. Yani panel bir süre kapalı kaldıysa o süredeki olaylar panel bağlandıktan sonra geçmişte görülür.
+
+[Telegram bildirimi](../telegram-alerts/) açıksa “Otomatik geçişler ve yük dengeleme” grubu şunun gibi iletiler gönderir. Bu örneklerde hizmetin adı `web`tir:
+
+- “web” hizmeti otomatik olarak tünel 1’den (rathole/tcp) tünel 2’ye (gost/tls) geçti: önceki tünel sağlıklı değildi.
+- “web” hizmeti otomatik olarak tünel 2’den (gost/tls) tünel 1’e (rathole/tcp) geçti: ana tünel yeniden sağlıklı oldu.
+- “web” hizmetinin tünel 1’den (rathole/tcp) tünel 2’ye (gost/tls) otomatik geçişi yapılmadı ve geri alındı.
+
+Bu iletileri panel, olayı düğümden aldığında gönderir. Panel kapalıysa geçiş yapılır ama iletisi panel açıldıktan sonra gelir. Geçiş bildirimi Pro ve Plus’ta vardır.
+
+## Sonraki adım
+
+Birkaç iyi tüneliniz varsa ve hepsinin birlikte çalışmasını istiyorsanız [tüneller arasında yük dengeleme](../load-balancing/) bölümünü okuyun. Hizmet sürekli tüneller arasında taşınıyorsa [sorun giderme](../troubleshooting/) bölümüne bakın.

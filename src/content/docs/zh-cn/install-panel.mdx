@@ -1,0 +1,126 @@
+---
+title: 安装面板
+description: 用一条命令在伊朗服务器上安装 TunnelSaz 面板并登录。
+---
+
+import Release from '../../../components/Release.astro';
+import ReleaseVerify from '../../../components/ReleaseVerify.astro';
+
+通过本页，你将在伊朗服务器（`IP_IR`）上安装 TunnelSaz 面板并登录。最简单的方法是一条命令，几分钟即可完成。
+
+## 前提条件
+
+- 一台安装了 Ubuntu 22.04、24.04 或 26.04，或 Debian 12 或 13 的服务器。
+- 对该服务器有 `root` 访问权限。`root` 是服务器的完全管理员用户，可以安装任何程序。
+
+:::tip[如何登录服务器？]
+用 `ssh` 连接服务器，也就是一个运行在你电脑上、但在服务器上执行命令的终端。在 Linux 和 macOS 的终端或 Windows 10 和 11 的 PowerShell 中输入以下命令，并把 `IP_IR` 换成你自己伊朗服务器的 IP。第一次会问一个 `yes/no` 问题，答案是 `yes`。之后会要求输入 `root` 密码，通常在购买服务器的邮件或服务器服务商的面板里。如果你设置了用 SSH 密钥登录，就不会询问密码。输入密码时屏幕上不会显示任何内容，这是正常的。
+
+```sh
+ssh root@IP_IR
+```
+
+不知道服务器是什么系统？登录后输入 `cat /etc/os-release`。`PRETTY_NAME` 这一行会给出名称和版本。
+:::
+
+## 在线安装（推荐）
+
+以 `root` 用户在伊朗服务器上执行此命令。
+
+<Release name="panelOnlineCommand" as="code" />
+
+如果你用其他用户登录，请先输入 `sudo -i`。使用其他用户时，命令会在 `run get.sh as root` 处停止，不会安装任何内容。
+
+命令会从官方发布页面获取适合服务器的包，校验其签名和哈希，然后运行安装程序。哈希（hash）是文件的指纹，文件哪怕改动一个字符，指纹就会改变。签名表示 TunnelSaz 自己确认这个指纹属于它的文件。如果校验失败，不会安装任何内容。
+
+安装程序会问几个问题。全部按 Enter 即可采用方括号中的默认答案。每个问题的含义见[安装程序的问题](#安装程序的问题)。之后请前往[安装后](#安装后)。
+
+## 离线安装
+
+此方法适用于伊朗服务器无法访问发布页面的情况。
+
+1. 从官方发布页面（<Release name="releasePageUrl" />）或 TunnelSaz 的官方 Telegram 频道（<Release name="telegramChannel" as="channel" />）获取这三个文件：`tunnelsaz-panel-<VERSION>-linux-amd64.tar.gz`、`SHA256SUMS` 和 `SHA256SUMS.sig`。不要从其他任何地方获取文件。大多数服务器是 `amd64`。如果不确定，请查看[服务器架构](#服务器架构)。
+1. 将三个文件发送到伊朗服务器。在你自己的电脑上、文件所在的文件夹中执行以下命令。只需把 `IP_IR` 换成你自己伊朗服务器的 IP。`scp` 通过同一个 `ssh` 复制文件，并会询问服务器的 `root` 密码。在 Windows 中请在 PowerShell 中执行，并先用 `cd` 命令进入文件所在文件夹，例如 `cd Downloads`。
+
+   ```sh
+   scp tunnelsaz-panel-*.tar.gz SHA256SUMS SHA256SUMS.sig root@IP_IR:/root/
+   ```
+
+1. 不要跳过这一步。从 Telegram 或其他地方获取的文件可能已被篡改。此命令使用 TunnelSaz 的公钥（就在本指南中，而不是随文件提供）来验证哈希列表确实由 TunnelSaz 签名，且包与该列表一致。如果包改动了哪怕一个字节，校验就会失败。请以 `root` 用户在伊朗服务器上执行此命令。
+
+   <ReleaseVerify file="tunnelsaz-panel-[^ ]*\.tar\.gz" />
+
+   只有输出的最后一行是 `OK: the files are genuine` 时才继续。
+
+1. 运行安装程序。
+
+   ```sh
+   cd /root && tar -xzf tunnelsaz-panel-*.tar.gz && cd tunnelsaz-panel-*/ && ./install.sh
+   ```
+
+   像在线安装一样回答问题：全部按 Enter。
+
+## 安装后
+
+1. 安装程序最后会显示一个包含 `Panel address`、`User name` 和 `Password` 的框。这个账户是面板所有者，由安装程序自动创建。如果你没有自己设置密码，请立即把它记录在安全的地方，因为它不会再次显示。
+1. 在浏览器中完整打开 `Panel address`，包括最后一段。没有那一段，登录页面不会打开。
+1. 浏览器会给出安全警告，例如 Chrome 会显示 `Your connection is not private`。原因是面板的默认证书是自签名证书，也就是面板自己生成的，没有任何机构为其认证。对于你自己的面板，这没有问题。要确认，请点击地址旁的 `Not secure`，打开证书（certificate）详情，并对比其中的 `SHA-256` 指纹与安装输出中的 `TLS certificate SHA-256`。如果一致，点击 `Advanced` 再点击 `Proceed`。
+1. 用 `User name` 和 `Password` 登录。
+
+![面板登录页面，含用户名和密码输入框](../../../assets/shots/zh-cn/install-panel.png)
+
+安装程序还在这台服务器上安装了一个节点，所以伊朗服务器从现在起在“服务器”页面中显示为“已连接”。
+
+## 高级
+
+### 安装程序的问题
+
+- **管理员用户名和密码：** 登录面板所用的所有者账户。按 Enter 会生成随机密码。
+- **HTTPS 端口：** 面板在浏览器中开放的端口。按 Enter 会随机选择一个空闲端口。
+- **面板路径：** 面板地址末尾的一段秘密文字，这样只知道服务器 IP 的人找不到登录页面。
+- **证书：** HTTPS 证书保护浏览器与面板之间的连接。选项 1 是自签名证书，无需域名即可使用。要使用域名和有效证书，请查看[面板的 HTTPS](../configuration/#面板的-https)。
+
+### 安装命令选项
+
+两种安装方式都接受安装程序选项。在线安装时把它们加在命令末尾，离线安装时加在 `./install.sh` 末尾。几个常用选项：
+
+| 选项 | 作用 |
+| --- | --- |
+| `--port 8443` | 预先指定面板的 HTTPS 端口。 |
+| `--path NAME` | 指定面板的隐藏路径：8 到 64 个字母、数字、`-` 或 `_`。 |
+| `--admin-user NAME` | 指定所有者账户的用户名。 |
+| `--no-local-node` | 不在面板服务器上安装节点。 |
+| `--tls letsencrypt` | 为某个域名获取免费的 Let's Encrypt 证书。安装程序会询问域名和其他信息。 |
+| `--non-interactive` | 不询问任何问题，缺少任何内容都会报错。 |
+
+只有在线安装支持用 `--version 1.2.0` 安装指定版本而不是最新版本。完整选项列表可在包文件夹中用 `./install.sh --help` 查看。
+
+### 服务器架构
+
+在服务器上执行此命令。`x86_64` 请使用 `amd64` 包，`aarch64` 或 `arm64` 请使用 `arm64` 包。在线安装会自动识别架构。
+
+```sh
+uname -m
+```
+
+### 检查安装与面板命令
+
+```sh
+sudo tunnelsaz-panel status
+```
+
+`Panel:` 行应为 `active`，`Local node:` 行显示本台服务器的节点。`tunnelsaz` 是此命令的简短名称，两个名称作用相同。本指南统一写作 `tunnelsaz-panel`。
+
+### 安装位置
+
+面板包自带所有依赖，因此服务器上不需要 Docker、pip 或 Node.js。设置保存在 `/etc/tunnelsaz`，数据保存在 `/var/lib/tunnelsaz`。`/var/lib/tunnelsaz/ca` 文件夹存放面板的 CA 密钥，也就是面板用来识别其节点的密钥。请为它[做好备份](../maintenance/)，并在服务器之外保存一份。
+
+### 常见问题
+
+- **包校验失败。** 不要安装该包。检查包、`SHA256SUMS` 和 `SHA256SUMS.sig` 是否来自同一次发布，并确认你只从官方发布页面或官方频道获取了文件。
+- **登录页面打不开或看到 `404` 错误。** 用 `sudo tunnelsaz-panel path show` 查看完整的面板地址并打开它。如果浏览器仍无法连接服务器，请检查防火墙中的 HTTPS 端口。
+- **安装后面板无法启动。** 用 `sudo tunnelsaz-panel logs` 查看安装输出和面板日志。
+
+## 下一步
+
+[在国外服务器上安装节点并连接到面板](../install-node/)。

@@ -1,0 +1,12 @@
+{
+  "search.label": "جست‌وجو در مستندات",
+  "pagefind.search_label": "جست‌وجو در مستندات",
+  "pagefind.clear_search": "پاک‌کردن",
+  "pagefind.load_more": "نمایش نتایج بیشتر",
+  "pagefind.zero_results": "نتیجه‌ای برای «[SEARCH_TERM]» پیدا نشد",
+  "pagefind.one_result": "[COUNT] نتیجه برای «[SEARCH_TERM]»",
+  "pagefind.many_results": "[COUNT] نتیجه برای «[SEARCH_TERM]»",
+  "pagefind.alt_search": "نتیجه‌ای برای «[SEARCH_TERM]» پیدا نشد. نتایج «[DIFFERENT_TERM]» را ببین",
+  "pagefind.search_suggestion": "نتیجه‌ای برای «[SEARCH_TERM]» پیدا نشد. یکی از عبارت‌های پیشنهادی را امتحان کن",
+  "pagefind.searching": "در حال جست‌وجوی «[SEARCH_TERM]»…"
+}

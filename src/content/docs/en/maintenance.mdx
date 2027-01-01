@@ -1,0 +1,110 @@
+---
+title: Backup, restore and update
+description: Keep a backup of the panel's data and identity, update the panel and servers, and move the panel to another server.
+---
+
+import Release from '../../../components/Release.astro';
+
+This page says how to back up the panel, update the panel and the servers' nodes, and move the panel to another server. If the Iran server is lost, everything comes back with this same backup.
+
+## Create and verify a backup
+
+A backup keeps the database, settings and panel CA in one file. In “Configuration”, in the “Updates, backups and time” section, you can take a backup right now, turn on automatic backup, and set a password for backups. The panel does not keep the password itself, so write it down somewhere outside the server. Without it, no password-protected backup is restored.
+
+![The “Configuration” page with the “Updates, backups and time” section](../../../assets/shots/en/maintenance.png)
+
+You can also take a backup from the terminal. The first command prints a line like `Backup written to /var/lib/tunnelsaz/backups/tunnelsaz-backup-20261214T103000Z.tar.gz`. In the second command, replace `BACKUP_FILE` with that full path.
+
+```sh
+sudo tunnelsaz-panel backup
+sudo tunnelsaz-panel backup verify BACKUP_FILE
+```
+
+If the backup has a password, verification without the password checks only the file header. For a full check, give the file that holds the password with `--passphrase-file`.
+
+All servers trust the panel CA. The CA is the seal specific to your panel, and each server's node answers only to a panel that has this same seal. If you lose it, every server must be installed again and connected to the panel. So keep one backup outside the panel server and separate from its password.
+
+:::tip[How do I take the backup off the server?]
+On your own computer, not on the server, run this command and replace only `IP_IR` with the IP of your own Iran server. This command copies all backups in the panel's backup folder. The final dot of the command means “this same folder I am in now”, so the files are saved next to the other files in that folder.
+
+```sh
+scp 'root@IP_IR:/var/lib/tunnelsaz/backups/tunnelsaz-backup-*' .
+```
+:::
+
+## Update the panel
+
+The panel does not download or install anything itself. When a new version is released, in “Configuration”, in the “Updates, backups and time” section, the message “Version … is available” appears.
+
+1. [Take a backup](#create-and-verify-a-backup) and keep it outside the server.
+1. Run the same online install command again as the `root` user on the Iran server.
+
+   <Release name="panelOnlineCommand" as="code" />
+
+1. Sign in to the panel and check that the servers are “Connected”. If you have a paid license, on the “License” page check that “Online check until” has a new date.
+1. After the panel, [update the servers' nodes](#update-the-nodes).
+
+If the Iran server cannot reach the release page, get the new package, `SHA256SUMS` and `SHA256SUMS.sig` as in [Offline install](../install-panel/#offline-install) and send them to `/root` on the Iran server. Then run this command. The command installs only when the release signature is correct.
+
+```sh
+cd /root && sudo tunnelsaz-panel update tunnelsaz-panel-*.tar.gz
+```
+
+The installer updates the previous install in place and settings and data stay. Before every change a backup is taken of the database and panel CA, and if the new version does not come up, the previous version comes back. The Iran server's node is updated with the panel too, unless you run `./install.sh` with `--skip-local-node`. An older version is installed over a newer one only with `--allow-downgrade`.
+
+With the Free plan, tunnels keep working during the update. With a paid plan, updating the Iran server's node cuts that server's tunnels for a few seconds, and then the paid tunnels wait for the first fresh [Online check](../license/#online-check). If the panel can reach the license service, this wait is only a few more seconds.
+
+## Update the nodes
+
+Each panel package has the signed node file for that same version. After updating the panel, go to each server's page. The “Node update” card shows the current version and the version that comes with the panel, and updates the node with one button. If the new version does not come up within 90 seconds, the node goes back to the previous version by itself. The server's connection to the panel also stays.
+
+With the Free plan, tunnels keep working during the node update. If you have a paid license, all tunnels on that server are cut for a few seconds, and after the node comes up and gets a fresh [Online check](../license/#online-check) from the panel, they come back up by themselves. So start the update with one server and do it at a low-traffic time.
+
+If the panel cannot reach a server, put the file `tunnelsaz-node-linux-<ARCH>` and the `.release` file next to it from the `node` folder in the panel package (`<ARCH>` is `amd64` for most servers, and `uname -m` on the server tells it: `x86_64` means `amd64` and `aarch64` means `arm64`) with the same names in a folder on that server, and run this command from that same folder as the `root` user. This command checks the file's signature with the `.release` file.
+
+```sh
+tunnelsaz-node update ./tunnelsaz-node-linux-<ARCH>
+```
+
+## Restore
+
+Restore is done only while the panel is off. In the second command, replace `BACKUP_FILE` with the full path of the backup file on this same server.
+
+```sh
+sudo tunnelsaz-panel stop
+sudo tunnelsaz-panel restore BACKUP_FILE
+sudo tunnelsaz-panel start
+```
+
+If the backup has a password, the command asks for it. If you run the command in a script, put the password in a file and give its path with `--passphrase-file`. After restoring, check each server's connection status. If one server's status is newer than the panel's status, a message appears on the service card and the panel does not change it until you confirm.
+
+### Move the panel to a new server
+
+On the new server, first restore the backup and then install. Restore does not replace the panel CA with another CA, so if the installer has created a new panel on that server, the previous panel's backup is rejected. Unpack the package and run these from its folder as the `root` user. Replace `BACKUP_FILE` with the full path of the backup file on the new server:
+
+```sh
+./bin/tunnelsaz-panel restore BACKUP_FILE
+./install.sh
+```
+
+The installer finds the restored data and installs the panel on it. The activation code stays the same. If you have a paid license, read [One panel at a time](../license/#one-panel-at-a-time): as long as the previous panel is on and connected, the license stays on it and the bot asks you which one to keep.
+
+These are left to do on the new server:
+
+- **The panel server's own node:** if the previous panel had a node on its own server, that server stays in the server list, but its node is not installed on the new server. Open that server's page, choose “Reconnect” from the menu and run the command the panel gives on the new server. The other servers connect by themselves.
+- **The new IP:** if the server's IP changed, edit the panel server and set “Server's public address” to the new IP. Until you do, the other server of a reverse tunnel still connects to the previous IP. If you chose a specific source IP for a tunnel, or wrote the previous IP in your users' configs, change those too.
+- **The domain certificate:** the HTTPS certificate of a domain is not in the backup. The panel starts with a self-signed certificate. Point the domain to the new server's IP and get the certificate again ([Panel HTTPS](../configuration/#panel-https)).
+
+## Uninstall
+
+```sh
+sudo tunnelsaz-panel uninstall
+```
+
+This command keeps the panel data. The `--purge` option also deletes the panel data and CA, and `--with-node` also removes this server's node and its tunnels. Before these options, keep a backup outside the server and see which services depend on this server's node.
+
+To remove the node from a server, run `tunnelsaz-node uninstall` on that same server. This command removes the service and the node file. The `--purge` option also deletes the tunnels, settings, node key and its connection to the panel, and puts the [Server optimization](../optimize/) settings back to how they were before TunnelSaz. Then also delete the server from the “Servers” page.
+
+## Next step
+
+If something does not work after a restore or update, see [Fix connection errors](../troubleshooting/).

@@ -1,0 +1,50 @@
+---
+title: Cadena de túneles
+description: Haz pasar el tráfico por varios servidores en cadena, por ejemplo desde el servidor de Irán a un servidor intermedio y después al servidor exterior.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+En la cadena de túneles (chain), el tráfico, en lugar de pasar por un solo túnel directo, pasa por varios servidores en cadena. Es como cuando, para llegar a una ciudad lejana, primero vas a una ciudad a mitad de camino y desde allí sigues. Esta página explica cuándo sirve una cadena y cómo crearla.
+
+La cadena sirve para esto:
+
+- La ruta directa entre el servidor de Irán y el servidor exterior es lenta o inestable, pero ambos tienen una buena ruta a un tercer servidor.
+- Quieres que el tráfico salga por un país concreto en el que no está tu servidor de destino.
+
+La cadena tiene de 3 a 5 servidores y está incluida en los planes Pro y Plus ([Planes](../plans/)).
+
+<Lab scene="chain" />
+
+## Ejemplo
+
+Para esta página, el ejemplo fijo de la guía necesita un tercer servidor: el «Servidor intermedio» con la dirección `IP_MIANI`. La ruta es esta:
+
+**Servidor de Irán** (servidor de origen, los usuarios se conectan a su puerto `18080`) → **Servidor intermedio** → **Servidor exterior** (servidor de destino, la aplicación en el puerto `8080`)
+
+Los tres servidores deben estar conectados al panel de antemano ([Instalar nodo](../install-node/)).
+
+## Crear la cadena
+
+1. En la página «Túneles», pulsa el botón «Nueva cadena».
+1. Escribe un «Nombre», por ejemplo `web-chain`.
+1. Pon «Servidor de origen» en el servidor de Irán y «Servidor de destino» en el servidor exterior.
+1. Pon «Servidor intermedio» en el servidor intermedio. Con «Añadir servidor intermedio» añade hasta tres servidores intermedios. Cada servidor aparece solo una vez en la cadena.
+1. Para cada eslabón de la cadena, elige «Motor del eslabón de …» y «transporte». Un eslabón es el tramo de camino entre dos servidores seguidos. En este ejemplo hay dos eslabones: Irán al intermedio e intermedio al exterior. Cada eslabón puede tener su propio motor.
+1. Escribe el protocolo y los puertos como en [Crear el primer túnel](../quickstart/): puerto de entrada `18080` y dirección de destino `127.0.0.1` con puerto de destino `8080`.
+1. Pulsa «Crear cadena».
+
+## ¿Cómo se ve la cadena en el panel?
+
+El panel crea un servicio separado por cada eslabón. En el ejemplo anterior verás dos servicios en la página «Túneles», con las etiquetas «Cadena 1 de 2» y «Cadena 2 de 2» y una línea «Ruta:» que trae los nombres de los tres servidores en orden.
+
+- Solo el primer eslabón abre tus puertos en el servidor de Irán. Los eslabones siguientes toman en el servidor intermedio puertos entre `20000` y `29999` que el panel elige por su cuenta. Estos puertos solo son accesibles desde dentro del mismo servidor y no hace falta abrirlos en el firewall.
+- Cada eslabón cuenta como un servicio. Así, una cadena de dos eslabones ocupa dos servicios del límite de servicios de tu plan.
+- Los puertos y el protocolo de un eslabón se cambian solo junto con la cadena completa.
+- Eliminar uno de los eslabones elimina la cadena completa. Antes de eliminar, el panel avisa: «... es uno de los 2 eslabones de una cadena. Se eliminarán todos los eslabones de la cadena con sus túneles y su tráfico se cortará.»
+
+Los motores que trabajan dentro del propio kernel del servidor (Kernel Link, Kernel Forward, IPX y WireGuard) y AmneziaWG solo pueden ser el primer eslabón. En la página «Protocolos», junto a los motores del kernel está escrito «Integrado en el panel» ([Elegir el motor](../engines/#página-protocolos-del-panel)).
+
+## Siguiente paso
+
+Cada eslabón es como un servicio normal y sus tareas diarias están en [Gestión de servicios y túneles](../services/).

@@ -1,0 +1,43 @@
+---
+title: ¿Cómo funciona un túnel?
+description: Mira cómo los datos van de un servidor a otro por el túnel y qué hacen el motor y el método de transporte en este camino.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+Esta página es para quien quiere saber qué pasa dentro del túnel. No hace falta leerla para trabajar con TunnelSaz. Si todavía no has leído [¿Qué es TunnelSaz?](../what-is-tunnelsaz/), mira primero esa página.
+
+## El túnel en una frase
+
+Un túnel (tunnel) es un camino entre dos servidores que lleva los datos de un programa del primer servidor al segundo. El usuario solo ve el primer servidor y también recibe la respuesta desde ese mismo servidor.
+
+Recuerda los dos edificios de la página anterior. El invitado entra por la puerta del primer edificio y llega al segundo por un pasillo. El túnel es ese pasillo.
+
+## Cómo pasan los datos por el túnel
+
+En el ejemplo fijo de esta guía, los usuarios se conectan al puerto de entrada `18080` del servidor de Irán (`IP_IR`) y el programa está en el puerto objetivo `8080` del servidor extranjero (`IP_KHAREJ`).
+
+1. El nodo en el servidor de Irán recibe la conexión del usuario.
+1. El motor (engine) empaqueta los datos y los envía al servidor extranjero por el túnel. Empaquetar significa que los datos del usuario se meten dentro de la conexión del túnel, como una carta que se pone dentro de otro sobre.
+1. El motor en el servidor extranjero abre el sobre y entrega los datos al programa en el puerto `8080`.
+1. La respuesta del programa vuelve por el mismo camino.
+
+## Modelo tridimensional
+
+El modelo de abajo muestra este mismo camino con nombres genéricos. «Servidor público A» ocupa el lugar del servidor de Irán, «Nodo de la oficina B» el del servidor extranjero, y «Servicio privado» el del programa en el puerto `8080`. Prueba «Acceso directo» y «A través del túnel» para ver dónde están los datos en cada etapa.
+
+<Lab scene="tunnel" />
+
+En este modelo, primero B se conecta a A. A esto se le llama túnel inverso. Después, cada solicitud que llega a A va a B por esa misma conexión. La diferencia entre el túnel directo y el inverso está en [Tipos de túnel y elección del motor](../engines/).
+
+## Motor y método de transporte
+
+El motor es el programa que crea el túnel, como Rathole o GOST. El método de transporte (transport) es la forma del tráfico entre los dos servidores, por ejemplo `tcp` simple o `wss`, que se parece al tráfico web. Algunos métodos cifran los datos para que los servidores intermedios no vean su contenido, como una carta escrita en un idioma en clave cuyo idioma solo tiene el receptor. Otros solo los mueven. Qué motor y qué método funcionan mejor en tu ruta depende de la red entre los dos servidores. El [Buscador de túneles](../tunnel-finder/) prueba esto por ti.
+
+## Si el panel no está disponible
+
+El panel solo gestiona los túneles. El tráfico del usuario no pasa por el panel, sino que va directo entre los nodos de los dos servidores. Por eso los túneles del plan gratuito funcionan también sin el panel. Los túneles de pago son distintos. Solo funcionan mientras la verificación en línea de la licencia sea válida, y esa verificación llega a través del panel. Si el panel no llega al servicio de licencias durante 4 días, o un servidor se reinicia (es decir, se apaga y se vuelve a encender) mientras el panel está apagado, los túneles de pago se quedan en pausa hasta que vuelva la conexión. Los detalles están en [Licencia y verificación en línea](../license/#verificación-en-línea).
+
+## Paso siguiente
+
+Para crear tu primer túnel, mira [Inicio rápido](../getting-started/).

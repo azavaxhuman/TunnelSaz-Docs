@@ -1,0 +1,34 @@
+---
+title: Buscador de túneles
+description: Prueba varios motores y métodos de transporte entre dos servidores y compara los resultados.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+Esta página explica cómo usar el Buscador de túneles para averiguar qué motor y qué método de transporte funcionan entre tus dos servidores. El Buscador de túneles prueba varios motores y métodos de transporte entre esos mismos dos servidores y muestra por cuál pasa el tráfico y cuáles son la velocidad y la latencia de cada uno. En el plan gratuito, el Buscador de túneles se ejecuta 3 veces durante toda la vida del panel.
+
+<Lab scene="finder" />
+
+## Requisitos previos
+
+En la página «Servidores» ten al menos dos servidores «Conectados», como el servidor de Irán y el servidor extranjero. Los métodos que se pueden probar dependen de los servidores elegidos y de la licencia del panel.
+
+## Ejecutar la prueba
+
+1. Abre «Buscador de túneles».
+1. En el paso «Servidores», pon el servidor de Irán como «Servidor de origen» y el servidor extranjero como «Servidor de destino».
+1. En el paso «Configuración de la prueba», elige los métodos de transporte que quieres probar. Para empezar, puedes dejar los ajustes de duración de la prueba en el valor sugerido del panel.
+1. En el paso «Ejecución y resultado», pulsa «Iniciar prueba». Si ya tienes un resultado para estos mismos dos servidores, este botón es «Repetir prueba».
+1. Al terminar la prueba, mira en la vista «Túneles» el resultado y la puntuación de los métodos. Si quieres saber dónde se detuvo una prueba, abre «Registro de ejecución».
+
+![Página «Buscador de túneles» con el resultado de varios métodos de transporte entre dos servidores](../../../assets/shots/es/tunnel-finder.png)
+
+## Usar el resultado
+
+Para un servicio que necesita respuesta rápida, lee su latencia y su variación junto a la velocidad. Si quieres probar uno de los métodos en tu propio servicio y ves el botón «Añadir este túnel a un servicio», elige el servicio desde ahí. Después conéctate al servicio desde el lado del usuario para medir el resultado con tu propio tráfico real.
+
+Si no hay ninguna opción para probar, elige otro par de servidores. Si un método se ejecutó pero la prueba de velocidad no dio resultado, mira el «Registro de ejecución» y revisa el acceso a la dirección de prueba.
+
+## Paso siguiente
+
+Después de elegir el túnel, mide su velocidad y su estabilidad en tu propio servicio: [Medir velocidad y estabilidad](../performance/).

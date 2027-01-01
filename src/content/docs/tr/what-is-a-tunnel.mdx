@@ -1,0 +1,43 @@
+---
+title: Tünel nasıl çalışır?
+description: Verinin tünel üzerinden bir sunucudan diğerine nasıl ulaştığını ve motora ve taşıma yöntemine bu yolda ne düştüğünü görün.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+Bu sayfa, tünelin içinde ne olup bittiğini bilmek isteyen içindir. TunnelSaz ile çalışmak için okumanız gerekmez. Henüz [TunnelSaz nedir?](../what-is-tunnelsaz/) bölümünü okumadıysanız önce ona bakın.
+
+## Tek cümlede tünel
+
+Tünel (tunnel), bir programın verisini ilk sunucudan ikinci sunucuya taşıyan iki sunucu arasındaki yoldur. Kullanıcı yalnızca ilk sunucuyu görür ve yanıtı da aynı sunucudan alır.
+
+Önceki sayfadaki o iki binayı hatırlayın. Konuk ilk binanın kapısından girer ve koridordan ikinci binaya ulaşır. Tünel o koridordur.
+
+## Veri tünelden nasıl geçer
+
+Bu kılavuzun sabit örneğinde kullanıcılar İran sunucusunun `18080` giriş portuna (`IP_IR`) bağlanır ve program yurt dışı sunucusunun `8080` hedef portundadır (`IP_KHAREJ`).
+
+1. İran sunucusundaki düğüm kullanıcının bağlantısını alır.
+1. Motor (engine) veriyi paketler ve tünel üzerinden yurt dışı sunucusuna gönderir. Paketleme, kullanıcı verisinin tünel bağlantısının içine konmasıdır; başka bir zarfın içine konmuş bir mektup gibi.
+1. Yurt dışı sunucusundaki motor zarfı açar ve veriyi `8080` portundaki programa teslim eder.
+1. Programın yanıtı aynı yoldan geri döner.
+
+## Üç boyutlu model
+
+Aşağıdaki model aynı yolu genel adlarla gösterir. “Genel sunucu A” İran sunucusunun, “B ofis düğümü” yurt dışı sunucusunun ve “Özel hizmet” `8080` portundaki programın yerine geçer. “Doğrudan erişim” ve “Tünel üzerinden” seçeneklerini deneyin ki verinin her adımda nerede olduğunu görün.
+
+<Lab scene="tunnel" />
+
+Bu modelde önce B, A’ya bağlanır. Buna ters tünel denir. Sonra A’ya ulaşan her istek aynı bağlantıdan B’ye gider. Doğrudan ve ters tünelin farkı [tünel türleri ve motor seçimi](../engines/) bölümünde verilmiştir.
+
+## Motor ve taşıma yöntemi
+
+Motor, tüneli oluşturan programdır, örneğin Rathole ya da GOST. Taşıma yöntemi (transport), iki sunucu arasındaki trafiğin biçimidir; örneğin sade `tcp` ya da web trafiğine benzeyen `wss`. Bazı yöntemler veriyi şifreler ki yoldaki sunucular içeriğini görmesin; gizli bir dille yazılmış ve anahtarı yalnızca alıcıda olan bir mektup gibi. Bazıları yalnızca onu taşır. Hangi motorun ve yöntemin sizin rotanızda daha iyi çalıştığı iki sunucu arasındaki ağa bağlıdır. [Tünel Bulucu](../tunnel-finder/) bunu sizin için dener.
+
+## Panel erişilebilir değilse
+
+Panel tünelleri yalnızca yönetir. Kullanıcı trafiği panelden geçmez, doğrudan iki sunucunun düğümleri arasında gider. Bu yüzden ücretsiz plandaki tüneller panel olmadan da çalışır. Ücretli tüneller farklıdır. Onlar yalnızca lisansın çevrimiçi doğrulaması geçerli olduğu sürece çalışır ve bu doğrulama panel üzerinden gelir. Panel 4 gün boyunca lisans hizmetine ulaşamazsa, ya da bir sunucu panel kapalıyken yeniden başlarsa (yani kapanıp yeniden açılırsa), ücretli tüneller bağlantı geri gelene kadar durur. Ayrıntılar [lisans ve çevrimiçi doğrulama](../license/#çevrimiçi-doğrulama) bölümündedir.
+
+## Sonraki adım
+
+İlk tüneli oluşturmak için [hızlı başlangıç](../getting-started/) bölümüne bakın.

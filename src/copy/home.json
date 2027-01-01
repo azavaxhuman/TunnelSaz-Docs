@@ -1,0 +1,1605 @@
+{
+  "root": {
+    "hero": {
+      "title": [
+        "هر تانلی خواستی بساز",
+        "نگران قطعی نباش!"
+      ],
+      "text": "تانل‌ساز با یه دستور نصب می‌شه، بهترین مسیر بین سرورهات رو خودش پیدا می‌کنه و اگه تانلی قطع شد، کاربرها رو می‌بره روی تانل بعدی.",
+      "start": "شروع کن",
+      "startSlug": "getting-started",
+      "features": "همه‌ی امکانات",
+      "featuresSlug": "features",
+      "sceneLabel": "کره‌ی زمین که سرور ایران را با تانل‌های سبز به دو سرور خارج وصل نشان می‌دهد",
+      "entry": "سرور ایران",
+      "exit": "سرور خارج",
+      "showcase": {
+        "title": "بدون SSH زدن وضعیت تانل‌هات رو ببین!",
+        "text": "پنل حال هر سرور و هر تانل رو زنده نشونت می‌ده، بهترین تانل رو برات پیدا می‌کنه و اگه چیزی قطع شد، توی تلگرام خبرت می‌کنه.",
+        "label": "نمونه‌ای از صفحه‌های پنل",
+        "routes": {
+          "title": "سرویس وب",
+          "rows": [
+            [
+              "تانل ۱",
+              "Rathole / tcp",
+              "به فنلاند",
+              "فعال",
+              "۴۲ ms"
+            ],
+            [
+              "تانل ۲",
+              "GOST / ws",
+              "به آلمان",
+              "پشتیبان",
+              "۵۸ ms"
+            ],
+            [
+              "تانل ۳",
+              "Xray / reality",
+              "به هلند",
+              "پشتیبان",
+              "۶۷ ms"
+            ]
+          ]
+        },
+        "finder": {
+          "title": "تانل‌یاب: ایران و فنلاند",
+          "summary": "۵ از ۸ تانل کار کرد",
+          "rows": [
+            [
+              "Rathole / tcp",
+              "امتیاز ۹۴"
+            ],
+            [
+              "Xray / reality",
+              "امتیاز ۸۸"
+            ],
+            [
+              "GOST / ws",
+              "امتیاز ۸۱"
+            ]
+          ],
+          "failed": "Hysteria 2: پورت UDP روی این مسیر بسته است."
+        },
+        "alerts": {
+          "title": "تانل‌ساز",
+          "messages": [
+            "سرویس وب خودکار از تانل ۱ (rathole/tcp) به تانل ۲ (gost/ws) رفت: تانل قبلی سالم نبود.",
+            "سرور فنلاند دوباره جواب می‌دهد (پس از ۳ دقیقه)."
+          ]
+        }
+      },
+      "bento": {
+        "title": "هر کاری که الان دستی می‌کنی، پنل خودش انجام می‌ده"
+      },
+      "chapters": [
+        {
+          "anchor": "install",
+          "title": "نصب و راه‌اندازی با یه دستور",
+          "pain": "نه فایل تنظیمات دستی لازم داره، نه دستورهای طولانی که با یه اشتباه کوچیک همه‌چی رو خراب کنن."
+        },
+        {
+          "anchor": "finder",
+          "title": "پیدا کردن بهترین تانل بین دو سرور",
+          "pain": "لازم نیست موتورها رو یکی‌یکی امتحان کنی. تانل‌یاب همه رو با هم تست می‌کنه."
+        },
+        {
+          "anchor": "engines",
+          "title": "بیشتر از ۲۰ موتور تانل توی یه پنل",
+          "pain": "اگه یه موتور روی مسیرت بسته شد، یکی دیگه رو امتحان می‌کنی، بدون این‌که اسکریپت جدا پیدا کنی."
+        },
+        {
+          "anchor": "failover",
+          "title": "تانل قطع شد؟ کاربرها خودکار می‌رن روی تانل پشتیبان",
+          "pain": "لازم نیست پای سیستم باشی. نود خودش کاربرها رو جابه‌جا می‌کنه، حتی وقتی پنل خاموشه."
+        },
+        {
+          "anchor": "alerts",
+          "title": "از قطعی‌ها خبردار شو!",
+          "pain": "قبل از این‌که کاربرها بهت پیام بدن، ربات تلگرام خودت خبرت می‌کنه."
+        },
+        {
+          "anchor": "security",
+          "title": "امنیت پنل و بکاپ خودکار",
+          "pain": "به هر همکار یه حساب جدا می‌دی تا رمز پنل دست‌به‌دست نشه."
+        },
+        {
+          "anchor": "daily",
+          "title": "کار روزمره با پنل، سریع و راحت",
+          "pain": "هر صفحه یا سروری رو با چند تا حرف پیدا می‌کنی، نه با چند دقیقه گشتن توی منوها."
+        }
+      ],
+      "how": {
+        "title": "از نصب تا اولین تانل، فقط چهار قدم",
+        "label": "نمودار سرور ایران، دو سرور خارج و کاربرها با تانل‌های بینشان",
+        "users": "کاربرها",
+        "panel": "پنل و نود",
+        "iran": "سرور ایران",
+        "exitA": "سرور فنلاند",
+        "exitB": "سرور آلمان",
+        "steps": [
+          [
+            "پنل رو روی سرورت نصب کن",
+            "یه دستور توی ترمینال سرور می‌زنی و پنل توی مرورگر باز می‌شه."
+          ],
+          [
+            "سرورهای خارج رو وصل کن",
+            "دستور نصب نود رو از خود پنل برمی‌داری و روی هر سرور اجراش می‌کنی."
+          ],
+          [
+            "تانل‌یاب رو بزن",
+            "تانل‌یاب همه‌ی تانل‌ها رو امتحان می‌کنه و تو بهترینش رو به سرویست اضافه می‌کنی."
+          ],
+          [
+            "خیالت راحت باشه",
+            "کاربرها از تانل اصلی رد می‌شن و اگه قطع شد، نود اون‌ها رو می‌بره روی تانل پشتیبان."
+          ]
+        ]
+      },
+      "pricing": {
+        "title": "رایگان شروع کن، هر وقت لازم شد ارتقا بده",
+        "text": "پلن‌های پولی ماهانه‌ن و از ربات تلگرام ⁦@Tunnelsazbot⁩ می‌خریشون. قیمت روز رو هم خود ربات بهت می‌گه.",
+        "bot": "https://t.me/Tunnelsazbot",
+        "month": "در ماه",
+        "popular": "پیشنهاد ما",
+        "compare": "مقایسه‌ی کامل پلن‌ها",
+        "compareSlug": "plans",
+        "rows": [
+          "سرور",
+          "سرویس",
+          "تانل در هر سرویس",
+          "پورت در هر سرویس",
+          "مسیر پشتیبان خودکار و پخش بار",
+          "موتورهای ویژه",
+          "تانل‌یاب",
+          "هشدار و بکاپ در ربات خودت",
+          "IP واقعی کاربر",
+          "ادمین اضافه"
+        ],
+        "plans": [
+          {
+            "name": "Free",
+            "price": "رایگان",
+            "for": "برای امتحان و یه سرویس کوچیک",
+            "values": [
+              "۲",
+              "۱",
+              "۲",
+              "۱",
+              "",
+              "",
+              "۳ بار",
+              "فقط هشدار ورود",
+              "",
+              ""
+            ],
+            "cta": "نصب رایگان",
+            "href": "getting-started"
+          },
+          {
+            "name": "Pro",
+            "price": "۳ دلار",
+            "for": "برای کاری که قطعی براش گرون تموم می‌شه",
+            "values": [
+              "۱۰",
+              "۵",
+              "۵",
+              "۵۰",
+              true,
+              true,
+              "بدون سقف",
+              true,
+              "",
+              ""
+            ],
+            "cta": "خرید Pro توی ربات",
+            "href": "bot",
+            "featured": true
+          },
+          {
+            "name": "Plus",
+            "price": "۶ دلار",
+            "for": "برای شبکه‌های بزرگ و کار تیمی",
+            "values": [
+              "۳۰",
+              "بدون سقف",
+              "بدون سقف",
+              "بدون سقف",
+              true,
+              true,
+              "بدون سقف",
+              true,
+              true,
+              true
+            ],
+            "cta": "خرید Plus توی ربات",
+            "href": "bot"
+          }
+        ],
+        "yes": "دارد",
+        "no": "ندارد"
+      },
+      "endTitle": "اولین تانلت رو همین امروز بساز",
+      "endText": "پنل رو نصب کن، اولین سرور رو وصل کن و تانل بساز. راهنمای شروع قدم‌به‌قدم کنارته.",
+      "docs": {
+        "title": "همه‌ی راهنماها",
+        "text": "از نصب تا عیب‌یابی، هر چی لازم داری همین‌جاست."
+      }
+    }
+  },
+  "en": {
+    "hero": {
+      "title": [
+        "Create any tunnel you want",
+        "Do not worry about outages!"
+      ],
+      "text": "TunnelSaz installs with one command, finds the best path between your servers itself, and if a tunnel goes down, moves users to the next tunnel.",
+      "start": "Get started",
+      "startSlug": "getting-started",
+      "features": "All features",
+      "featuresSlug": "features",
+      "sceneLabel": "A globe showing the Iran server connected to two foreign servers with green tunnels",
+      "entry": "Iran server",
+      "exit": "Foreign server",
+      "showcase": {
+        "title": "See your tunnel status without SSH!",
+        "text": "The panel shows you the live state of each server and each tunnel, finds the best tunnel for you, and if something goes down, tells you on Telegram.",
+        "label": "A sample of the panel's pages",
+        "routes": {
+          "title": "Web service",
+          "rows": [
+            [
+              "Tunnel 1",
+              "Rathole / tcp",
+              "to Finland",
+              "Active",
+              "42 ms"
+            ],
+            [
+              "Tunnel 2",
+              "GOST / ws",
+              "to Germany",
+              "Backup",
+              "58 ms"
+            ],
+            [
+              "Tunnel 3",
+              "Xray / reality",
+              "to the Netherlands",
+              "Backup",
+              "67 ms"
+            ]
+          ]
+        },
+        "finder": {
+          "title": "Tunnel Finder: Iran and Finland",
+          "summary": "5 of 8 tunnels worked",
+          "rows": [
+            [
+              "Rathole / tcp",
+              "Score 94"
+            ],
+            [
+              "Xray / reality",
+              "Score 88"
+            ],
+            [
+              "GOST / ws",
+              "Score 81"
+            ]
+          ],
+          "failed": "Hysteria 2: the UDP port is closed on this path."
+        },
+        "alerts": {
+          "title": "TunnelSaz",
+          "messages": [
+            "The web service moved automatically from Tunnel 1 (rathole/tcp) to Tunnel 2 (gost/ws): the previous tunnel was not healthy.",
+            "The Finland server answers again (after 3 minutes)."
+          ]
+        }
+      },
+      "bento": {
+        "title": "Everything you do by hand now, the panel does itself"
+      },
+      "chapters": [
+        {
+          "anchor": "install",
+          "title": "Install and set up with one command",
+          "pain": "It needs no manual config files and no long commands that one small mistake can break."
+        },
+        {
+          "anchor": "finder",
+          "title": "Find the best tunnel between two servers",
+          "pain": "You do not need to test the engines one by one. Tunnel Finder tests them all together."
+        },
+        {
+          "anchor": "engines",
+          "title": "More than 20 tunnel engines in one panel",
+          "pain": "If one engine is blocked on your path, you try another without finding a separate script."
+        },
+        {
+          "anchor": "failover",
+          "title": "Tunnel down? Users move to the backup tunnel automatically",
+          "pain": "You do not need to sit at the system. The node moves users itself, even when the panel is off."
+        },
+        {
+          "anchor": "alerts",
+          "title": "Get notified of outages!",
+          "pain": "Before users message you, your own Telegram bot tells you."
+        },
+        {
+          "anchor": "security",
+          "title": "Panel security and automatic backup",
+          "pain": "You give each colleague a separate account so the panel password is not passed around."
+        },
+        {
+          "anchor": "daily",
+          "title": "Everyday work with the panel, fast and easy",
+          "pain": "You find every page or server with a few letters, not with minutes of searching through menus."
+        }
+      ],
+      "how": {
+        "title": "From install to the first tunnel, only four steps",
+        "label": "Diagram of the Iran server, two foreign servers and users with tunnels between them",
+        "users": "Users",
+        "panel": "Panel and node",
+        "iran": "Iran server",
+        "exitA": "Finland server",
+        "exitB": "Germany server",
+        "steps": [
+          [
+            "Install the panel on your server",
+            "You run one command in the server terminal and the panel opens in the browser."
+          ],
+          [
+            "Connect the foreign servers",
+            "You take the node install command from the panel and run it on each server."
+          ],
+          [
+            "Run Tunnel Finder",
+            "Tunnel Finder tests all tunnels and you add the best one to your service."
+          ],
+          [
+            "Relax",
+            "Users pass through the main tunnel, and if it goes down, the node moves them to the backup tunnel."
+          ]
+        ]
+      },
+      "pricing": {
+        "title": "Start for free, upgrade whenever you need",
+        "text": "Paid plans are monthly and you buy them from the Telegram bot @Tunnelsazbot. The bot itself tells you the current price.",
+        "bot": "https://t.me/Tunnelsazbot",
+        "month": "per month",
+        "popular": "Our pick",
+        "compare": "Full plan comparison",
+        "compareSlug": "plans",
+        "rows": [
+          "Servers",
+          "Services",
+          "Tunnels per service",
+          "Ports per service",
+          "Automatic backup route and load balancing",
+          "Special engines",
+          "Tunnel Finder",
+          "Alerts and backup in your own bot",
+          "User's real IP",
+          "Extra admins"
+        ],
+        "plans": [
+          {
+            "name": "Free",
+            "price": "Free",
+            "for": "To try it out and for one small service",
+            "values": [
+              "2",
+              "1",
+              "2",
+              "1",
+              "",
+              "",
+              "3 times",
+              "Sign-in alert only",
+              "",
+              ""
+            ],
+            "cta": "Install for free",
+            "href": "getting-started"
+          },
+          {
+            "name": "Pro",
+            "price": "3 dollars",
+            "for": "For work where an outage costs you a lot",
+            "values": [
+              "10",
+              "5",
+              "5",
+              "50",
+              true,
+              true,
+              "Unlimited",
+              true,
+              "",
+              ""
+            ],
+            "cta": "Buy Pro in the bot",
+            "href": "bot",
+            "featured": true
+          },
+          {
+            "name": "Plus",
+            "price": "6 dollars",
+            "for": "For large networks and teamwork",
+            "values": [
+              "30",
+              "Unlimited",
+              "Unlimited",
+              "Unlimited",
+              true,
+              true,
+              "Unlimited",
+              true,
+              true,
+              true
+            ],
+            "cta": "Buy Plus in the bot",
+            "href": "bot"
+          }
+        ],
+        "yes": "Yes",
+        "no": "No"
+      },
+      "endTitle": "Build your first tunnel today",
+      "endText": "Install the panel, connect the first server and create a tunnel. The step-by-step getting-started guide is here for you.",
+      "docs": {
+        "title": "All guides",
+        "text": "From installation to troubleshooting, everything you need is here."
+      }
+    }
+  },
+  "zh-cn": {
+    "hero": {
+      "title": [
+        "想建什么隧道就建什么隧道",
+        "不用担心断线！"
+      ],
+      "text": "TunnelSaz 用一条命令就能装好，自己找到服务器之间的最佳线路，隧道一断就把用户切到下一条隧道。",
+      "start": "开始",
+      "startSlug": "getting-started",
+      "features": "全部功能",
+      "featuresSlug": "features",
+      "sceneLabel": "地球显示伊朗服务器通过绿色隧道连接到两台国外服务器",
+      "entry": "伊朗服务器",
+      "exit": "国外服务器",
+      "showcase": {
+        "title": "不用 SSH，也能看到隧道状态！",
+        "text": "面板实时显示每台服务器和每条隧道的状态，为你找出最佳隧道，有东西断开时还会在 Telegram 通知你。",
+        "label": "面板页面示例",
+        "routes": {
+          "title": "Web 服务",
+          "rows": [
+            [
+              "隧道 1",
+              "Rathole / tcp",
+              "到芬兰",
+              "活动",
+              "42 ms"
+            ],
+            [
+              "隧道 2",
+              "GOST / ws",
+              "到德国",
+              "备用",
+              "58 ms"
+            ],
+            [
+              "隧道 3",
+              "Xray / reality",
+              "到荷兰",
+              "备用",
+              "67 ms"
+            ]
+          ]
+        },
+        "finder": {
+          "title": "隧道查找：伊朗和芬兰",
+          "summary": "8 条隧道中 5 条可用",
+          "rows": [
+            [
+              "Rathole / tcp",
+              "评分 94"
+            ],
+            [
+              "Xray / reality",
+              "评分 88"
+            ],
+            [
+              "GOST / ws",
+              "评分 81"
+            ]
+          ],
+          "failed": "Hysteria 2：这条线路上的 UDP 端口已关闭。"
+        },
+        "alerts": {
+          "title": "TunnelSaz",
+          "messages": [
+            "Web 服务已自动从隧道 1（rathole/tcp）切换到隧道 2（gost/ws）：原隧道不健康。",
+            "芬兰服务器恢复响应（3 分钟后）。"
+          ]
+        }
+      },
+      "bento": {
+        "title": "现在手动做的事，面板自己会做"
+      },
+      "chapters": [
+        {
+          "anchor": "install",
+          "title": "一条命令完成安装和部署",
+          "pain": "既不需要手动改配置文件，也不用敲一长串命令，免得一个小错就把一切弄坏。"
+        },
+        {
+          "anchor": "finder",
+          "title": "找出两台服务器之间的最佳隧道",
+          "pain": "不用一个个去试引擎，隧道查找会一次全部测完。"
+        },
+        {
+          "anchor": "engines",
+          "title": "一个面板，20 多种隧道引擎",
+          "pain": "某个引擎在你的线路上被封锁了，换另一个就行，不用再去找单独的脚本。"
+        },
+        {
+          "anchor": "failover",
+          "title": "隧道断了？用户会自动切到备用隧道",
+          "pain": "不用守在电脑前。节点自己会切换用户，即使面板关闭也一样。"
+        },
+        {
+          "anchor": "alerts",
+          "title": "故障第一时间知道！",
+          "pain": "用户还没给你发消息，你自己的 Telegram 机器人就先通知你。"
+        },
+        {
+          "anchor": "security",
+          "title": "面板安全与自动备份",
+          "pain": "给每位同事单独的账户，面板密码就不用传来传去。"
+        },
+        {
+          "anchor": "daily",
+          "title": "日常使用面板，又快又省事",
+          "pain": "每个页面、每台服务器，打几个字就能找到，不用在菜单里翻几分钟。"
+        }
+      ],
+      "how": {
+        "title": "从安装到第一条隧道，只需四步",
+        "label": "显示伊朗服务器、两台国外服务器以及它们之间隧道的示意图",
+        "users": "用户",
+        "panel": "面板和节点",
+        "iran": "伊朗服务器",
+        "exitA": "芬兰服务器",
+        "exitB": "德国服务器",
+        "steps": [
+          [
+            "把面板安装到服务器上",
+            "在服务器终端里运行一条命令，面板就会在浏览器中打开。"
+          ],
+          [
+            "连接国外服务器",
+            "从面板复制节点安装命令，在每台服务器上运行。"
+          ],
+          [
+            "运行隧道查找",
+            "隧道查找会测试所有隧道，你只需把最佳的那条添加到服务里。"
+          ],
+          [
+            "放心交给它",
+            "用户通过主隧道访问；一旦断开，节点会把他们切到备用隧道。"
+          ]
+        ]
+      },
+      "pricing": {
+        "title": "免费开始，需要时再升级",
+        "text": "付费套餐按月计费，通过 Telegram 机器人 @Tunnelsazbot 购买。当前价格机器人也会告诉你。",
+        "bot": "https://t.me/Tunnelsazbot",
+        "month": "每月",
+        "popular": "推荐",
+        "compare": "完整套餐对比",
+        "compareSlug": "plans",
+        "rows": [
+          "服务器",
+          "服务",
+          "每个服务的隧道数",
+          "每个服务的端口数",
+          "自动备用线路与负载均衡",
+          "特殊引擎",
+          "隧道查找",
+          "自有机器人提醒与备份",
+          "用户真实 IP",
+          "额外管理员"
+        ],
+        "plans": [
+          {
+            "name": "Free",
+            "price": "免费",
+            "for": "用来试用或运行一个小服务",
+            "values": [
+              "2",
+              "1",
+              "2",
+              "1",
+              "",
+              "",
+              "3 次",
+              "仅登录提醒",
+              "",
+              ""
+            ],
+            "cta": "免费安装",
+            "href": "getting-started"
+          },
+          {
+            "name": "Pro",
+            "price": "3 美元",
+            "for": "适合一旦断线就损失很大的业务",
+            "values": [
+              "10",
+              "5",
+              "5",
+              "50",
+              true,
+              true,
+              "无上限",
+              true,
+              "",
+              ""
+            ],
+            "cta": "在机器人中购买 Pro",
+            "href": "bot",
+            "featured": true
+          },
+          {
+            "name": "Plus",
+            "price": "6 美元",
+            "for": "适合大型网络和团队协作",
+            "values": [
+              "30",
+              "无上限",
+              "无上限",
+              "无上限",
+              true,
+              true,
+              "无上限",
+              true,
+              true,
+              true
+            ],
+            "cta": "在机器人中购买 Plus",
+            "href": "bot"
+          }
+        ],
+        "yes": "有",
+        "no": "无"
+      },
+      "endTitle": "今天就创建你的第一条隧道",
+      "endText": "安装面板，连接第一台服务器，然后创建隧道。分步入门指南随时在你身边。",
+      "docs": {
+        "title": "全部指南",
+        "text": "从安装到故障排查，需要的内容都在这里。"
+      }
+    }
+  },
+  "ru": {
+    "hero": {
+      "title": [
+        "Строй любой туннель",
+        "Не переживай из-за сбоев!"
+      ],
+      "text": "TunnelSaz устанавливается одной командой, сам находит лучший маршрут между вашими серверами и, если туннель отключится, переводит пользователей на следующий туннель.",
+      "start": "Начать",
+      "startSlug": "getting-started",
+      "features": "Все возможности",
+      "featuresSlug": "features",
+      "sceneLabel": "Земной шар, показывающий иранский сервер, соединённый зелёными туннелями с двумя зарубежными серверами",
+      "entry": "Иранский сервер",
+      "exit": "Зарубежный сервер",
+      "showcase": {
+        "title": "Смотрите состояние туннелей без SSH!",
+        "text": "Панель показывает состояние каждого сервера и каждого туннеля в реальном времени, находит для вас лучший туннель и сообщает в Telegram, если что-то отключилось.",
+        "label": "Пример страниц панели",
+        "routes": {
+          "title": "Веб-сервис",
+          "rows": [
+            [
+              "Туннель 1",
+              "Rathole / tcp",
+              "В Финляндию",
+              "Активный",
+              "42 ms"
+            ],
+            [
+              "Туннель 2",
+              "GOST / ws",
+              "В Германию",
+              "Резервный",
+              "58 ms"
+            ],
+            [
+              "Туннель 3",
+              "Xray / reality",
+              "В Нидерланды",
+              "Резервный",
+              "67 ms"
+            ]
+          ]
+        },
+        "finder": {
+          "title": "Поиск туннелей: Иран и Финляндия",
+          "summary": "5 из 8 туннелей сработали",
+          "rows": [
+            [
+              "Rathole / tcp",
+              "Оценка 94"
+            ],
+            [
+              "Xray / reality",
+              "Оценка 88"
+            ],
+            [
+              "GOST / ws",
+              "Оценка 81"
+            ]
+          ],
+          "failed": "Hysteria 2: UDP-порт на этом пути закрыт."
+        },
+        "alerts": {
+          "title": "TunnelSaz",
+          "messages": [
+            "Веб-сервис автоматически перешёл с туннеля 1 (rathole/tcp) на туннель 2 (gost/ws): предыдущий туннель не был исправен.",
+            "Финский сервер снова отвечает (через 3 минуты)."
+          ]
+        }
+      },
+      "bento": {
+        "title": "Всё, что вы сейчас делаете вручную, панель делает сама"
+      },
+      "chapters": [
+        {
+          "anchor": "install",
+          "title": "Установка и настройка одной командой",
+          "pain": "Не нужны ни файлы настроек вручную, ни длинные команды, где одна маленькая ошибка ломает всё."
+        },
+        {
+          "anchor": "finder",
+          "title": "Поиск лучшего туннеля между двумя серверами",
+          "pain": "Не нужно проверять движки по одному. Поиск туннелей проверяет все сразу."
+        },
+        {
+          "anchor": "engines",
+          "title": "Больше 20 движков туннелей в одной панели",
+          "pain": "Если один движок закрыт на вашем пути, вы пробуете другой, без поиска отдельного скрипта."
+        },
+        {
+          "anchor": "failover",
+          "title": "Туннель отключился? Пользователи автоматически переходят на резервный",
+          "pain": "Не нужно сидеть за системой. Узел сам переключает пользователей, даже когда панель выключена."
+        },
+        {
+          "anchor": "alerts",
+          "title": "Узнавайте о сбоях вовремя!",
+          "pain": "Раньше, чем пользователи напишут вам, о проблеме сообщит ваш собственный Telegram-бот."
+        },
+        {
+          "anchor": "security",
+          "title": "Безопасность панели и автоматическая резервная копия",
+          "pain": "Каждому коллеге вы даёте отдельный аккаунт, чтобы пароль панели не ходил по рукам."
+        },
+        {
+          "anchor": "daily",
+          "title": "Ежедневная работа с панелью — быстро и удобно",
+          "pain": "Каждую страницу или сервер вы находите по нескольким буквам, а не за несколько минут блуждания по меню."
+        }
+      ],
+      "how": {
+        "title": "От установки до первого туннеля — всего четыре шага",
+        "label": "Схема иранского сервера, двух зарубежных серверов и пользователей с туннелями между ними",
+        "users": "Пользователи",
+        "panel": "Панель и узел",
+        "iran": "Иранский сервер",
+        "exitA": "Финский сервер",
+        "exitB": "Немецкий сервер",
+        "steps": [
+          [
+            "Установите панель на свой сервер",
+            "Вы выполняете одну команду в терминале сервера, и панель открывается в браузере."
+          ],
+          [
+            "Подключите зарубежные серверы",
+            "Команду установки узла вы берёте из самой панели и выполняете её на каждом сервере."
+          ],
+          [
+            "Запустите поиск туннелей",
+            "Поиск туннелей проверяет все туннели, и вы добавляете лучший в свой сервис."
+          ],
+          [
+            "Будьте спокойны",
+            "Пользователи идут через основной туннель, а если он отключится, узел переводит их на резервный туннель."
+          ]
+        ]
+      },
+      "pricing": {
+        "title": "Начните бесплатно, повышайте тариф, когда понадобится",
+        "text": "Платные тарифы месячные, и покупаются они у Telegram-бота @Tunnelsazbot. Сегодняшнюю цену тоже скажет сам бот.",
+        "bot": "https://t.me/Tunnelsazbot",
+        "month": "в месяц",
+        "popular": "Наш выбор",
+        "compare": "Полное сравнение тарифов",
+        "compareSlug": "plans",
+        "rows": [
+          "Серверы",
+          "Сервисы",
+          "Туннели в каждом сервисе",
+          "Порты в каждом сервисе",
+          "Автоматический резервный маршрут и балансировка нагрузки",
+          "Особые движки",
+          "Поиск туннелей",
+          "Оповещения и резервные копии в вашем боте",
+          "Реальный IP пользователя",
+          "Дополнительный администратор"
+        ],
+        "plans": [
+          {
+            "name": "Free",
+            "price": "Бесплатно",
+            "for": "Для проверки и одного небольшого сервиса",
+            "values": [
+              "2",
+              "1",
+              "2",
+              "1",
+              "",
+              "",
+              "3 раза",
+              "Только оповещение о входе",
+              "",
+              ""
+            ],
+            "cta": "Установить бесплатно",
+            "href": "getting-started"
+          },
+          {
+            "name": "Pro",
+            "price": "3 доллара",
+            "for": "Для работы, где сбой обходится дорого",
+            "values": [
+              "10",
+              "5",
+              "5",
+              "50",
+              true,
+              true,
+              "Без лимита",
+              true,
+              "",
+              ""
+            ],
+            "cta": "Купить Pro в боте",
+            "href": "bot",
+            "featured": true
+          },
+          {
+            "name": "Plus",
+            "price": "6 долларов",
+            "for": "Для больших сетей и командной работы",
+            "values": [
+              "30",
+              "Без лимита",
+              "Без лимита",
+              "Без лимита",
+              true,
+              true,
+              "Без лимита",
+              true,
+              true,
+              true
+            ],
+            "cta": "Купить Plus в боте",
+            "href": "bot"
+          }
+        ],
+        "yes": "Есть",
+        "no": "Нет"
+      },
+      "endTitle": "Создайте первый туннель уже сегодня",
+      "endText": "Установите панель, подключите первый сервер и создайте туннель. Пошаговое руководство для начала рядом с вами.",
+      "docs": {
+        "title": "Все руководства",
+        "text": "От установки до устранения неполадок: всё, что нужно, собрано здесь."
+      }
+    }
+  },
+  "ar": {
+    "hero": {
+      "title": [
+        "أنشئ أي نفق تريد",
+        "لا تقلق من الانقطاع!"
+      ],
+      "text": "تُثبَّت TunnelSaz بأمر واحد، وتجد بنفسها أفضل مسار بين خوادمك، وإذا انقطع نفق تنقل المستخدمين إلى النفق التالي.",
+      "start": "ابدأ الآن",
+      "startSlug": "getting-started",
+      "features": "كل الإمكانات",
+      "featuresSlug": "features",
+      "sceneLabel": "كرة أرضية تُظهر خادم إيران متصلًا بخادمين خارجيين عبر أنفاق خضراء",
+      "entry": "خادم إيران",
+      "exit": "خادم خارج",
+      "showcase": {
+        "title": "شاهد حالة أنفاقك دون الدخول عبر SSH!",
+        "text": "تعرض لك اللوحة حالة كل خادم وكل نفق مباشرةً، وتجد لك أفضل نفق، وإذا انقطع شيء ما تبلّغك عبر Telegram.",
+        "label": "نموذج من صفحات اللوحة",
+        "routes": {
+          "title": "خدمة الويب",
+          "rows": [
+            [
+              "النفق 1",
+              "Rathole / tcp",
+              "إلى فنلندا",
+              "نشط",
+              "42 ms"
+            ],
+            [
+              "النفق 2",
+              "GOST / ws",
+              "إلى ألمانيا",
+              "احتياطي",
+              "58 ms"
+            ],
+            [
+              "النفق 3",
+              "Xray / reality",
+              "إلى هولندا",
+              "احتياطي",
+              "67 ms"
+            ]
+          ]
+        },
+        "finder": {
+          "title": "مكتشف الأنفاق: إيران وفنلندا",
+          "summary": "نجح 5 من 8 أنفاق",
+          "rows": [
+            [
+              "Rathole / tcp",
+              "النتيجة 94"
+            ],
+            [
+              "Xray / reality",
+              "النتيجة 88"
+            ],
+            [
+              "GOST / ws",
+              "النتيجة 81"
+            ]
+          ],
+          "failed": "Hysteria 2: منفذ UDP مغلق على هذا المسار."
+        },
+        "alerts": {
+          "title": "TunnelSaz",
+          "messages": [
+            "انتقلت خدمة الويب تلقائيًا من النفق 1 (rathole/tcp) إلى النفق 2 (gost/ws): لم يكن النفق السابق سليمًا.",
+            "خادم فنلندا يستجيب من جديد (بعد 3 دقائق)."
+          ]
+        }
+      },
+      "bento": {
+        "title": "كل ما تفعله الآن يدويًا تتولاه اللوحة بنفسها"
+      },
+      "chapters": [
+        {
+          "anchor": "install",
+          "title": "التثبيت والإعداد بأمر واحد",
+          "pain": "لا يحتاج إلى ملف إعدادات يدوي ولا إلى أوامر طويلة يفسدها خطأ صغير."
+        },
+        {
+          "anchor": "finder",
+          "title": "إيجاد أفضل نفق بين خادمين",
+          "pain": "لا حاجة إلى تجربة المحركات واحدًا تلو الآخر. يختبر مكتشف الأنفاق الجميع معًا."
+        },
+        {
+          "anchor": "engines",
+          "title": "أكثر من 20 محرك نفق في لوحة واحدة",
+          "pain": "إذا أُغلق محرك على مسارك، تجرّب غيره دون أن تبحث عن سكربت منفصل."
+        },
+        {
+          "anchor": "failover",
+          "title": "انقطع النفق؟ ينتقل المستخدمون تلقائيًا إلى النفق الاحتياطي",
+          "pain": "لست بحاجة إلى البقاء أمام الجهاز. تنقل العقدة المستخدمين بنفسها، حتى عندما تكون اللوحة متوقفة."
+        },
+        {
+          "anchor": "alerts",
+          "title": "ابقَ على علم بالانقطاعات!",
+          "pain": "قبل أن يراسلك المستخدمون، يبلّغك بوت Telegram الخاص بك."
+        },
+        {
+          "anchor": "security",
+          "title": "أمان اللوحة والنسخ الاحتياطي التلقائي",
+          "pain": "تعطي لكل زميل حسابًا منفصلًا حتى لا تتناقل كلمة مرور اللوحة."
+        },
+        {
+          "anchor": "daily",
+          "title": "المهام اليومية مع اللوحة بسرعة وسهولة",
+          "pain": "تجد أي صفحة أو خادم ببضع حروف، لا بضياع دقائق في القوائم."
+        }
+      ],
+      "how": {
+        "title": "من التثبيت إلى أول نفق، أربع خطوات فقط",
+        "label": "مخطط يوضح خادم إيران وخادمين خارجيين والمستخدمين مع الأنفاق بينها",
+        "users": "المستخدمون",
+        "panel": "اللوحة والعقدة",
+        "iran": "خادم إيران",
+        "exitA": "خادم فنلندا",
+        "exitB": "خادم ألمانيا",
+        "steps": [
+          [
+            "ثبّت اللوحة على خادمك",
+            "تنفّذ أمرًا في طرفية الخادم، فتُفتح اللوحة في المتصفح."
+          ],
+          [
+            "اربط الخوادم الخارجية",
+            "تأخذ أمر تثبيت العقدة من اللوحة نفسها وتنفّذه على كل خادم."
+          ],
+          [
+            "شغّل مكتشف الأنفاق",
+            "يختبر مكتشف الأنفاق كل الأنفاق، وتضيف أفضلها إلى خدمتك."
+          ],
+          [
+            "اطمئن",
+            "يمرّ المستخدمون عبر النفق الرئيسي، وإذا انقطع تنقلهم العقدة إلى النفق الاحتياطي."
+          ]
+        ]
+      },
+      "pricing": {
+        "title": "ابدأ مجانًا، ورقِّ الخطة متى احتجت",
+        "text": "الخطط المدفوعة شهرية وتشتريها من بوت Telegram ⁦@Tunnelsazbot⁩. والبوت نفسه يخبرك بالسعر الحالي.",
+        "bot": "https://t.me/Tunnelsazbot",
+        "month": "شهريًا",
+        "popular": "اقتراحنا",
+        "compare": "المقارنة الكاملة للخطط",
+        "compareSlug": "plans",
+        "rows": [
+          "الخادم",
+          "الخدمة",
+          "الأنفاق في كل خدمة",
+          "المنافذ في كل خدمة",
+          "المسار الاحتياطي التلقائي وموازنة الحمل",
+          "المحركات الخاصة",
+          "مكتشف الأنفاق",
+          "التنبيهات والنسخ الاحتياطي في بوتك",
+          "IP المستخدم الحقيقي",
+          "مسؤول إضافي"
+        ],
+        "plans": [
+          {
+            "name": "Free",
+            "price": "مجاني",
+            "for": "للتجربة وخدمة صغيرة واحدة",
+            "values": [
+              "2",
+              "1",
+              "2",
+              "1",
+              "",
+              "",
+              "3 مرات",
+              "تنبيه الدخول فقط",
+              "",
+              ""
+            ],
+            "cta": "تثبيت مجاني",
+            "href": "getting-started"
+          },
+          {
+            "name": "Pro",
+            "price": "3 دولارات",
+            "for": "لعمل يكلّفك انقطاعه كثيرًا",
+            "values": [
+              "10",
+              "5",
+              "5",
+              "50",
+              true,
+              true,
+              "بلا حد",
+              true,
+              "",
+              ""
+            ],
+            "cta": "شراء Pro في البوت",
+            "href": "bot",
+            "featured": true
+          },
+          {
+            "name": "Plus",
+            "price": "6 دولارات",
+            "for": "للشبكات الكبيرة والعمل الجماعي",
+            "values": [
+              "30",
+              "بلا حد",
+              "بلا حد",
+              "بلا حد",
+              true,
+              true,
+              "بلا حد",
+              true,
+              true,
+              true
+            ],
+            "cta": "شراء Plus في البوت",
+            "href": "bot"
+          }
+        ],
+        "yes": "نعم",
+        "no": "لا"
+      },
+      "endTitle": "أنشئ نفقك الأول اليوم",
+      "endText": "ثبّت اللوحة، واربط أول خادم، وأنشئ نفقًا. دليل البدء خطوة بخطوة بجانبك.",
+      "docs": {
+        "title": "كل الأدلة",
+        "text": "من التثبيت إلى حل المشكلات، كل ما تحتاج إليه هنا."
+      }
+    }
+  },
+  "tr": {
+    "hero": {
+      "title": [
+        "İstediğin tüneli kur",
+        "Kesintiden endişelenme!"
+      ],
+      "text": "TunnelSaz tek komutla kurulur, sunucuların arasındaki en iyi rotayı kendi bulur ve bir tünel kesilirse kullanıcıları sıradaki tünele taşır.",
+      "start": "Başla",
+      "startSlug": "getting-started",
+      "features": "Tüm özellikler",
+      "featuresSlug": "features",
+      "sceneLabel": "İran sunucusunu yeşil tünellerle iki yurt dışı sunucusuna bağlı gösteren dünya küresi",
+      "entry": "İran sunucusu",
+      "exit": "Yurt dışı sunucusu",
+      "showcase": {
+        "title": "SSH’ye girmeden tünellerinin durumunu gör!",
+        "text": "Panel her sunucunun ve her tünelin durumunu canlı gösterir, senin için en iyi tüneli bulur ve bir şey kesilirse Telegram’dan haber verir.",
+        "label": "Panel sayfalarından örnekler",
+        "routes": {
+          "title": "Web hizmeti",
+          "rows": [
+            [
+              "Tünel 1",
+              "Rathole / tcp",
+              "Finlandiya’ya",
+              "Etkin",
+              "42 ms"
+            ],
+            [
+              "Tünel 2",
+              "GOST / ws",
+              "Almanya’ya",
+              "Yedek",
+              "58 ms"
+            ],
+            [
+              "Tünel 3",
+              "Xray / reality",
+              "Hollanda’ya",
+              "Yedek",
+              "67 ms"
+            ]
+          ]
+        },
+        "finder": {
+          "title": "Tünel Bulucu: İran ve Finlandiya",
+          "summary": "8 tünelden 5’i çalıştı",
+          "rows": [
+            [
+              "Rathole / tcp",
+              "Puan 94"
+            ],
+            [
+              "Xray / reality",
+              "Puan 88"
+            ],
+            [
+              "GOST / ws",
+              "Puan 81"
+            ]
+          ],
+          "failed": "Hysteria 2: Bu rotada UDP portu kapalı."
+        },
+        "alerts": {
+          "title": "TunnelSaz",
+          "messages": [
+            "Web hizmeti otomatik olarak Tünel 1’den (rathole/tcp) Tünel 2’ye (gost/ws) geçti: önceki tünel sağlıklı değildi.",
+            "Finlandiya sunucusu (3 dakika sonra) yeniden yanıt veriyor."
+          ]
+        }
+      },
+      "bento": {
+        "title": "Şu an elle yaptığın her işi panel kendi yapar"
+      },
+      "chapters": [
+        {
+          "anchor": "install",
+          "title": "Tek komutla kurulum ve başlangıç",
+          "pain": "Ne elle ayar dosyası gerekir ne de küçük bir hatayla her şeyi bozacak uzun komutlar."
+        },
+        {
+          "anchor": "finder",
+          "title": "İki sunucu arasındaki en iyi tüneli bulma",
+          "pain": "Motorları tek tek denemene gerek yok. Tünel Bulucu hepsini birlikte test eder."
+        },
+        {
+          "anchor": "engines",
+          "title": "Tek panelde 20’den fazla tünel motoru",
+          "pain": "Rotanda bir motor kapandıysa başka birini denersin; ayrıca betik bulup öğrenmen gerekmez."
+        },
+        {
+          "anchor": "failover",
+          "title": "Tünel kesildi mi? Kullanıcılar otomatik olarak yedek tünele geçer",
+          "pain": "Sistemin başında durmana gerek yok. Panel kapalıyken bile düğüm kullanıcıları kendi taşır."
+        },
+        {
+          "anchor": "alerts",
+          "title": "Kesintilerden haberdar ol!",
+          "pain": "Kullanıcılar sana yazmadan önce kendi Telegram botun sana haber verir."
+        },
+        {
+          "anchor": "security",
+          "title": "Panel güvenliği ve otomatik yedek",
+          "pain": "Her iş arkadaşına ayrı bir hesap verirsin; böylece panel parolası elden ele dolaşmaz."
+        },
+        {
+          "anchor": "daily",
+          "title": "Panelle günlük işler, hızlı ve rahat",
+          "pain": "Her sayfayı ya da sunucuyu menülerde dakikalarca aramak yerine birkaç harfle bulursun."
+        }
+      ],
+      "how": {
+        "title": "Kurulumdan ilk tünele yalnızca dört adım",
+        "label": "İran sunucusu, iki yurt dışı sunucusu ve aralarındaki tünellerle kullanıcıları gösteren çizim",
+        "users": "Kullanıcılar",
+        "panel": "Panel ve düğüm",
+        "iran": "İran sunucusu",
+        "exitA": "Finlandiya sunucusu",
+        "exitB": "Almanya sunucusu",
+        "steps": [
+          [
+            "Paneli sunucuna kur",
+            "Sunucunun terminaline tek komut yazarsın ve panel tarayıcıda açılır."
+          ],
+          [
+            "Yurt dışı sunucuları bağla",
+            "Düğüm kurulum komutunu panelin kendisinden alır ve her sunucuda çalıştırırsın."
+          ],
+          [
+            "Tünel Bulucu’yu çalıştır",
+            "Tünel Bulucu tüm tünelleri dener ve sen en iyisini hizmetine eklersin."
+          ],
+          [
+            "İçin rahat olsun",
+            "Kullanıcılar ana tünelden geçer; tünel kesilirse düğüm onları yedek tünele taşır."
+          ]
+        ]
+      },
+      "pricing": {
+        "title": "Ücretsiz başla, gerektiğinde yükselt",
+        "text": "Ücretli planlar aylıktır ve Telegram botu ⁦@Tunnelsazbot⁩ üzerinden satın alınır. Güncel fiyatı da botun kendisi söyler.",
+        "bot": "https://t.me/Tunnelsazbot",
+        "month": "aylık",
+        "popular": "Önerimiz",
+        "compare": "Planların tam karşılaştırması",
+        "compareSlug": "plans",
+        "rows": [
+          "Sunucu",
+          "Hizmet",
+          "Hizmet başına tünel",
+          "Hizmet başına port",
+          "Otomatik yedek rota ve yük dengeleme",
+          "Özel motorlar",
+          "Tünel Bulucu",
+          "Kendi botunda uyarı ve yedek",
+          "Kullanıcının gerçek IP’si",
+          "Ek yönetici"
+        ],
+        "plans": [
+          {
+            "name": "Free",
+            "price": "Ücretsiz",
+            "for": "Deneme ve küçük bir hizmet için",
+            "values": [
+              "2",
+              "1",
+              "2",
+              "1",
+              "",
+              "",
+              "3 kez",
+              "Yalnızca giriş uyarısı",
+              "",
+              ""
+            ],
+            "cta": "Ücretsiz kur",
+            "href": "getting-started"
+          },
+          {
+            "name": "Pro",
+            "price": "3 dolar",
+            "for": "Kesintinin pahalıya mal olduğu işler için",
+            "values": [
+              "10",
+              "5",
+              "5",
+              "50",
+              true,
+              true,
+              "Sınırsız",
+              true,
+              "",
+              ""
+            ],
+            "cta": "Pro’yu botta satın al",
+            "href": "bot",
+            "featured": true
+          },
+          {
+            "name": "Plus",
+            "price": "6 dolar",
+            "for": "Büyük ağlar ve ekip çalışması için",
+            "values": [
+              "30",
+              "Sınırsız",
+              "Sınırsız",
+              "Sınırsız",
+              true,
+              true,
+              "Sınırsız",
+              true,
+              true,
+              true
+            ],
+            "cta": "Plus’ı botta satın al",
+            "href": "bot"
+          }
+        ],
+        "yes": "Var",
+        "no": "Yok"
+      },
+      "endTitle": "İlk tünelini bugün kur",
+      "endText": "Paneli kur, ilk sunucuyu bağla ve tünel oluştur. Adım adım başlangıç kılavuzu yanında.",
+      "docs": {
+        "title": "Tüm kılavuzlar",
+        "text": "Kurulumdan sorun gidermeye kadar ihtiyacınız olan her şey burada."
+      }
+    }
+  },
+  "es": {
+    "hero": {
+      "title": [
+        "Crea el túnel que quieras",
+        "¡No te preocupes por las caídas!"
+      ],
+      "text": "TunnelSaz se instala con un solo comando, encuentra solo la mejor ruta entre tus servidores y, si un túnel se cae, lleva a los usuarios al siguiente.",
+      "start": "Empieza",
+      "startSlug": "getting-started",
+      "features": "Todas las funciones",
+      "featuresSlug": "features",
+      "sceneLabel": "Globo terráqueo que muestra el servidor de Irán conectado con túneles verdes a dos servidores del extranjero",
+      "entry": "Servidor de Irán",
+      "exit": "Servidor del extranjero",
+      "showcase": {
+        "title": "¡Mira el estado de tus túneles sin conectarte por SSH!",
+        "text": "El panel te muestra en directo el estado de cada servidor y de cada túnel, encuentra para ti el mejor túnel y, si algo se cae, te avisa en Telegram.",
+        "label": "Ejemplo de las pantallas del panel",
+        "routes": {
+          "title": "Servicio web",
+          "rows": [
+            [
+              "Túnel 1",
+              "Rathole / tcp",
+              "A Finlandia",
+              "Activo",
+              "42 ms"
+            ],
+            [
+              "Túnel 2",
+              "GOST / ws",
+              "A Alemania",
+              "De respaldo",
+              "58 ms"
+            ],
+            [
+              "Túnel 3",
+              "Xray / reality",
+              "A Países Bajos",
+              "De respaldo",
+              "67 ms"
+            ]
+          ]
+        },
+        "finder": {
+          "title": "Buscador de túneles: Irán y Finlandia",
+          "summary": "5 de 8 túneles funcionaron",
+          "rows": [
+            [
+              "Rathole / tcp",
+              "Puntuación 94"
+            ],
+            [
+              "Xray / reality",
+              "Puntuación 88"
+            ],
+            [
+              "GOST / ws",
+              "Puntuación 81"
+            ]
+          ],
+          "failed": "Hysteria 2: el puerto UDP está cerrado en esta ruta."
+        },
+        "alerts": {
+          "title": "TunnelSaz",
+          "messages": [
+            "El servicio web pasó automáticamente del túnel 1 (rathole/tcp) al túnel 2 (gost/ws): el túnel anterior no estaba operativo.",
+            "El servidor de Finlandia vuelve a responder (después de 3 minutos)."
+          ]
+        }
+      },
+      "bento": {
+        "title": "Todo lo que ahora haces a mano, el panel lo hace solo"
+      },
+      "chapters": [
+        {
+          "anchor": "install",
+          "title": "Instalación y puesta en marcha con un solo comando",
+          "pain": "No necesita archivos de configuración manuales ni comandos largos que, con un pequeño error, lo estropeen todo."
+        },
+        {
+          "anchor": "finder",
+          "title": "Encontrar el mejor túnel entre dos servidores",
+          "pain": "No hace falta probar los motores uno por uno. El buscador de túneles los prueba todos a la vez."
+        },
+        {
+          "anchor": "engines",
+          "title": "Más de 20 motores de túnel en un solo panel",
+          "pain": "Si un motor queda cerrado en tu ruta, pruebas otro, sin tener que buscar un script aparte."
+        },
+        {
+          "anchor": "failover",
+          "title": "¿Se cayó el túnel? Los usuarios pasan solos al túnel de respaldo",
+          "pain": "No hace falta estar pendiente del sistema. El nodo mueve a los usuarios por sí mismo, incluso cuando el panel está apagado."
+        },
+        {
+          "anchor": "alerts",
+          "title": "¡Entérate de las caídas!",
+          "pain": "Antes de que los usuarios te escriban, tu propio bot de Telegram te avisa."
+        },
+        {
+          "anchor": "security",
+          "title": "Seguridad del panel y copia de seguridad automática",
+          "pain": "Das a cada compañero una cuenta propia para que la contraseña del panel no pase de mano en mano."
+        },
+        {
+          "anchor": "daily",
+          "title": "El trabajo diario con el panel, rápido y cómodo",
+          "pain": "Encuentras cualquier página o servidor con unas letras, no buscando minutos y minutos en los menús."
+        }
+      ],
+      "how": {
+        "title": "De la instalación al primer túnel, solo cuatro pasos",
+        "label": "Diagrama del servidor de Irán, dos servidores del extranjero y los usuarios con los túneles entre ellos",
+        "users": "Usuarios",
+        "panel": "Panel y nodo",
+        "iran": "Servidor de Irán",
+        "exitA": "Servidor de Finlandia",
+        "exitB": "Servidor de Alemania",
+        "steps": [
+          [
+            "Instala el panel en tu servidor",
+            "Escribes un comando en el terminal del servidor y el panel se abre en el navegador."
+          ],
+          [
+            "Conecta los servidores del extranjero",
+            "Copias el comando de instalación del nodo desde el propio panel y lo ejecutas en cada servidor."
+          ],
+          [
+            "Pulsa el buscador de túneles",
+            "El buscador de túneles prueba todos los túneles y tú añades el mejor a tu servicio."
+          ],
+          [
+            "Quédate tranquilo",
+            "Los usuarios pasan por el túnel principal y, si se cae, el nodo los lleva al túnel de respaldo."
+          ]
+        ]
+      },
+      "pricing": {
+        "title": "Empieza gratis y mejora cuando lo necesites",
+        "text": "Los planes de pago son mensuales y se compran en el bot de Telegram @Tunnelsazbot. El propio bot te dice también el precio del día.",
+        "bot": "https://t.me/Tunnelsazbot",
+        "month": "al mes",
+        "popular": "Nuestra sugerencia",
+        "compare": "Comparación completa de los planes",
+        "compareSlug": "plans",
+        "rows": [
+          "Servidor",
+          "Servicio",
+          "Túneles por servicio",
+          "Puertos por servicio",
+          "Ruta de respaldo automática y balanceo de carga",
+          "Motores especiales",
+          "Buscador de túneles",
+          "Avisos y copia de seguridad en tu propio bot",
+          "IP real del usuario",
+          "Administrador adicional"
+        ],
+        "plans": [
+          {
+            "name": "Free",
+            "price": "Gratis",
+            "for": "Para probar y para un servicio pequeño",
+            "values": [
+              "2",
+              "1",
+              "2",
+              "1",
+              "",
+              "",
+              "3 veces",
+              "Solo aviso de inicio de sesión",
+              "",
+              ""
+            ],
+            "cta": "Instalar gratis",
+            "href": "getting-started"
+          },
+          {
+            "name": "Pro",
+            "price": "3 dólares",
+            "for": "Para un negocio en el que una caída sale cara",
+            "values": [
+              "10",
+              "5",
+              "5",
+              "50",
+              true,
+              true,
+              "Sin límite",
+              true,
+              "",
+              ""
+            ],
+            "cta": "Comprar Pro en el bot",
+            "href": "bot",
+            "featured": true
+          },
+          {
+            "name": "Plus",
+            "price": "6 dólares",
+            "for": "Para redes grandes y trabajo en equipo",
+            "values": [
+              "30",
+              "Sin límite",
+              "Sin límite",
+              "Sin límite",
+              true,
+              true,
+              "Sin límite",
+              true,
+              true,
+              true
+            ],
+            "cta": "Comprar Plus en el bot",
+            "href": "bot"
+          }
+        ],
+        "yes": "Sí",
+        "no": "No"
+      },
+      "endTitle": "Crea tu primer túnel hoy mismo",
+      "endText": "Instala el panel, conecta el primer servidor y crea un túnel. La guía de inicio paso a paso te acompaña.",
+      "docs": {
+        "title": "Todas las guías",
+        "text": "De la instalación a la solución de problemas, todo lo que necesitas está aquí."
+      }
+    }
+  }
+}

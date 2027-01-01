@@ -1,0 +1,49 @@
+---
+import SidebarRestorePoint from '@astrojs/starlight/components/SidebarRestorePoint.astro';
+import { Badge } from '@astrojs/starlight/components';
+import { groupIcon, linkIcon, slugOf } from '../../sidebar.mjs';
+import NavIcon from './NavIcon.astro';
+
+type Entry = (typeof Astro.locals.starlightRoute.sidebar)[number];
+
+interface Props {
+  sublist: Entry[];
+  nested?: boolean;
+}
+
+const { sublist, nested } = Astro.props;
+const { locale } = Astro.locals.starlightRoute;
+
+const hasCurrent = (entry: Entry): boolean =>
+  entry.type === 'link' ? entry.isCurrent : entry.entries.some(hasCurrent);
+---
+<ul class:list={['ts-nav', { 'ts-nav-top': !nested }]}>
+  {sublist.map((entry) => (
+    <li>
+      {entry.type === 'link' ? (
+        <a
+          href={entry.href}
+          aria-current={entry.isCurrent ? 'page' : undefined}
+          {...entry.attrs}
+          class:list={['ts-nav-link', entry.attrs.class]}
+          title={entry.label}
+        >
+          {entry.isCurrent && <span class="ts-nav-mark" aria-hidden="true" />}
+          <NavIcon name={linkIcon(slugOf(entry.href, locale))} />
+          <span class="ts-nav-label">{entry.label}</span>
+          {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
+        </a>
+      ) : (
+        <details open={hasCurrent(entry) || !entry.collapsed}>
+          <summary class:list={['ts-nav-group', { 'ts-nav-group-top': !nested }]} title={entry.label}>
+            <NavIcon name={groupIcon(entry.label)} />
+            <span class="ts-nav-label">{entry.label}</span>
+            <NavIcon name="ChevronDown" class="ts-nav-caret" />
+          </summary>
+          <SidebarRestorePoint />
+          <Astro.self sublist={entry.entries} nested />
+        </details>
+      )}
+    </li>
+  ))}
+</ul>

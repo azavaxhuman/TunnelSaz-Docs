@@ -1,0 +1,71 @@
+---
+title: Load balancing across tunnels
+description: All healthy tunnels of a service work together and new connections are spread across them.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+With load balancing, all healthy tunnels of a service work at the same time and each new user connection goes to one of them. After reading this page, you can turn on load balancing and choose the right method for your app from its three methods. The English name of this is load balancing.
+
+Its difference from [Automatic backup route](../failover/) is that in the backup route only one tunnel works and the rest wait, but in load balancing all of them carry the load together. The comparison table of the two is at the top of that page.
+
+<Lab scene="balance" />
+
+## The three load balancing methods
+
+| Method in the panel | Which tunnel does a new connection go to? | Good for |
+| --- | --- | --- |
+| “Round robin” | To the next healthy tunnel, in turn. The first connection to tunnel 1, the second to tunnel 2, the third to tunnel 3, the fourth back to tunnel 1 | Most apps, such as a website, download, or a V2Ray server with many users |
+| “Lowest latency” | All new connections to one tunnel: the healthy tunnel that answers fastest | Gaming and voice and video calls, where every millisecond matters |
+| “Fixed per IP” | All connections of one user to one tunnel. Each IP always goes to the same tunnel | An app that identifies the user by IP and where the user's IP must not change mid-session |
+
+“Round robin” is per new connection, not per time. No method changes the tunnel over time, for example every few minutes.
+
+Latency means how many milliseconds it takes for a message to go and its answer to come back. A smaller number means a faster path.
+
+## Turn on load balancing
+
+1. Have a Pro or Plus license and a service with at least two tunnels. For the second tunnel, in the service details click “Add tunnel”.
+1. On the “Tunnels” page, open the service's three-dot menu and click “Service mode”.
+1. In “Mode”, choose “Load balancing across tunnels”. Now the “Load balancing method” section appears.
+1. In “Load balancing method”, choose one of the three methods.
+1. Click “Save”.
+
+Next to the service name it says, for example, “Mode: load balancing, round robin”. On each tunnel's card is one of these labels: “In load balancing” means this tunnel is taking new connections right now. “Not in load balancing” means the tunnel is unhealthy or stopped and takes no new connections. In “Lowest latency”, only the fastest tunnel is “In load balancing” and the other healthy tunnels are shown as “Waiting”, so they can take its place if they become faster. History and Telegram alert come only for a tunnel that has actually become unhealthy.
+
+Going from “Manual” or “Automatic backup route” (without a “Test config”) to load balancing, or the reverse, moves the tunnels' ports on the Iran server. So the service's tunnels restart once and open connections are cut. Changing only the “Load balancing method” does not restart any tunnel.
+
+## What exactly happens?
+
+- **Who does the spreading?** The Iran server's node, with a rule in the Linux kernel on the same ports users connect to. The panel has no role in this, so load balancing continues even when the panel is off.
+- **Which tunnels are in load balancing?** The tunnels that are “Healthy”. Tunnel health is measured like the backup route and uses the same “Health check” settings. If no tunnel is healthy, the tunnels that are still “Checking” are used. If there are none of those either, the node keeps the previous list so the service is not left without a tunnel.
+- **A tunnel that went down:** with the defaults, about 15 seconds later (3 checks with no answer, one every 5 seconds) it becomes “Disconnected” and leaves load balancing. After 2 correct answers in a row it becomes healthy again and comes back. Details and how to change these numbers are in [“Health check” settings](../failover/#health-check-settings).
+- **Open connections:** when a tunnel leaves or comes back, only new connections take the new route. Connections that were open stay on their previous tunnel and no tunnel restarts. A connection that was left on the broken tunnel usually gets cut, because that tunnel no longer works. The user's app reconnects and this time goes to a healthy tunnel.
+- **“Lowest latency”:** the node knows each tunnel's latency from the same health check. If the service has a [“Test config”](../failover/#checking-the-full-path-with-a-test-config), the “Full path” latency is used. So the service does not switch on every small change, the node changes the tunnel only when three conditions are true together: at least 30 seconds have passed since the last change, the other tunnel is at least 5 milliseconds faster, and its latency is less than 80 percent of the current tunnel's latency. Example: the current tunnel is 100 milliseconds. A tunnel at 90 milliseconds does not take its place, because 90 is more than 80. A tunnel at 75 milliseconds takes its place.
+- **“Fixed per IP”:** the node computes from the user's IP which tunnel to go to. As long as the list of healthy tunnels has not changed, each IP always goes to the same tunnel. When a tunnel leaves or comes back, the computation is done again and most IPs get a different tunnel. For example, with three tunnels, if one leaves, about two thirds of users get a different tunnel. Connections that were open stay on the previous tunnel, and only that user's new connections go to the new tunnel.
+
+## Which method should I choose?
+
+- **Not sure?** Click “Round robin”. It is the simplest method and spreads the load across all tunnels.
+- **Gaming or calls:** “Lowest latency”. This method uses only one tunnel at a time, but always the fastest one. If that tunnel goes down, new connections go to the next fastest healthy tunnel.
+- **An app that identifies the user by IP:** “Fixed per IP”. Example: the service's tunnels go to two different foreign servers, and the final app, for example a website with user sign-in, sees each connection from the IP of the foreign server it came from. If one user's connections are spread across two tunnels, that site sees the user with two IPs and may sign them out of their account. With “Fixed per IP”, all of each user's connections go through one tunnel and one foreign server.
+- **Only one good tunnel and one for a rainy day:** you do not need load balancing. Click [Automatic backup route](../failover/).
+
+:::tip[Does load balancing make one download faster?]
+No. Each connection stays on one tunnel from start to finish. So a single-connection download, like downloading a file with a browser, goes as fast as that one tunnel. Load balancing helps when there are many connections, for example many users, or an app that downloads with several connections at the same time.
+:::
+
+## History and Telegram alert
+
+Each time a tunnel leaves or returns to load balancing, it is recorded in the service's “Switch history” and in the dashboard's “Recent events”: “Tunnel 2 left load balancing” or “Tunnel 2 returned to load balancing”. If [Telegram alert](../telegram-alerts/) is on, the “Automatic switches and load balancing” group sends messages like these:
+
+- Tunnel 2 (gost/tls) left load balancing of service “web” (not healthy).
+- Tunnel 2 (gost/tls) returned to load balancing of service “web”.
+
+Like the backup route, the panel sends these messages. If the panel is off, load balancing does its job, but the message arrives after the panel is turned on.
+
+If the license does not have the load balancing feature, the node runs the service like manual mode with only the preferred tunnel, and the panel says: “Load balancing is on, but the current license does not have it. The source server keeps only the preferred tunnel, like manual mode.”
+
+## Next step
+
+To know which tunnels are faster, read [Measuring speed and stability](../performance/).

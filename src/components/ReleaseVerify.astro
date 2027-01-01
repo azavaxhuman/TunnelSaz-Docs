@@ -1,0 +1,19 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import release from '../copy/install.json';
+interface Props {
+  file: string;
+}
+const { file } = Astro.props;
+const key = release.releasePublicKey.trim();
+const code = [
+  'cd /root',
+  "cat > release.pub <<'KEY'",
+  key,
+  'KEY',
+  'openssl pkeyutl -verify -pubin -inkey release.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig \\',
+  `  && sha256sum --ignore-missing --strict -c SHA256SUMS | grep -E '^${file}: OK$' \\`,
+  '  && echo "OK: the files are genuine"',
+].join('\n');
+---
+{key ? <Code code={code} lang="sh" /> : <p class="ts-pending">[بعد از انتشار اینجا می‌آید]</p>}

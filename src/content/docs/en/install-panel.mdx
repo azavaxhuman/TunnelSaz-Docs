@@ -1,0 +1,126 @@
+---
+title: Install the panel
+description: Install the TunnelSaz panel on the Iran server with one command and sign in to it.
+---
+
+import Release from '../../../components/Release.astro';
+import ReleaseVerify from '../../../components/ReleaseVerify.astro';
+
+On this page you install the TunnelSaz panel on the Iran server (`IP_IR`) and sign in to it. The simplest way is one command, and it takes a few minutes.
+
+## Prerequisites
+
+- A server with Ubuntu 22.04, 24.04 or 26.04, or Debian 12 or 13.
+- `root` access to that server. `root` is the full administrator user of the server, the one who has permission to install any program.
+
+:::tip[How do I sign in to the server?]
+You connect to the server with `ssh`, which is a terminal on your computer that runs commands on the server. In the Linux and macOS terminal, or in PowerShell on Windows 10 and 11, type this and replace `IP_IR` with the IP of your own Iran server. The first time it asks a `yes/no` question whose answer is `yes`. Then it asks for the `root` password, which is usually in the server purchase email or in your server company's panel. If you have set up an SSH key for sign-in, it does not ask for a password. When you type the password, nothing is shown, and this is normal.
+
+```sh
+ssh root@IP_IR
+```
+
+Do you not know what the server's operating system is? After signing in, type `cat /etc/os-release`. The `PRETTY_NAME` line tells the name and version.
+:::
+
+## Online install (recommended)
+
+Run this command as the `root` user on the Iran server.
+
+<Release name="panelOnlineCommand" as="code" />
+
+If you signed in as another user, first type `sudo -i`. As another user, the command stops with `run get.sh as root` and installs nothing.
+
+The command gets the right package for the server from the official release page, checks its signature and hash, and then runs the installer. A hash is a file's fingerprint, and if even one character of the file changes, the hash changes. The signature means TunnelSaz itself has confirmed that this fingerprint belongs to its own file. If the check fails, nothing is installed.
+
+The installer asks a few questions. Press Enter for all of them to take the ready answer in the brackets. The meaning of each question is in [Installer questions](#installer-questions). Then go to [After install](#after-install).
+
+## Offline install
+
+Use this method when the Iran server cannot reach the release page.
+
+1. Get these three files from the official release page (<Release name="releasePageUrl" />) or TunnelSaz's official Telegram channel (<Release name="telegramChannel" as="channel" />): `tunnelsaz-panel-<VERSION>-linux-amd64.tar.gz`, `SHA256SUMS` and `SHA256SUMS.sig`. Do not get the file from anywhere else. Most servers are `amd64`. If you are not sure, see [Server architecture](#server-architecture).
+1. Send the three files to the Iran server. Run this command on your own computer, in the folder that holds the files. Replace only `IP_IR` with the IP of your own Iran server. `scp` copies the file over the same `ssh` and asks for the server's `root` password. On Windows, type it in PowerShell and first go to the files' folder with the `cd` command, for example `cd Downloads`.
+
+   ```sh
+   scp tunnelsaz-panel-*.tar.gz SHA256SUMS SHA256SUMS.sig root@IP_IR:/root/
+   ```
+
+1. Do not skip this step. A file you get from Telegram or somewhere else may have been tampered with. With TunnelSaz's public key, which is given here in the guide and not with the files, this command checks that TunnelSaz itself signed the hash list and that the package matches that list. If even one byte of the package has changed, the check fails. Run the command as the `root` user on the Iran server.
+
+   <ReleaseVerify file="tunnelsaz-panel-[^ ]*\.tar\.gz" />
+
+   Only continue when the last line of the output is `OK: the files are genuine`.
+
+1. Run the installer.
+
+   ```sh
+   cd /root && tar -xzf tunnelsaz-panel-*.tar.gz && cd tunnelsaz-panel-*/ && ./install.sh
+   ```
+
+   Answer the questions as in the online install: press Enter for all of them.
+
+## After install
+
+1. At the end, the installer shows a box with `Panel address`, `User name` and `Password`. This is the panel owner account, and the installer created it itself. If you did not write the password yourself, write it down somewhere safe right now, because it is not shown again.
+1. Open `Panel address` in full in the browser, including its last part. Without that part, the sign-in page does not open.
+1. The browser gives a security warning; for example, Chrome says `Your connection is not private`. The reason is that the panel's default certificate is self-signed, meaning the panel created it itself and no company has verified it. For your own panel this is fine. To be sure, click `Not secure` next to the address, open the certificate details, and compare its `SHA-256` fingerprint with `TLS certificate SHA-256` in the install output. If they match, click `Advanced` and then `Proceed`.
+1. Sign in with `User name` and `Password`.
+
+![The panel sign-in page with username and password fields](../../../assets/shots/en/install-panel.png)
+
+The installer has also placed a node on this same server, so the Iran server is already “Connected” on the “Servers” page.
+
+## Advanced
+
+### Installer questions
+
+- **Admin username and password:** the owner account you use to sign in to the panel. Pressing Enter creates a random password.
+- **HTTPS port:** the port the panel opens on in the browser. Pressing Enter takes a random free port.
+- **Panel path:** a secret word at the end of the panel address, so someone who only knows the server IP cannot find the sign-in page.
+- **Certificate:** the HTTPS certificate secures the connection from the browser to the panel. Option 1, a self-signed certificate, works without a domain. For a domain and a valid certificate, see [Panel HTTPS](../configuration/#panel-https).
+
+### Install command options
+
+Both install methods accept installer options. In the online install, add them to the end of the command, and in the offline install, to the end of `./install.sh`. Some common options:
+
+| Option | What it does |
+| --- | --- |
+| `--port 8443` | Sets the panel HTTPS port in advance. |
+| `--path NAME` | Sets the panel's hidden path: 8 to 64 letters, digits, `-` or `_`. |
+| `--admin-user NAME` | Sets the owner account's username. |
+| `--no-local-node` | Does not install a node on the panel server. |
+| `--tls letsencrypt` | Gets a free Let's Encrypt certificate for a domain. The installer asks for the domain and the rest. |
+| `--non-interactive` | Asks no questions and errors on anything that is missing. |
+
+Only in the online install, `--version 1.2.0` installs that version instead of the latest. The full list of options is shown with `./install.sh --help` in the package folder.
+
+### Server architecture
+
+Run this command on the server. For `x86_64` take the `amd64` package, and for `aarch64` or `arm64` take the `arm64` package. The online install detects the architecture itself.
+
+```sh
+uname -m
+```
+
+### Check the install and the panel command
+
+```sh
+sudo tunnelsaz-panel status
+```
+
+The `Panel:` line must be `active`, and the `Local node:` line shows this server's node. `tunnelsaz` is the short name of this same command, and both names do the same thing. This guide writes `tunnelsaz-panel` everywhere.
+
+### What gets installed where
+
+The panel package carries all its dependencies, so there is no need for Docker, pip or Node.js on the server. Settings are kept in `/etc/tunnelsaz` and data in `/var/lib/tunnelsaz`. The `/var/lib/tunnelsaz/ca` folder holds the panel's CA key, meaning the key with which the panel recognizes its nodes. [Take a backup](../maintenance/) of it and keep a copy outside the server.
+
+### Common problems
+
+- **The package check fails.** Do not install the package. Make sure the package, `SHA256SUMS` and `SHA256SUMS.sig` are from the same release, and that you got the files only from the official release page or the official channel.
+- **The sign-in page does not open or you see a `404` error.** See the full panel address with `sudo tunnelsaz-panel path show` and open that. If the browser still cannot connect to the server, check the HTTPS port in the firewall.
+- **The panel does not come up after install.** Read the install output and the panel log with `sudo tunnelsaz-panel logs`.
+
+## Next step
+
+[Install the node on the foreign server and connect it to the panel](../install-node/).

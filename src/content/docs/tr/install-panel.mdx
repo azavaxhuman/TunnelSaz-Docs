@@ -1,0 +1,126 @@
+---
+title: Paneli kurma
+description: TunnelSaz panelini tek bir komutla İran sunucusuna kurun ve panele girin.
+---
+
+import Release from '../../../components/Release.astro';
+import ReleaseVerify from '../../../components/ReleaseVerify.astro';
+
+Bu sayfayla TunnelSaz panelini İran sunucusuna (`IP_IR`) kurar ve panele girersiniz. En basit yol tek bir komuttur ve birkaç dakika sürer.
+
+## Ön koşullar
+
+- Ubuntu 22.04, 24.04 ya da 26.04 veya Debian 12 ya da 13 çalıştıran bir sunucu.
+- Aynı sunucuda `root` erişimi. `root`, sunucunun tam yönetici kullanıcısıdır; her programı kurmaya yetkisi olan kişidir.
+
+:::tip[Sunucuya nasıl girerim?]
+Sunucuya `ssh` ile bağlanırsınız; yani bilgisayarınızda olan ama komutları sunucuda çalıştıran bir terminal. Linux ve macOS terminalinde veya Windows 10 ve 11’in PowerShell’inde şunu yazın ve `IP_IR` yerine kendi İran sunucunuzun IP adresini koyun. İlk seferde `yes/no` diye bir soru sorar; yanıtı `yes`tir. Sonra `root` parolasını ister; bu genellikle sunucu satın alma e-postasında ya da sunucu şirketinin panelinde bulunur. Giriş için SSH anahtarı kurduysanız parola sorulmaz. Parolayı yazarken hiçbir şey görünmez ve bu normaldir.
+
+```sh
+ssh root@IP_IR
+```
+
+Sunucunun işletim sistemini bilmiyor musunuz? Girdikten sonra `cat /etc/os-release` komutunu çalıştırın. `PRETTY_NAME` satırı adı ve sürümü söyler.
+:::
+
+## Çevrimiçi kurulum (önerilen)
+
+Bu komutu `root` kullanıcısıyla İran sunucusunda çalıştırın.
+
+<Release name="panelOnlineCommand" as="code" />
+
+Başka bir kullanıcıyla giriş yaptıysanız önce `sudo -i` yazın. Başka bir kullanıcıyla komut `run get.sh as root` mesajıyla durur ve hiçbir şey kurmaz.
+
+Komut, sunucuya uygun paketi resmi sürüm sayfasından alır, imzasını ve hash’ini doğrular, sonra kurulum betiğini çalıştırır. Hash (özet), bir dosyanın parmak izidir ve dosyada tek bir harf değişse bile değişir. İmza, bu parmak izinin TunnelSaz’ın kendi dosyasına ait olduğunu TunnelSaz’ın doğruladığı anlamına gelir. Doğrulama geçmezse hiçbir şey kurulmaz.
+
+Kurulum betiği birkaç soru sorar. Hepsi için Enter’a basın; böylece köşeli parantez içindeki hazır yanıt alınır. Her sorunun anlamı [kurulum soruları](#kurulum-soruları) bölümünde verilmiştir. Sonra [kurulumdan sonra](#kurulumdan-sonra) bölümüne gidin.
+
+## Çevrimdışı kurulum
+
+Bu yöntem, İran sunucusu sürüm sayfasına ulaşamadığında kullanılır.
+
+1. Şu üç dosyayı resmi sürüm sayfasından (<Release name="releasePageUrl" />) ya da TunnelSaz’ın resmi Telegram kanalından (<Release name="telegramChannel" as="channel" />) alın: `tunnelsaz-panel-<VERSION>-linux-amd64.tar.gz`, `SHA256SUMS` ve `SHA256SUMS.sig`. Dosyayı başka hiçbir yerden almayın. Sunucuların çoğu `amd64`’dir. Emin değilseniz [sunucu mimarisi](#sunucu-mimarisi) bölümüne bakın.
+1. Üç dosyayı İran sunucusuna gönderin. Bu komutu kendi bilgisayarınızda, dosyaların bulunduğu klasörde çalıştırın. Yalnızca `IP_IR` yerine kendi İran sunucunuzun IP adresini koyun. `scp`, dosyayı aynı `ssh` üzerinden kopyalar ve sunucunun `root` parolasını sorar. Windows’ta bunu PowerShell’de yazın ve önce `cd` komutuyla dosyaların klasörüne gidin, örneğin `cd Downloads`.
+
+   ```sh
+   scp tunnelsaz-panel-*.tar.gz SHA256SUMS SHA256SUMS.sig root@IP_IR:/root/
+   ```
+
+1. Bu adımı atlamayın. Telegram’dan ya da başka bir yerden aldığınız dosya değiştirilmiş olabilir. Bu komut, dosyalarla birlikte değil de tam burada kılavuzda verilen TunnelSaz ortak anahtarıyla, hash listesini TunnelSaz’ın kendisinin imzaladığını ve paketin bu listeyle aynı olduğunu doğrular. Paketin tek bir baytı değişse bile doğrulama geçmez. Komutu `root` kullanıcısıyla İran sunucusunda çalıştırın.
+
+   <ReleaseVerify file="tunnelsaz-panel-[^ ]*\.tar\.gz" />
+
+   Yalnızca çıktının son satırı `OK: the files are genuine` ise devam edin.
+
+1. Kurulum betiğini çalıştırın.
+
+   ```sh
+   cd /root && tar -xzf tunnelsaz-panel-*.tar.gz && cd tunnelsaz-panel-*/ && ./install.sh
+   ```
+
+   Sorulara çevrimiçi kurulumdaki gibi yanıt verin: hepsi için Enter.
+
+## Kurulumdan sonra
+
+1. Kurulum betiği sonunda `Panel address`, `User name` ve `Password` içeren bir kutu gösterir. Bu hesap panelin sahibidir ve kurulum betiği onu kendisi oluşturmuştur. Parolayı kendiniz yazmadıysanız hemen şimdi güvenli bir yere not edin, çünkü bir daha gösterilmez.
+1. `Panel address` adresini son bölümüyle birlikte tarayıcıda açın. O bölüm olmadan giriş sayfası açılmaz.
+1. Tarayıcı güvenlik uyarısı verir; örneğin Chrome `Your connection is not private` der. Bunun nedeni panelin varsayılan sertifikasının kendinden imzalı olmasıdır; yani panel onu kendisi oluşturmuş ve hiçbir şirket onaylamamıştır. Kendi paneliniz için bu bir sorun değildir. Emin olmak için adresin yanındaki `Not secure` üzerine tıklayın, sertifika (certificate) ayrıntılarını açın ve `SHA-256` parmak izini kurulum çıktısındaki `TLS certificate SHA-256` ile karşılaştırın. Aynıysa `Advanced`, ardından `Proceed` düğmesine basın.
+1. `User name` ve `Password` ile giriş yapın.
+
+![Kullanıcı adı ve parola alanlarıyla panel giriş sayfası](../../../assets/shots/tr/install-panel.png)
+
+Kurulum betiği aynı sunucuya bir düğüm de kurmuştur; bu yüzden İran sunucusu şu andan itibaren “Sunucular” sayfasında “Bağlı”dır.
+
+## Gelişmiş
+
+### Kurulum soruları
+
+- **Yönetici kullanıcı adı ve parolası:** Panelle giriş yaptığınız sahip hesabı. Enter ile rastgele bir parola oluşturulur.
+- **HTTPS portu:** Panelin tarayıcıda açıldığı port. Enter ile rastgele boş bir port seçilir.
+- **Panel yolu:** Panel adresinin sonunda gizli bir sözcük; böylece yalnızca sunucunun IP adresini bilen biri giriş sayfasını bulamaz.
+- **Sertifika:** HTTPS sertifikası, tarayıcının panele bağlantısını güvenli hale getirir. 1. seçenek olan kendinden imzalı sertifika, alan adı olmadan çalışır. Alan adı ve geçerli sertifika için [panel HTTPS’si](../configuration/#panel-httpssi) bölümüne bakın.
+
+### Kurulum komutu seçenekleri
+
+İki kurulum yöntemi de kurulum betiğinin seçeneklerini kabul eder. Çevrimiçi kurulumda bunları komutun sonuna, çevrimdışı kurulumda `./install.sh` sonrasına ekleyin. Sık kullanılan birkaç seçenek:
+
+| Seçenek | İşlevi |
+| --- | --- |
+| `--port 8443` | Panelin HTTPS portunu önceden belirler. |
+| `--path NAME` | Panelin gizli yolunu belirler: 8 ila 64 harf, rakam, `-` veya `_`. |
+| `--admin-user NAME` | Sahip hesabının kullanıcı adını belirler. |
+| `--no-local-node` | Panel sunucusuna düğüm kurmaz. |
+| `--tls letsencrypt` | Bir alan adı için Let's Encrypt’ten ücretsiz sertifika alır. Kurulum betiği alan adını ve gerisini sorar. |
+| `--non-interactive` | Hiçbir soru sormaz ve eksik olan her şeyi hata olarak verir. |
+
+Yalnızca çevrimiçi kurulumda `--version 1.2.0`, en son sürüm yerine o sürümü kurar. Seçeneklerin tam listesi, paket klasöründeki `./install.sh --help` çıktısında görülür.
+
+### Sunucu mimarisi
+
+Bu komutu sunucuda çalıştırın. `x86_64` için `amd64` paketini, `aarch64` ya da `arm64` için `arm64` paketini alın. Çevrimiçi kurulum mimariyi kendisi algılar.
+
+```sh
+uname -m
+```
+
+### Kurulumu ve panel komutunu kontrol etme
+
+```sh
+sudo tunnelsaz-panel status
+```
+
+`Panel:` satırı `active` olmalı ve `Local node:` satırı bu sunucunun düğümünü göstermelidir. `tunnelsaz` bu komutun kısa adıdır ve iki ad da aynı işi yapar. Bu kılavuz her yerde `tunnelsaz-panel` yazar.
+
+### Neyin nereye kurulduğu
+
+Panel paketi tüm bağımlılıklarını yanında getirir; bu yüzden sunucuda Docker, pip ya da Node.js gerekmez. Ayarlar `/etc/tunnelsaz` altında, veriler `/var/lib/tunnelsaz` altında saklanır. `/var/lib/tunnelsaz/ca` klasörü panelin CA anahtarını içerir; yani panelin düğümlerini tanıdığı anahtarı. Ondan [yedek alın](../maintenance/) ve bir kopyasını sunucu dışında tutun.
+
+### Sık görülen sorunlar
+
+- **Paket doğrulaması hata veriyor.** Paketi kurmayın. Paketin, `SHA256SUMS` ve `SHA256SUMS.sig` dosyalarının aynı sürüme ait olduğunu ve dosyaları yalnızca resmi sürüm sayfasından ya da resmi kanaldan aldığınızı kontrol edin.
+- **Giriş sayfası açılmıyor ya da `404` hatası görünüyor.** Panelin tam adresini `sudo tunnelsaz-panel path show` ile görün ve aynı adresi açın. Tarayıcı hâlâ sunucuya bağlanamıyorsa HTTPS portunu güvenlik duvarında kontrol edin.
+- **Panel kurulumdan sonra açılmıyor.** Kurulum çıktısını ve panel günlüğünü `sudo tunnelsaz-panel logs` ile okuyun.
+
+## Sonraki adım
+
+[Düğümü yurt dışı sunucusuna kurun ve panele bağlayın](../install-node/).

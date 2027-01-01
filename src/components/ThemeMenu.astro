@@ -1,0 +1,71 @@
+---
+import NavIcon from './sidebar/NavIcon.astro';
+import Menu from './Menu.astro';
+
+const choices = [
+  { value: 'dark', icon: 'Moon', label: Astro.locals.t('themeSelect.dark') },
+  { value: 'light', icon: 'Sun', label: Astro.locals.t('themeSelect.light') },
+  { value: 'auto', icon: 'Monitor', label: Astro.locals.t('themeSelect.auto') },
+] as const;
+---
+<Menu label={Astro.locals.t('themeSelect.accessibleLabel')} kind="theme">
+  <span slot="icon" class="ts-theme-icons">
+    {choices.map((choice) => <NavIcon name={choice.icon} class={`ts-icon ts-theme-icon is-${choice.value}`} size={18} />)}
+  </span>
+  {choices.map((choice) => (
+    <button type="button" role="menuitemradio" class="ts-menu-item" data-choice={choice.value} aria-checked="false" tabindex="-1">
+      <NavIcon name={choice.icon} class="ts-menu-lead" />
+      <span>{choice.label}</span>
+      <NavIcon name="Check" class="ts-menu-check" />
+    </button>
+  ))}
+</Menu>
+
+<script is:inline>
+  (() => {
+    let theme = 'auto';
+    try { theme = localStorage.getItem('starlight-theme') || 'auto'; } catch {}
+    document.documentElement.dataset.themeChoice = theme;
+  })();
+</script>
+
+<script>
+  type Theme = 'auto' | 'dark' | 'light';
+  const storageKey = 'starlight-theme';
+  const parse = (value: unknown): Theme => (value === 'dark' || value === 'light' ? value : 'auto');
+  const stored = (): Theme => {
+    try { return parse(localStorage.getItem(storageKey)); } catch { return 'auto'; }
+  };
+  const system = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+  function apply(theme: Theme) {
+    const root = document.documentElement;
+    root.dataset.theme = theme === 'auto' ? system() : theme;
+    root.dataset.themeChoice = theme;
+    document.querySelectorAll('.ts-menu-item[data-choice]').forEach((item) => {
+      item.setAttribute('aria-checked', String(item.getAttribute('data-choice') === theme));
+    });
+    try { localStorage.setItem(storageKey, theme === 'auto' ? '' : theme); } catch {}
+  }
+
+  apply(stored());
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+    if (stored() === 'auto') apply('auto');
+  });
+  function reveal(theme: Theme, from: Element | null) {
+    const root = document.documentElement;
+    const changes = root.dataset.theme !== (theme === 'auto' ? system() : theme);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!changes || still || !from || !document.startViewTransition) return apply(theme);
+    const box = from.getBoundingClientRect();
+    root.style.setProperty('--ts-reveal-x', `${box.left + box.width / 2}px`);
+    root.style.setProperty('--ts-reveal-y', `${box.top + box.height / 2}px`);
+    root.toggleAttribute('data-reveal', true);
+    document.startViewTransition(() => apply(theme)).finished.finally(() => root.removeAttribute('data-reveal'));
+  }
+
+  document.addEventListener('click', (event) => {
+    const item = (event.target as Element).closest<HTMLElement>('.ts-menu-item[data-choice]');
+    if (item) reveal(parse(item.dataset.choice), item.closest('ts-menu')?.querySelector('.ts-menu-button') ?? null);
+  });
+</script>

@@ -1,0 +1,13 @@
+---
+import { iconSvg } from '../../icons';
+
+interface Props {
+  name: string;
+  class?: string;
+  size?: number;
+  draw?: boolean;
+}
+
+const { name, class: className = 'ts-nav-icon', size = 16, draw = false } = Astro.props;
+---
+<Fragment set:html={iconSvg(name, className, size, draw)} />

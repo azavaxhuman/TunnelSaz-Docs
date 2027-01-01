@@ -1,0 +1,157 @@
+---
+import featuresCopy from '../copy/features.json';
+import homeCopy from '../copy/home.json';
+import NavIcon from './sidebar/NavIcon.astro';
+import '../home.css';
+import '../lab.css';
+import '../features.css';
+const base = import.meta.env.BASE_URL;
+const locale = Astro.locals.starlightRoute.locale ?? 'root';
+const home = base + (locale === 'root' ? '' : locale + '/');
+const page = featuresCopy[locale as keyof typeof featuresCopy] ?? featuresCopy.root;
+const show = (homeCopy[locale as keyof typeof homeCopy] ?? homeCopy.root).hero.showcase;
+const ex = page.examples;
+const icons: Record<string, string> = { install: 'SquareTerminal', finder: 'Radar', engines: 'Cpu', failover: 'Route', alerts: 'BellRing', security: 'ShieldCheck', daily: 'Command' };
+const latin = (text: string) => Number(text.replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/\D/g, ''));
+const parts = (text: string) => text.split('`').map((part, index) => ({ part, code: index % 2 === 1 }));
+---
+<div class="ts-land ts-feat not-content">
+  <section class="ts-feat-top" aria-labelledby="_top">
+    <h1 id="_top">{page.title}</h1>
+    <p class="ts-feat-text">{page.text}</p>
+    <p class="ts-feat-note">{page.planNote} <a href={home + page.plansSlug + '/'}>{page.plansLink}</a></p>
+  </section>
+
+  <nav class="ts-feat-nav" aria-label={page.navLabel} data-feat-nav>
+    {page.groups.map((group) => <a href={'#' + group.id}><NavIcon name={icons[group.id]} class="ts-pane-icon" size={16} />{group.short}</a>)}
+  </nav>
+
+  {page.groups.map((group) => (
+    <section class="ts-feat-group" id={group.id} aria-labelledby={group.id + '-title'}>
+      <header class="ts-feat-head" data-reveal>
+        <span class="ts-tile"><NavIcon name={icons[group.id]} class="ts-tile-icon" size={22} draw /></span>
+        <h2 id={group.id + '-title'}>{group.title}</h2>
+        <p>{group.lead}</p>
+      </header>
+
+      <figure class="ts-feat-stage" aria-hidden="true" data-reveal>
+        <div class="ts-pane">
+          {group.id === 'install' && (
+            <>
+              <p class="ts-pane-head"><NavIcon name="SquareTerminal" class="ts-pane-icon" size={18} />{ex.install.title}</p>
+              <div class="ts-term" dir="ltr"><span class="ts-type" style={`--n:${ex.install.lines[0].length}`}>{ex.install.lines[0]}</span><span class="is-out">{ex.install.lines[1]}</span></div>
+            </>
+          )}
+          {group.id === 'finder' && (
+            <>
+              <p class="ts-pane-head"><NavIcon name="Radar" class="ts-pane-icon" size={18} />{show.finder.title}</p>
+              <p class="ts-finder-sum">{show.finder.summary}</p>
+              <ol class="ts-finder">
+                {show.finder.rows.map(([engine, score]) => <li><bdi>{engine}</bdi><span data-count>{score}</span><i class="ts-bar" style={`--w:${latin(score)}%`}></i></li>)}
+              </ol>
+            </>
+          )}
+          {group.id === 'engines' && (
+            <>
+              <p class="ts-pane-head"><NavIcon name="Cpu" class="ts-pane-icon" size={18} />{ex.engines.title}</p>
+              <dl class="ts-engines">
+                <div><dt>{page.plans.all}</dt><dd>{ex.engines.free.map((name) => <bdi>{name}</bdi>)}</dd></div>
+                <div><dt>{page.plans.pro}</dt><dd>{ex.engines.paid.map((name) => <bdi>{name}</bdi>)}</dd></div>
+              </dl>
+            </>
+          )}
+          {group.id === 'failover' && (
+            <>
+              <p class="ts-pane-head"><NavIcon name="Network" class="ts-pane-icon" size={18} />{show.routes.title}</p>
+              <ul class="ts-routes">
+                {show.routes.rows.slice(0, 2).map(([name, engine, to, , ms], index) => (
+                  <li class={index ? 'is-live' : 'is-down'}>
+                    <span class="ts-route-name">{name}</span>
+                    <span class="ts-route-state">{index ? ex.failover.live : ex.failover.down}</span>
+                    <span class="ts-route-to"><bdi>{engine}</bdi> {to}</span>
+                    <span class="ts-route-ms" dir="ltr">{index ? ms : '—'}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {group.id === 'alerts' && (
+            <>
+              <p class="ts-pane-head"><img src={base + 'brand/tunnelsaz-logo.svg'} width="22" height="22" alt="" />{show.alerts.title}</p>
+              {show.alerts.messages.map((message) => <p class="ts-bubble">{message}</p>)}
+            </>
+          )}
+          {group.id === 'security' && (
+            <>
+              <p class="ts-pane-head"><NavIcon name="Users" class="ts-pane-icon" size={18} />{ex.security.title}</p>
+              <ul class="ts-roles">
+                {ex.security.rows.map(([role, can]) => <li><strong>{role}</strong><span>{can}</span></li>)}
+              </ul>
+              <p class="ts-otp"><span>{ex.security.code}</span><strong dir="ltr">{ex.security.digits}</strong></p>
+            </>
+          )}
+          {group.id === 'daily' && (
+            <>
+              <p class="ts-search"><NavIcon name="Search" class="ts-pane-icon" size={16} /><span>{ex.daily.query}</span><kbd dir="ltr">Ctrl K</kbd></p>
+              <ul class="ts-results">
+                {ex.daily.results.map((result, index) => <li class={index ? '' : 'is-on'}>{result}</li>)}
+              </ul>
+            </>
+          )}
+        </div>
+      </figure>
+
+      <table class="ts-feat-table">
+        <thead>
+          <tr>{page.columns.map((column) => <th scope="col">{column}</th>)}</tr>
+        </thead>
+        <tbody>
+          {group.rows.map((row) => (
+            <tr>
+              <th scope="row">{row.href ? <a href={home + row.href}>{row.name}</a> : row.name}</th>
+              <td>{parts(row.text).map(({ part, code }) => (code ? <code dir="ltr">{part}</code> : part))}</td>
+              <td class={row.plan === 'all' ? '' : 'is-paid'}>{[page.plans[row.plan as keyof typeof page.plans]].flat().map((line) => <span>{line}</span>)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+
+  <section class="ts-end" aria-labelledby="ts-end">
+    <div>
+      <h2 id="ts-end">{page.endTitle}</h2>
+      <p>{page.endText}</p>
+    </div>
+    <div class="ts-actions">
+      <a class="ts-btn ts-btn-main" href={home + page.startSlug + '/'}><NavIcon name="BookOpen" class="ts-btn-icon" size={18} />{page.start}<NavIcon name="ArrowRight" class="ts-btn-go" size={18} /></a>
+      <a class="ts-btn ts-btn-line" href={home + page.plansSlug + '/'}>{page.plansLink}</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { smoothScroll } from '../land/scroll';
+  import { reveal } from '../motion/reveal';
+  import { glide } from '../motion/glide';
+  smoothScroll();
+  reveal();
+
+  const nav = document.querySelector<HTMLElement>('[data-feat-nav]');
+  if (nav) {
+    const links = [...nav.querySelectorAll('a')];
+    glide(nav, 'a[aria-current]', ['aria-current']);
+    const spy = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        links.forEach((link) => {
+          const on = link.hash === '#' + target.id;
+          link.toggleAttribute('aria-current', on);
+          if (on) link.setAttribute('aria-current', 'location');
+          if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' });
+        });
+      }
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    document.querySelectorAll('.ts-feat-group').forEach((group) => spy.observe(group));
+  }
+</script>

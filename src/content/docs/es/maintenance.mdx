@@ -1,0 +1,110 @@
+---
+title: Copias de seguridad, restauración y actualización
+description: Guarde una copia de seguridad de los datos y de la identidad del panel, actualice el panel y los servidores y lleve el panel a otro servidor.
+---
+
+import Release from '../../../components/Release.astro';
+
+Esta página dice cómo hacer una copia de seguridad del panel, actualizar el panel y los nodos de los servidores y llevar el panel a otro servidor. Si se pierde el servidor de Irán, con esta misma copia de seguridad vuelve todo.
+
+## Crear y comprobar una copia de seguridad
+
+La copia de seguridad guarda la base de datos, los ajustes y la CA del panel en un archivo. En «Configuración», sección «Actualizaciones, copias y hora», puede hacer ahora una copia de seguridad, activar la copia de seguridad automática y poner contraseña a las copias. El panel no guarda la contraseña, así que anótela en un lugar fuera del servidor. Sin ella no se restaura ninguna copia de seguridad con contraseña.
+
+![Página «Configuración» con la sección «Actualizaciones, copias y hora»](../../../assets/shots/es/maintenance.png)
+
+También se puede hacer una copia de seguridad desde la terminal. El primer comando imprime una línea como `Backup written to /var/lib/tunnelsaz/backups/tunnelsaz-backup-20261214T103000Z.tar.gz`. En el segundo comando cambie `BACKUP_FILE` por esa misma ruta completa.
+
+```sh
+sudo tunnelsaz-panel backup
+sudo tunnelsaz-panel backup verify BACKUP_FILE
+```
+
+Si la copia de seguridad tiene contraseña, la comprobación sin contraseña solo mide la cabecera del archivo. Para una comprobación completa, pase con `--passphrase-file` el archivo que contiene la contraseña.
+
+Todos los servidores confían en la CA del panel. La CA es el sello propio de su panel y el nodo de cada servidor solo responde al panel que tiene este mismo sello. Si lo pierde, cada servidor debe instalarse de nuevo y conectarse al panel. Así que guarde una copia de seguridad fuera del servidor del panel y separada de su contraseña.
+
+:::tip[¿Cómo saco la copia de seguridad del servidor?]
+En su propia computadora, no en el servidor, ejecute este comando y solo cambie `IP_IR` por la IP de su servidor de Irán. Este comando copia todas las copias de seguridad de la carpeta de copias del panel. El punto al final del comando significa «esta misma carpeta en la que estoy ahora», así que los archivos se guardan junto al resto de los archivos de esa carpeta.
+
+```sh
+scp 'root@IP_IR:/var/lib/tunnelsaz/backups/tunnelsaz-backup-*' .
+```
+:::
+
+## Actualizar el panel
+
+El panel no descarga ni instala nada por sí solo. Cuando se publica una versión nueva, en «Configuración», sección «Actualizaciones, copias y hora», se ve el mensaje «Ha llegado la versión …».
+
+1. Haga [una copia de seguridad](#crear-y-comprobar-una-copia-de-seguridad) y guárdela fuera del servidor.
+1. Ejecute de nuevo el mismo comando de instalación en línea con el usuario `root` en el servidor de Irán.
+
+   <Release name="panelOnlineCommand" as="code" />
+
+1. Entre al panel y compruebe que los servidores están «Conectados». Si tiene licencia de pago, en la página «Licencia» compruebe que «Verificación en línea hasta» tiene una fecha nueva.
+1. Después del panel, [actualice los nodos de los servidores](#actualizar-los-nodos).
+
+Si el servidor de Irán no llega a la página de versiones, tome el paquete nuevo, `SHA256SUMS` y `SHA256SUMS.sig` como en [Instalación sin conexión](../install-panel/#instalación-sin-conexión) y envíelos a `/root` del servidor de Irán. Después ejecute este comando. El comando solo instala algo cuando la firma de la versión es correcta.
+
+```sh
+cd /root && sudo tunnelsaz-panel update tunnelsaz-panel-*.tar.gz
+```
+
+El instalador actualiza la instalación anterior en su lugar y los ajustes y los datos se mantienen. Antes de cada cambio se hace una copia de seguridad de la base de datos y de la CA del panel y, si la versión nueva no arranca, vuelve la versión anterior. El nodo del servidor de Irán también se actualiza con el panel, salvo que ejecute `./install.sh` con `--skip-local-node`. Una versión más antigua solo se instala sobre una más nueva con `--allow-downgrade`.
+
+Con el plan gratuito, los túneles funcionan durante la actualización. Con el plan de pago, la actualización del nodo del servidor de Irán corta unos segundos los túneles de ese servidor y después los túneles de pago esperan hasta la primera [verificación en línea](../license/#verificación-en-línea) nueva. Si el panel tiene camino al servicio de licencias, esta espera no es más que unos segundos.
+
+## Actualizar los nodos
+
+Cada paquete del panel contiene el archivo firmado del nodo de esa misma versión. Después de actualizar el panel, vaya a la página de cada servidor. La tarjeta «Actualización del nodo» muestra la versión actual y la versión que trae el panel y con un botón actualiza el nodo. Si la versión nueva no arranca en 90 segundos, el nodo vuelve por sí solo a la versión anterior. La conexión del servidor al panel también se mantiene.
+
+Con el plan gratuito, los túneles funcionan durante la actualización del nodo. Si tiene licencia de pago, todos los túneles de ese servidor se cortan unos segundos y, después de que el nodo arranque y tome del panel la [verificación en línea](../license/#verificación-en-línea) nueva, vuelven a arrancar por sí solos. Así que empiece la actualización por un servidor y hágalo en horas de poco tráfico.
+
+Si el panel no llega a un servidor, de la carpeta `node` del paquete del panel ponga el archivo `tunnelsaz-node-linux-<ARCH>` y el archivo `.release` junto a él (para la mayoría de los servidores `<ARCH>` es `amd64` y `uname -m` en el servidor lo indica: `x86_64` significa `amd64` y `aarch64` significa `arm64`) con esos mismos nombres en una carpeta en ese servidor y desde esa misma carpeta ejecute este comando con el usuario `root`. Este comando comprueba la firma del archivo con el archivo `.release`.
+
+```sh
+tunnelsaz-node update ./tunnelsaz-node-linux-<ARCH>
+```
+
+## Restauración
+
+La restauración se hace solo cuando el panel está apagado. En el segundo comando cambie `BACKUP_FILE` por la ruta completa del archivo de copia de seguridad en este mismo servidor.
+
+```sh
+sudo tunnelsaz-panel stop
+sudo tunnelsaz-panel restore BACKUP_FILE
+sudo tunnelsaz-panel start
+```
+
+Si la copia de seguridad tiene contraseña, el comando la pide. Si ejecuta el comando en un script, ponga la contraseña en un archivo y pase su ruta con `--passphrase-file`. Después de la restauración, revise el estado de conexión de cada servidor. Si el estado de uno de los servidores es más nuevo que el estado del panel, en la tarjeta del servicio aparece un mensaje y el panel no lo cambia hasta que usted confirme.
+
+### Llevar el panel a un servidor nuevo
+
+En el servidor nuevo, primero restaure la copia de seguridad y después instale. La restauración no cambia la CA del panel por otra CA, así que si el instalador ha creado un panel nuevo en ese servidor, la copia de seguridad del panel anterior se rechaza. Descomprima el paquete y desde su carpeta ejecute esto con el usuario `root`. Cambie `BACKUP_FILE` por la ruta completa del archivo de copia de seguridad en el servidor nuevo:
+
+```sh
+./bin/tunnelsaz-panel restore BACKUP_FILE
+./install.sh
+```
+
+El instalador encuentra los datos restaurados e instala el panel sobre ellos. El código de activación sigue igual. Si tiene licencia de pago, lea [Un panel en cada momento](../license/#un-panel-en-cada-momento): mientras el panel anterior está encendido y conectado, la licencia se queda en él y el bot le pregunta cuál conservar.
+
+En el servidor nuevo queda esto por hacer:
+
+- **El nodo del propio servidor del panel:** si el panel anterior tenía un nodo en su propio servidor, ese servidor sigue en la lista, pero su nodo no está instalado en el servidor nuevo. Abra la página de ese servidor, elija «Volver a conectar» en el menú y ejecute en el servidor nuevo el comando que da el panel. Los demás servidores se conectan solos.
+- **La IP nueva:** si la IP del servidor cambió, edite el servidor del panel y ponga la IP nueva en «Dirección pública del servidor». Hasta que lo haga, el otro servidor de un túnel inverso seguirá conectándose a la IP anterior. Si eligió una IP de origen concreta para un túnel, o escribió la IP anterior en las configuraciones de sus usuarios, cámbielas también.
+- **El certificado del dominio:** el certificado HTTPS de un dominio no está en la copia de seguridad. El panel arranca con un certificado autofirmado. Apunte el dominio a la IP del servidor nuevo y obtenga el certificado de nuevo ([HTTPS del panel](../configuration/#https-del-panel)).
+
+## Desinstalación
+
+```sh
+sudo tunnelsaz-panel uninstall
+```
+
+Este comando conserva los datos del panel. La opción `--purge` borra también los datos y la CA del panel y `--with-node` quita además el nodo de este mismo servidor y sus túneles. Antes de estas opciones guarde una copia de seguridad fuera del servidor y compruebe qué servicios dependen del nodo de este mismo servidor.
+
+Para quitar el nodo de un servidor, ejecute `tunnelsaz-node uninstall` en ese mismo servidor. Este comando quita el servicio y el archivo del nodo. La opción `--purge` borra también los túneles, los ajustes, la clave del nodo y su conexión al panel y devuelve los ajustes de [Optimización del servidor](../optimize/) al estado anterior a TunnelSaz. Después quite también el servidor de la página «Servidores».
+
+## Siguiente paso
+
+Si después de la restauración o la actualización algo no funciona, consulte [Solución de problemas de conexión](../troubleshooting/).

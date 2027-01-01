@@ -1,0 +1,61 @@
+---
+title: Reenvío de puertos
+description: Envía un puerto o varios puertos de un servidor directamente a la dirección y el puerto objetivo.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+Esta página explica cómo enviar uno o varios puertos de un servidor directamente a una dirección objetivo sin túnel. Con el reenvío de puertos, un servidor abre un puerto y envía el tráfico directamente a la dirección objetivo y al puerto objetivo. Por ejemplo, el servidor de Irán abre el puerto `18080` y envía el tráfico a `IP_KHAREJ` y al puerto `8080`. Basta con un servidor conectado al panel y no se necesita ningún nodo en la dirección objetivo. El reenvío de puertos no cifra el tráfico por sí mismo.
+
+<Lab scene="forward" />
+
+:::tip[¿En qué se diferencia el reenvío de puertos de un túnel?]
+El reenvío de puertos es como un cartero que lleva la carta tal cual a la dirección nueva. El túnel primero mete la carta en otro sobre y la lleva por su propio camino. El reenvío es más simple y más rápido y solo necesita un servidor con nodo, pero no cambia la forma del tráfico. Si la ruta directa entre los dos servidores funciona bien, el reenvío basta.
+:::
+
+## Requisitos previos
+
+- El servidor que abre el puerto debe estar conectado al panel.
+- Ese mismo servidor debe llegar a la dirección objetivo y al puerto objetivo.
+- El puerto de entrada debe estar libre y el usuario debe poder llegar a él.
+
+## Crear un reenvío
+
+1. Abre «Reenvío de puertos» y pulsa «Nuevo reenvío de puertos».
+1. Indica el «Nombre» y el «Servidor».
+1. En «Protocolo», elige el protocolo de la aplicación.
+1. Escribe el «Puerto del servidor». Si escribes un rango, el rango del «Puerto objetivo» debe tener el mismo número de puertos. Por ejemplo, «Puerto del servidor» `20000-20009` y «Puerto objetivo» `30000-30009` significan 10 puertos a 10 puertos: `20000` a `30000`, `20001` a `30001` y así hasta el final.
+1. Escribe la «Dirección objetivo» y el «Puerto objetivo».
+1. Si lo necesitas, cambia el «Método de reenvío». Con «Automático», si el servidor tiene `nftables`, el panel lo usa. Si no, usa GOST. `nftables` forma parte del propio Linux y mueve el tráfico sin un programa aparte, y por eso es más rápido. Si no estás seguro, deja «Automático».
+1. Pulsa «Crear regla».
+
+![Ventana «Nuevo reenvío de puertos» con un puerto de entrada y un puerto objetivo](../../../assets/shots/es/port-forward.png)
+
+La IP de esta imagen es de ejemplo. Escribe la IP de tu propio servidor.
+
+### Límite de datos y tiempo
+
+Si rellenas el «Límite de datos (GB)», la descarga y la subida se cuentan juntas. Elige la «Fecha de fin» en el calendario o pulsa un botón rápido como «30 días». Si queda vacía, el reenvío no termina. El consumo se cuenta con exactitud en los tres métodos. Cuando se llena el límite, el reenvío se cierra en 10 segundos como máximo. Con `nftables`, el propio Linux también frena el tráfico de más en esos segundos, así que es mejor opción para un límite de datos.
+
+## Comprobar el resultado
+
+Conéctate desde el lado del usuario al puerto del servidor y mira la respuesta de la aplicación. El estado del reenvío también se muestra en la página «Reenvío de puertos».
+
+Si ves «La dirección objetivo no responde», conéctate a esa misma dirección y puerto objetivo desde el servidor que ejecuta el reenvío. Si la aplicación responde desde ese servidor, revisa el puerto de entrada y el cortafuegos.
+
+En «Uso», la descarga y la subida aparecen por separado. Es la cantidad que la aplicación del usuario envió o recibió de verdad, sin lo que añade la red. Si al lado ves «Aproximado», el contador exacto del servidor no responde en este momento o el servidor no tiene `nftables`. Hasta que vuelva, el número se calcula con el tráfico total del programa de reenvío.
+
+El botón «Gráfico de uso» de cada reenvío muestra su consumo a lo largo del tiempo. La pestaña «Consumo» muestra el consumo de todos los reenvíos juntos en el periodo que elijas.
+
+En un reenvío cuyo protocolo es solo UDP verás «Estado sin medir». El motivo es un límite técnico que explicamos completo en [solución de problemas de túneles](../troubleshooting/tunnels/#estado-sin-medir). El conteo de datos y el límite no dependen de eso.
+
+## Pasarela SOCKS5 y prueba con configuración
+
+- Si quieres que solo pase por el puerto reenviado quien tiene nombre de usuario y contraseña, activa «Acceso solo con SOCKS(5)» ([Pasarela SOCKS5](../socks/)).
+- Si la dirección objetivo del reenvío es un servidor v2ray, «Probar con una configuración» en el menú del reenvío dice qué velocidad obtiene el usuario por este camino ([Mis configs y prueba del túnel](../configs/#otras-tareas-con-las-configuraciones)).
+
+Ambas opciones están en los planes Pro y Plus.
+
+## Siguiente paso
+
+Si el tráfico debe cifrarse o pasar por otro servidor, en lugar del reenvío [crea el primer túnel](../quickstart/).

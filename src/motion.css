@@ -1,0 +1,210 @@
+:root {
+  --ts-ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ts-dur-press: 120ms;
+  --ts-dur-rise: 420ms;
+  --ts-dur-draw: 700ms;
+  --ts-stagger: 35ms;
+  --ts-dur-menu: 200ms;
+  --ts-dur-menu-exit: 160ms;
+  --ts-dur-state: 240ms;
+  --ts-dur-state-exit: 192ms;
+  --ts-dur-dialog: 320ms;
+  --ts-dur-dialog-exit: 256ms;
+  --ts-dur-sheet: 380ms;
+  --ts-dur-sheet-exit: 304ms;
+  --ts-sheet-from: -1.5rem;
+  --ts-pop-origin: top left;
+}
+
+:root[dir="rtl"] {
+  --ts-sheet-from: 1.5rem;
+  --ts-pop-origin: top right;
+}
+
+@keyframes ts-page-out {
+  to { opacity: 0; }
+}
+
+@keyframes ts-page-in {
+  from { opacity: 0; }
+}
+
+@keyframes ts-reveal {
+  from { clip-path: circle(0 at var(--ts-reveal-x, 50%) var(--ts-reveal-y, 0)); }
+  to { clip-path: circle(150vmax at var(--ts-reveal-x, 50%) var(--ts-reveal-y, 0)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .header { view-transition-name: ts-header; }
+
+  ::view-transition-old(root) {
+    animation: ts-page-out var(--ts-dur-state-exit) var(--ts-ease-out) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: ts-page-in var(--ts-dur-state) var(--ts-ease-out) both;
+  }
+
+  ::view-transition-old(ts-header),
+  ::view-transition-old(ts-sidebar) { display: none; }
+
+  ::view-transition-new(ts-header),
+  ::view-transition-new(ts-sidebar) { animation: none; }
+
+  :root[data-reveal] :is(.header, .sidebar-pane, .ts-nav-mark) { view-transition-name: none; }
+  :root[data-reveal]::view-transition-old(root) { animation: none; }
+  :root[data-reveal]::view-transition-new(root) {
+    animation: ts-reveal var(--ts-dur-sheet) var(--ts-ease-in-out) both;
+  }
+
+  :where(.ts-nav, .sl-markdown-content) details { interpolate-size: allow-keywords; }
+
+  :where(.ts-nav, .sl-markdown-content) details::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size var(--ts-dur-state-exit) var(--ts-ease-in-out),
+      opacity var(--ts-dur-state-exit) var(--ts-ease-out),
+      content-visibility var(--ts-dur-state-exit) allow-discrete;
+  }
+
+  :where(.ts-nav, .sl-markdown-content) details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+    transition-duration: var(--ts-dur-state);
+  }
+
+  .topics-nav details::details-content {
+    transition: content-visibility var(--ts-dur-menu-exit) allow-discrete;
+  }
+
+  .topics-nav .topic-panel {
+    transform-origin: var(--ts-pop-origin);
+    transition:
+      opacity var(--ts-dur-menu-exit) var(--ts-ease-out),
+      scale var(--ts-dur-menu-exit) var(--ts-ease-out),
+      translate var(--ts-dur-menu-exit) var(--ts-ease-out);
+  }
+
+  .topics-nav details:not([open]) .topic-panel {
+    opacity: 0;
+    scale: .95;
+    translate: 0 -4px;
+  }
+
+  .topics-nav details[open] .topic-panel { transition-duration: var(--ts-dur-menu); }
+
+  @starting-style {
+    .topics-nav details[open] .topic-panel {
+      opacity: 0;
+      scale: .95;
+      translate: 0 -4px;
+    }
+  }
+
+  site-search dialog {
+    opacity: 0;
+    scale: .96;
+    transform-origin: 50% 0;
+    transition:
+      opacity var(--ts-dur-dialog-exit) var(--ts-ease-out),
+      scale var(--ts-dur-dialog-exit) var(--ts-ease-out),
+      display var(--ts-dur-dialog-exit) allow-discrete,
+      overlay var(--ts-dur-dialog-exit) allow-discrete;
+  }
+
+  site-search dialog[open] {
+    opacity: 1;
+    scale: 1;
+    transition-duration: var(--ts-dur-dialog);
+  }
+
+  site-search dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--ts-dur-dialog-exit) var(--ts-ease-out),
+      display var(--ts-dur-dialog-exit) allow-discrete,
+      overlay var(--ts-dur-dialog-exit) allow-discrete;
+  }
+
+  site-search dialog[open]::backdrop {
+    opacity: 1;
+    transition-duration: var(--ts-dur-dialog);
+  }
+
+  @starting-style {
+    site-search dialog[open] { opacity: 0; scale: .96; }
+    site-search dialog[open]::backdrop { opacity: 0; }
+  }
+
+  @media (max-width: 49.99rem) {
+    .sidebar-pane {
+      opacity: 0;
+      translate: var(--ts-sheet-from) 0;
+      transition:
+        opacity var(--ts-dur-sheet-exit) var(--ts-ease-out),
+        translate var(--ts-dur-sheet-exit) var(--ts-ease-out),
+        display var(--ts-dur-sheet-exit) allow-discrete,
+        overlay var(--ts-dur-sheet-exit) allow-discrete;
+    }
+
+    .sidebar-pane:popover-open {
+      opacity: 1;
+      translate: 0 0;
+      transition-duration: var(--ts-dur-sheet);
+    }
+
+    @starting-style {
+      .sidebar-pane:popover-open { opacity: 0; translate: var(--ts-sheet-from) 0; }
+    }
+  }
+
+  @media (min-width: 50rem) {
+    .sidebar-pane { view-transition-name: ts-sidebar; }
+    .ts-nav-mark { view-transition-name: ts-nav-mark; }
+  }
+  ::view-transition-group(ts-nav-mark) { animation-duration: var(--ts-dur-state); animation-timing-function: var(--ts-ease-in-out); }
+  ::view-transition-old(ts-nav-mark) { display: none; }
+  ::view-transition-new(ts-nav-mark) { block-size: 100%; animation: none; }
+
+  :is(.ts-nav-link, .ts-nav-group, .ts-menu-item, .ts-nav-foot a, .topics-nav summary, .topics-nav a) {
+    transition-property: background-color, color, scale;
+    transition-duration: var(--ts-dur-press);
+    transition-timing-function: var(--ts-ease-out);
+  }
+
+  :is(.ts-nav-link, .ts-nav-group, .ts-menu-item, .topics-nav summary, .topics-nav a):active { scale: .97; }
+
+  /* A page comes in from the top down: what is read first settles first. */
+  .ts-article-title, .sl-markdown-content:not(:has(.ts-land)) > * { animation: ts-rise var(--ts-dur-rise) var(--ts-ease-out) backwards; animation-delay: calc(var(--i, 8) * var(--ts-stagger)); }
+  .ts-article-title { --i: 0; }
+  .sl-markdown-content > :nth-child(1) { --i: 1; }
+  .sl-markdown-content > :nth-child(2) { --i: 2; }
+  .sl-markdown-content > :nth-child(3) { --i: 3; }
+  .sl-markdown-content > :nth-child(4) { --i: 4; }
+  .sl-markdown-content > :nth-child(5) { --i: 5; }
+  .sl-markdown-content > :nth-child(6) { --i: 6; }
+  .sl-markdown-content > :nth-child(7) { --i: 7; }
+
+  /* The lines of an icon are drawn once when it comes in, and again when its card is pointed at. */
+  .ts-draw * { stroke-dasharray: 1; animation: ts-draw var(--ts-dur-draw) var(--ts-ease-in-out) backwards; }
+  .ts-draw > :nth-child(2) { animation-delay: 70ms; }
+  .ts-draw > :nth-child(3) { animation-delay: 140ms; }
+  .ts-draw > :nth-child(n + 4) { animation-delay: 210ms; }
+  a:hover .ts-draw *, .ts-card:hover .ts-draw * { animation-name: ts-draw-again; }
+
+  .ts-next a:hover .ts-next-arrow { translate: calc(var(--ts-forward, 1) * .3rem) 0; }
+}
+
+@keyframes ts-rise {
+  from { opacity: 0; translate: 0 10px; }
+}
+@keyframes ts-draw {
+  from { stroke-dashoffset: 1; stroke-opacity: 0; }
+}
+@keyframes ts-draw-again {
+  from { stroke-dashoffset: 1; stroke-opacity: 0; }
+}

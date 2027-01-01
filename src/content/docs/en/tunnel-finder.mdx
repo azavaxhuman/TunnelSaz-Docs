@@ -1,0 +1,34 @@
+---
+title: Tunnel Finder
+description: Try several engines and transport methods between two servers and see the results side by side.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+This page says how to use Tunnel Finder to find which engine and transport method works between your two servers. Tunnel Finder tests several engines and transport methods between the same two servers and shows which one traffic passes through and what the speed and latency of each one are. In the Free plan, Tunnel Finder runs 3 times in the whole life of the panel.
+
+<Lab scene="finder" />
+
+## Prerequisites
+
+On the “Servers” page, have at least two “Connected” servers, such as the Iran server and the foreign server. The methods you can test depend on the selected servers and the panel license.
+
+## Run the test
+
+1. Open “Tunnel Finder”.
+1. In the “Servers” step, set the Iran server as the “Source server” and the foreign server as the “Destination server”.
+1. In the “Test setup” step, select the transport methods you want to test. To start, you can leave the test duration settings on the panel's suggested value.
+1. In the “Run and result” step, click “Start test”. If you already have a result for these same two servers, this button is “Run test again”.
+1. After the test ends, in the “Tunnels” view see the result and score of the methods. If you want to know where a test stopped, open the “Run log”.
+
+![The “Tunnel Finder” page with the result of several transport methods between two servers](../../../assets/shots/en/tunnel-finder.png)
+
+## Use the result
+
+For a service that needs a fast response, read its latency and jitter next to the speed. If you want to test one of the methods on your own service and you see the “Add this tunnel to a service” button, select the service from there. Then connect to the service from the user's side to measure the result with your own real traffic.
+
+If there is no option to test, choose another pair of servers. If a method ran but the speed test gave no result, see the “Run log” and check access to the test address.
+
+## Next step
+
+After choosing a tunnel, measure its speed and stability on your own service: [Measuring speed and stability](../performance/).

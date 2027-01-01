@@ -1,0 +1,71 @@
+---
+title: Tüneller arasında yük dengeleme
+description: Bir hizmetin tüm sağlıklı tünelleri birlikte çalışsın ve yeni bağlantılar aralarında dağılsın.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+Yük dengelemede bir hizmetin tüm sağlıklı tünelleri aynı anda çalışır ve kullanıcıların her yeni bağlantısı bunlardan birine gider. Bu sayfayı okuduktan sonra yük dengelemeyi açabilir ve üç yönteminden uygulamanıza uygun olanı seçebilirsiniz. Bu işin İngilizce adı load balancing’dir.
+
+[Otomatik yedek yoldan](../failover/) farkı şudur: yedek yolda yalnızca bir tünel çalışır, diğerleri bekler; yük dengelemede ise hepsi yükü birlikte taşır. İkisinin karşılaştırma tablosu aynı sayfanın üstündedir.
+
+<Lab scene="balance" />
+
+## Üç yük dengeleme yöntemi
+
+| Paneldeki yöntem | Yeni bağlantı hangi tünele gider? | Şunun için uygun |
+| --- | --- | --- |
+| “Dönüşümlü” | Sırayla bir sonraki sağlıklı tünele. İlk bağlantı tünel 1’e, ikincisi tünel 2’ye, üçüncüsü tünel 3’e, dördüncüsü yeniden tünel 1’e | Çoğu uygulama; örneğin site, indirme ya da çok kullanıcılı V2Ray sunucusu |
+| “En düşük gecikme” | Tüm yeni bağlantılar tek bir tünele: en hızlı yanıt veren sağlıklı tünele | Her milisaniyenin önemli olduğu oyun, sesli ve görüntülü görüşme |
+| “IP’ye göre sabit” | Bir kullanıcının tüm bağlantıları tek bir tünele. Her IP her zaman aynı tünele gider | Kullanıcıyı IP ile tanıyan ve işin ortasında IP adresinin değişmemesi gereken uygulama |
+
+“Dönüşümlü”, zaman başına değil her yeni bağlantı için çalışır. Hiçbir yöntem tüneli zaman geçtikçe, örneğin herkaç dakikada bir değiştirmez.
+
+Gecikme (latency), bir iletinin gidip yanıtının dönmesinin kaç milisaniye sürdüğüdür. Daha küçük sayı, daha hızlı rota demektir.
+
+## Yük dengelemeyi açma
+
+1. Pro ya da Plus lisansınız olsun ve hizmetin en az iki tüneli olsun. İkinci tünel için hizmet ayrıntılarında “Tünel ekle” düğmesine basın.
+1. “Tüneller” sayfasında hizmetin üç noktalı menüsünü açın ve “Hizmet modu”na basın.
+1. “Mod” bölümünde “Tüneller arasında yük dengeleme” seçeneğini seçin. Şimdi “Yük dengeleme yöntemi” bölümü görünür.
+1. “Yük dengeleme yöntemi” bölümünde üç yöntemden birini seçin.
+1. “Kaydet” düğmesine basın.
+
+Hizmet adının yanında örneğin “Mod: Yük dengeleme, dönüşümlü” yazar. Her tünelin kartında şu etiketlerden biri vardır: “Yük dengelemede”, bu tünelin şu anda yeni bağlantı aldığı anlamına gelir. “Yük dengeleme dışında”, tünelin sağlıksız ya da durdurulmuş olduğunu ve yeni bağlantı almadığını gösterir. “En düşük gecikme”de yalnızca en hızlı tünel “Yük dengelemede”dir; diğer sağlıklı tüneller “Beklemede” olarak gösterilir ki daha hızlı olurlarsa onun yerini alabilsinler. Geçmiş ve Telegram bildirimi yalnızca gerçekten sağlıksız hale gelen tünel için gelir.
+
+“Manuel” ya da “Otomatik yedek yol”dan (“Test yapılandırması” olmadan) yük dengelemeye geçmek ya da tersi, tünellerin portlarını İran sunucusunda taşır. Bu yüzden hizmetin tünelleri bir kez yeniden başlatılır ve açık bağlantılar kesilir. Yalnızca “Yük dengeleme yöntemi”ni değiştirmek hiçbir tüneli yeniden başlatmaz.
+
+## Tam olarak ne olur?
+
+- **Kim dağıtır?** İran sunucusunun düğümü, Linux çekirdeğindeki bir kural ile tam kullanıcıların bağlandığı portlarda. Panelin bu işte rolü yoktur; bu yüzden yük dengeleme panel kapalıyken de sürer.
+- **Hangi tüneller yük dengelemede?** “Sağlıklı” olan tüneller. Tünellerin sağlığı yedek yoldaki gibi ölçülür ve aynı “Sağlık kontrolü” ayarlarını kullanır. Hiçbir tünel sağlıklı değilse henüz “Kontrol ediliyor” durumunda olan tüneller kullanılır. Onlar da yoksa düğüm önceki listeyi tutar ki hizmet tünelsiz kalmasın.
+- **Kopuş yaşayan tünel:** Varsayılanlarla yaklaşık 15 saniye sonra (yanıtsız 3 ölçüm, her 5 saniyede bir) “Bağlantı kesildi” durumuna geçer ve yük dengelemeden çıkar. Arka arkaya 2 doğru yanıttan sonra yeniden sağlıklı sayılır ve geri döner. Ayrıntılar ve bu sayıları değiştirme [“Sağlık kontrolü” ayarları](../failover/#sağlık-kontrolü-ayarları) bölümünde verilmiştir.
+- **Açık bağlantılar:** Bir tünel çıktığında ya da döndüğünde yalnızca yeni bağlantılar yeni rotayı alır. Açık olan bağlantılar önceki tünelde kalır ve hiçbir tünel yeniden başlatılmaz. Bozuk tünelde kalan bağlantı genellikle kopar, çünkü o tünel artık çalışmıyordur. Kullanıcının uygulaması yeniden bağlanır ve bu sefer sağlıklı bir tünele gider.
+- **“En düşük gecikme”:** Düğüm her tünelin gecikmesini aynı sağlık ölçümünden bilir. Hizmetin [“Test yapılandırması”](../failover/#uçtan-uca-rotanın-test-yapılandırması-ile-ölçümü) varsa “Uçtan uca rota”nın gecikmesi kullanılır. Hizmetin her küçük değişiklikte yer değiştirmemesi için düğüm tüneli ancak üç koşul birlikte doğruysa değiştirir: önceki değişimden en az 30 saniye geçmiş olmalı, diğer tünel en az 5 milisaniye daha hızlı olmalı ve gecikmesi mevcut tünelin gecikmesinin yüzde 80’inden küçük olmalı. Örnek: Mevcut tünel 100 milisaniyedir. 90 milisaniyelik bir tünel onun yerini almaz, çünkü 90, 80’den büyüktür. 75 milisaniyelik bir tünel onun yerini alır.
+- **“IP’ye göre sabit”:** Düğüm, kullanıcının IP adresinden hangi tünele gideceğini hesaplar. Sağlıklı tünellerin listesi değişmediği sürece her IP her zaman aynı tünele gider. Bir tünel çıktığında ya da döndüğünde hesap yeniden yapılır ve IP’lerin çoğu başka bir tünel alır. Örneğin üç tünelle biri çıkarsa kullanıcıların yaklaşık üçte ikisinin tüneli değişir. Açık bağlantılar önceki tünelde kalır, yalnızca o kullanıcının yeni bağlantıları yeni tünele gider.
+
+## Hangi yöntemi seçeyim?
+
+- **Bilmiyor musunuz?** “Dönüşümlü”ye basın. En basit yöntemdir ve yükü tüm tüneller arasında dağıtır.
+- **Oyun ya da görüşme:** “En düşük gecikme”. Bu yöntem her anda tek bir tünel kullanır ama hep en hızlısını. O tünel koparsa yeni bağlantılar en hızlı sonraki sağlıklı tünele gider.
+- **Kullanıcıyı IP ile tanıyan uygulama:** “IP’ye göre sabit”. Örnek: Hizmetin tünelleri iki farklı yurt dışı sunucusuna gider ve son uygulama, örneğin kullanıcı girişi olan bir site, her bağlantıyı geldiği yurt dışı sunucusunun IP’siyle görür. Bir kullanıcının bağlantıları iki tünel arasında dağılırsa o site onu iki IP ile görür ve hesabından çıkarabilir. “IP’ye göre sabit” ile her kullanıcının tüm bağlantıları tek bir tünelden ve tek bir yurt dışı sunucusundan gider.
+- **Yalnızca bir iyi tünel ve bir tane de kötü gün için:** Yük dengeleme gerekmez. [Otomatik yedek yol](../failover/)u kullanın.
+
+:::tip[Yük dengeleme bir indirmenin hızını artırır mı?]
+Hayır. Her bağlantı baştan sona tek bir tünelde kalır. Bu yüzden tek bağlantılı bir indirme, örneğin tarayıcıyla dosya indirme, o tek tünelin hızı kadar ilerler. Yük dengeleme bağlantı çok olduğunda yardımcı olur; örneğin çok kullanıcı varsa ya da uygulama birden çok bağlantıyla indirme yapıyorsa.
+:::
+
+## Geçmiş ve Telegram bildirimi
+
+Bir tünel yük dengelemeden her çıktığında ya da geri döndüğünde hizmetin “Geçiş geçmişi”ne ve panonun “Son olaylar” bölümüne kaydedilir: “Tünel 2 yük dengelemeden çıktı” ya da “Tünel 2 yük dengelemeye döndü”. [Telegram bildirimi](../telegram-alerts/) açıksa “Otomatik geçişler ve yük dengeleme” grubu şunun gibi iletiler gönderir:
+
+- Tünel 2 (gost/tls), “web” hizmetinin yük dengelemesinden çıktı (sağlıklı değildi).
+- Tünel 2 (gost/tls), “web” hizmetinin yük dengelemesine yeniden döndü.
+
+Yedek yoldaki gibi bu iletileri panel gönderir. Panel kapalıysa yük dengeleme işini yapar, ileti ise panel açıldıktan sonra gelir.
+
+Lisansın yük dengeleme özelliği yoksa düğüm hizmeti manuel moddaki gibi yalnızca tercih edilen tünelle çalıştırır ve panel şunu söyler: “Yük dengeleme açık, ama geçerli lisans bunu içermiyor. Kaynak sunucu manuel moddaki gibi yalnızca tercih edilen tüneli tutar.”
+
+## Sonraki adım
+
+Hangi tünellerin daha hızlı olduğunu bilmek için [hız ve kararlılık ölçümü](../performance/) bölümünü okuyun.

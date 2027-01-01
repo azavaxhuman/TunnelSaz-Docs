@@ -1,0 +1,3621 @@
+{
+  "root": {
+    "title": "امکانات تانل‌ساز",
+    "text": "همه‌ی کارهایی که تانل‌ساز برات انجام می‌ده، توی هفت بخش. جلوی هر امکان نوشتیم توی کدوم پلن هست.",
+    "navLabel": "بخش‌های امکانات",
+    "columns": [
+      "امکان",
+      "چی کار می‌کنه",
+      "پلن"
+    ],
+    "plans": {
+      "all": "همه‌ی پلن‌ها",
+      "pro": "Pro",
+      "plus": "Plus",
+      "finder": [
+        "۳ بار در Free",
+        "بی‌سقف در Pro"
+      ]
+    },
+    "planNote": "هر امکانی که Pro داره، توی Plus هم هست.",
+    "plansLink": "فرق پلن‌ها",
+    "plansSlug": "plans",
+    "more": "راهنما",
+    "examples": {
+      "install": {
+        "title": "ترمینال سرور",
+        "lines": [
+          "$ sudo tunnelsaz-panel status",
+          "Panel: active"
+        ]
+      },
+      "engines": {
+        "title": "موتورهای تانل",
+        "free": [
+          "Rathole",
+          "Backhaul",
+          "GOST",
+          "Frp",
+          "Wstunnel",
+          "Phantun",
+          "PingTunnel",
+          "DNSTT"
+        ],
+        "paid": [
+          "Xray",
+          "Hysteria 2",
+          "WireGuard",
+          "Chisel"
+        ]
+      },
+      "security": {
+        "title": "ادمین‌ها",
+        "rows": [
+          [
+            "مالک",
+            "همه‌کاره"
+          ],
+          [
+            "اپراتور",
+            "سرورها و تانل‌ها"
+          ],
+          [
+            "بیننده",
+            "فقط می‌بینه"
+          ]
+        ],
+        "code": "کد ورود دومرحله‌ای",
+        "digits": "۴۸۲ ۹۱۳"
+      },
+      "daily": {
+        "title": "جست‌وجو",
+        "query": "فنل",
+        "results": [
+          "سرور فنلاند",
+          "ساخت تانل",
+          "افزودن سرور"
+        ]
+      },
+      "failover": {
+        "down": "قطع",
+        "live": "فعال"
+      }
+    },
+    "endTitle": "بریم سراغ نصب؟",
+    "endText": "پنل رو نصب کن، اولین سرور رو وصل کن و تانل بساز. راهنمای شروع قدم‌به‌قدم کنارته.",
+    "start": "شروع کن",
+    "startSlug": "getting-started",
+    "groups": [
+      {
+        "id": "install",
+        "short": "نصب",
+        "title": "نصب و راه‌اندازی با یه دستور",
+        "lead": "پنل رو با یه دستور نصب می‌کنی و بقیه‌ی سرورها رو از توی خود پنل وصل می‌کنی. نه فایل تنظیمات دستی لازمه، نه دستورهای طولانی.",
+        "rows": [
+          {
+            "name": "نصب با یه دستور",
+            "text": "پنل با یه دستور روی سرورت نصب می‌شه.",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "نصب آفلاین",
+            "text": "اگه سرورت به GitHub نمی‌رسه، فایل نصب رو خودت می‌بری روی سرور.",
+            "plan": "all",
+            "href": "install-panel/#نصب-آفلاین"
+          },
+          {
+            "name": "پنل روی سرور ایران یا خارج",
+            "text": "پنل رو روی هر کدوم از دو سرور که راحت‌تری نصب می‌کنی.",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "سه روش نصب نود",
+            "text": "نود هر سرور رو از توی پنل با «دستور پنل»، «آفلاین» یا «GitHub» نصب می‌کنی. هر کدوم یه دستور آماده‌ی کپی داره.",
+            "plan": "all",
+            "href": "install-node/"
+          },
+          {
+            "name": "منوی کنسول",
+            "text": "دستور `tunnelsaz` روی سرور یه منو باز می‌کنه تا کارهای رایج رو بدون حفظ کردن دستور انجام بدی.",
+            "plan": "all",
+            "href": "install-panel/#بررسی-نصب-و-دستور-پنل"
+          },
+          {
+            "name": "«مسیر مخفی»",
+            "text": "پنل فقط روی یه مسیر تصادفی باز می‌شه، پس صفحه‌ی ورودش از بیرون پیدا نمی‌شه.",
+            "plan": "all",
+            "href": "configuration/"
+          },
+          {
+            "name": "«تنظیمات پنل»",
+            "text": "مسیر، پورت و گواهی HTTPS پنل رو از خود پنل عوض می‌کنی. اگه تغییر جواب نداد، تنظیمات قبلی برمی‌گرده.",
+            "plan": "all",
+            "href": "configuration/#تغییر-آدرس-یا-https-پنل"
+          },
+          {
+            "name": "«پروکسی اتصال پنل»",
+            "text": "اگه پنل مستقیم به یه سرور نمی‌رسه، از راه یه پروکسی یا یکی از «کانفیگ‌های من» بهش وصل می‌شه.",
+            "plan": "all",
+            "href": "install-node/#اگر-سرور-وصل-نشد"
+          },
+          {
+            "name": "«به‌روزرسانی نود»",
+            "text": "نود هر سرور با یه دکمه به‌روز می‌شه و با «برگرداندن نسخه» برمی‌گرده به نسخه‌ی قبلی.",
+            "plan": "all",
+            "href": "maintenance/#بهروزرسانی-نودها"
+          },
+          {
+            "name": "به‌روزرسانی موتورها",
+            "text": "نسخه‌ی تازه‌ی موتورها همراه پنل میاد و لازم نیست به نود دست بزنی.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "تشخیص کشور سرور",
+            "text": "پنل کشور هر سرور رو خودش پیدا می‌کنه و با «انتخاب همین کشور» ثبتش می‌کنی.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«بهینه‌سازی سرور»",
+            "text": "BBR، بافرهای شبکه و سقف فایل‌های باز با یه کلیک روشن می‌شن و «بازگرداندن همه به مقدار اولیه» همه رو برمی‌گردونه.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "finder",
+        "short": "تانل‌یاب",
+        "title": "پیدا کردن بهترین تانل بین دو سرور",
+        "lead": "لازم نیست موتورها رو یکی‌یکی امتحان کنی. تانل‌یاب همه رو با هم تست می‌کنه و می‌گه بین سرورهات کدوم تانل جواب می‌ده.",
+        "rows": [
+          {
+            "name": "«تانل‌یاب»",
+            "text": "با یه دکمه همه‌ی تانل‌های ممکن بین دو سرور تست می‌شن و بهترین‌ها میان بالای فهرست.",
+            "plan": "finder",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "تحلیل ترافیک هر تست",
+            "text": "تانل‌یاب می‌گه چی توی مسیر بسته‌ست و کدوم تانل بهتره. توی Free فقط برای اولین تست.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "«افزودن این تانل به یک سرویس»",
+            "text": "تانلی رو که تانل‌یاب پیدا کرده با یه دکمه به یه سرویس موجود اضافه می‌کنی. توی Free با «ساخت سرویس با این تانل» یه سرویس تازه با همون تانل می‌سازی.",
+            "plan": "pro",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "«تست زمان‌بندی‌شده»",
+            "text": "تانل‌یاب طبق زمانی که تعیین می‌کنی، خودش دوباره اجرا می‌شه.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "«بنچمارک»",
+            "text": "کارایی خود سرور و کیفیت مسیر بین دو سرور رو بدون تانل می‌سنجه تا قبل و بعد از هر تغییر رو با هم مقایسه کنی.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«اشتراک‌گذاری با تصویر»",
+            "text": "نتیجه‌ی بنچمارک یه عکس می‌شه که می‌تونی توی گروه تلگرام بفرستی.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "تست با کانفیگ خودت",
+            "text": "لینک یا اشتراک خودت رو توی «کانفیگ‌های من» می‌ذاری و اتصال، تأخیر و سرعتش رو از روی هر سرور می‌سنجی.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "تانل‌یاب با کانفیگ واقعی",
+            "text": "تانل‌یاب به جای ترافیک آزمایشی، با کانفیگ خودت تست می‌کنه.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "سنجش سرعت و پایداری",
+            "text": "تأخیر، سرعت و قطعی‌های دو تانل رو جدا جدا می‌بینی و منصفانه مقایسه‌شون می‌کنی.",
+            "plan": "all",
+            "href": "performance/"
+          }
+        ]
+      },
+      {
+        "id": "engines",
+        "short": "موتورها",
+        "title": "بیشتر از ۲۰ موتور تانل توی یه پنل",
+        "lead": "اگه یه موتور روی مسیرت بسته شد، یکی دیگه رو امتحان می‌کنی. دیگه لازم نیست برای هر موتور یه اسکریپت جدا پیدا کنی و یادش بگیری.",
+        "rows": [
+          {
+            "name": "موتورهای پایه",
+            "text": "Rathole، Backhaul، GOST (مستقیم و معکوس)، Frp، Wstunnel، Paqet، Phantun، PingTunnel، DNSTT، Kernel Forward و Kernel Link.",
+            "plan": "all",
+            "href": "engines/"
+          },
+          {
+            "name": "موتورهای ویژه",
+            "text": "Shift Tunnel و Xray (هر دو مستقیم و معکوس)، Hysteria 2، Chisel، WireGuard، AmneziaWG، IPX، WaterWall، WatTunnel، Paqet Plus، MasterDnsVPN، Slipstream و Rathole Plus.",
+            "plan": "pro",
+            "href": "engines/#راهنمای-موتورها"
+          },
+          {
+            "name": "مستقیم و معکوس",
+            "text": "یا سرور مبدأ به سرور مقصد وصل می‌شه، یا برعکس. روی TCP، UDP، DNS و ICMP.",
+            "plan": "all",
+            "href": "engines/#تانل-مستقیم-یا-معکوس"
+          },
+          {
+            "name": "IPv6",
+            "text": "تانل رو می‌تونی روی IPv6 بین دو سرور بسازی.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "تنظیمات پیشرفته‌ی هر موتور",
+            "text": "تنظیم‌های اصلی هر موتور توی بخش پیشرفته‌ی فرم هست.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Xray پشت CDN",
+            "text": "تانل Xray از پشت CDN هم کار می‌کنه و Host، مسیر، SNI و fingerprint رو خودت تعیین می‌کنی.",
+            "plan": "pro",
+            "href": "engine-guides/xray/"
+          },
+          {
+            "name": "«زنجیره‌ی تانل»",
+            "text": "ترافیک از چند سرور پشت سر هم رد می‌شه، تا ۵ سرور.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "«فوروارد پورت»",
+            "text": "یه پورت یا یه بازه پورت رو بدون تانل به جای دیگه می‌فرستی، با سقف حجم و زمان.",
+            "plan": "all",
+            "href": "port-forward/"
+          },
+          {
+            "name": "«آدرس لیسن»",
+            "text": "هر پورت ورودی می‌تونه روی همه‌ی آدرس‌های سرور مبدأ باز باشه یا فقط روی یکی.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«ورود فقط با SOCKS5»",
+            "text": "پورت‌ها و فورواردها فقط با نام کاربری و رمز SOCKS5 باز می‌شن.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "صفحه‌ی «پروتکل‌ها»",
+            "text": "همه‌ی موتورها و روش‌های انتقال رو با یه توضیح کوتاه کنار هم می‌بینی.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "failover",
+        "short": "پشتیبان و پخش بار",
+        "title": "تانل قطع شد؟ کاربرها خودکار می‌رن روی تانل پشتیبان",
+        "lead": "لازم نیست پای سیستم باشی. اگه تانل اصلی قطع بشه، نود خودش کاربرها رو می‌بره روی تانل بعدی و وقتی تانل اصلی درست شد، برشون می‌گردونه.",
+        "rows": [
+          {
+            "name": "تانل‌ها بدون پنل هم کار می‌کنن",
+            "text": "نود تانل‌ها رو خودش سرپا نگه می‌داره، حتی وقتی پنل خاموشه یا به سرور نمی‌رسه.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«مسیر پشتیبان خودکار»",
+            "text": "اگه تانل اصلی قطع بشه، نود سرور مبدأ کاربرها رو می‌بره روی تانل سالم بعدی و وقتی تانل اصلی سالم شد، برشون می‌گردونه. پنل لازم نیست روشن باشه.",
+            "plan": "pro",
+            "href": "failover/"
+          },
+          {
+            "name": "«پخش بار بین چند تانل»",
+            "text": "همه‌ی تانل‌های سالم با هم کار می‌کنن و هر اتصال تازه به روش «نوبتی»، «کم‌ترین تأخیر» یا «ثابت برای هر IP» به یکی‌شون می‌ره.",
+            "plan": "pro",
+            "href": "load-balancing/"
+          },
+          {
+            "name": "سنجش «مسیر کامل» با «کانفیگ تست»",
+            "text": "علاوه بر خود تانل، یه کانفیگ واقعی هم از هر تانل امتحان می‌شه تا معلوم بشه کاربر واقعاً تا آخر مسیر می‌رسه.",
+            "plan": "pro",
+            "href": "failover/#سنجش-مسیر-کامل-با-کانفیگ-تست"
+          },
+          {
+            "name": "«بررسی سلامت»",
+            "text": "برای هر سرویس تعیین می‌کنی هر چند ثانیه بررسی بشه، بعد از چند خطا تانل قطع حساب بشه و چقدر صبر کنه تا برگرده روی تانل اصلی.",
+            "plan": "pro",
+            "href": "failover/#تنظیمات-بررسی-سلامت"
+          },
+          {
+            "name": "«سوئیچ به این تانل»",
+            "text": "توی حالت «دستی» تانل فعال سرویس رو با یه دکمه عوض می‌کنی.",
+            "plan": "all",
+            "href": "failover/#پشتیبان-یا-پخش-بار"
+          },
+          {
+            "name": "«ریستارت زمان‌بندی‌شده»",
+            "text": "یه سرویس یا یه تانل هر چند دقیقه یه بار خودش دوباره راه می‌افته.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«کلید تازه»",
+            "text": "همه‌ی کلیدها و رمزهای یه تانل با یه دکمه عوض می‌شن و پورت‌ها و تنظیمات سر جاشون می‌مونن.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "محافظ پورت کنترل",
+            "text": "پورت کنترل تانل فقط به سرور طرف مقابل جواب می‌ده و بقیه رو راه نمی‌ده.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "alerts",
+        "short": "هشدار و داشبورد",
+        "title": "از قطعی‌ها خبردار شو!",
+        "lead": "قبل از این‌که کاربرها بهت پیام بدن، ربات تلگرام خودت خبرت می‌کنه. حال سرورها و تانل‌ها رو هم زنده توی پنل می‌بینی.",
+        "rows": [
+          {
+            "name": "هشدار قطعی در تلگرام",
+            "text": "قطع سرور، قطع سرویس یا آدرس مقصد، سوئیچ خودکار، لایسنس و فوروارد پورت رو ربات تلگرام خودت خبر می‌ده.",
+            "plan": "pro",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "هشدار ورود به پنل",
+            "text": "وقتی کسی وارد پنل می‌شه، ربات تلگرام خودت خبرت می‌کنه.",
+            "plan": "all",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "«داشبورد» با کره‌ی زمین",
+            "text": "سرورها، تانل‌ها و ترافیکشون رو روی یه کره‌ی سه‌بعدی می‌بینی، کنار «رویدادهای اخیر».",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "وضعیت زنده‌ی سرورها",
+            "text": "پردازنده، حافظه و ترافیک هر سرور رو لحظه‌ای می‌بینی.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«آمار و اطلاعات»",
+            "text": "ترافیک هر سرور، سرویس، تانل و فوروارد رو توی ۲۴ ساعت، ۷ روز و ۳۰ روز گذشته می‌بینی.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«لاگ‌ها»",
+            "text": "لاگ پنل، نود و هر تانل رو زنده یا برای هر بازه‌ای که بخوای می‌خونی و توش جست‌وجو می‌کنی.",
+            "plan": "all",
+            "href": "troubleshooting/#دیدن-لاگ-هر-دو-سرور"
+          },
+          {
+            "name": "خبر نسخه‌ی تازه",
+            "text": "توی «به‌روزرسانی پنل» می‌بینی نسخه‌ی تازه‌تری از پنل اومده یا نه.",
+            "plan": "all",
+            "href": "maintenance/#بهروزرسانی-پنل"
+          },
+          {
+            "name": "«بسته پشتیبانی»",
+            "text": "لاگ‌ها و وضعیت پنل توی یه فایل جمع می‌شن تا برای پشتیبانی بفرستی.",
+            "plan": "all",
+            "href": "troubleshooting/#کمک-گرفتن"
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "short": "امنیت و بکاپ",
+        "title": "امنیت پنل و بکاپ خودکار",
+        "lead": "به هر همکار یه حساب جدا با دسترسی خودش می‌دی تا رمز پنل دست‌به‌دست نشه. ورود دومرحله‌ای هم داری و پنل خودش از تنظیماتت بکاپ رمزدار می‌گیره.",
+        "rows": [
+          {
+            "name": "«ادمین‌ها» با نقش",
+            "text": "«مالک» همه‌کاره‌ست، «اپراتور» سرورها و تانل‌ها رو می‌گردونه و «بیننده» فقط می‌بینه.",
+            "plan": "plus",
+            "href": "panel-admins/"
+          },
+          {
+            "name": "«بیننده»",
+            "text": "بیننده دکمه‌های تغییر رو اصلاً نمی‌بینه و لاگ‌ها رو فقط با اجازه‌ی مالک می‌خونه.",
+            "plan": "plus",
+            "href": null
+          },
+          {
+            "name": "«ورود دو مرحله‌ای»",
+            "text": "بعد از رمز، کد ۶ رقمی اپ احراز هویت گوشیت رو هم می‌خواد.",
+            "plan": "all",
+            "href": "account/#روشن-کردن-ورود-دو-مرحلهای"
+          },
+          {
+            "name": "«بکاپ خودکار پنل»",
+            "text": "پنل هر ۶، ۱۲ یا ۲۴ ساعت از خودش بکاپ می‌گیره و چند نسخه‌ی آخر رو نگه می‌داره.",
+            "plan": "all",
+            "href": "maintenance/#ساخت-و-بررسی-بکاپ"
+          },
+          {
+            "name": "«رمز بکاپ»",
+            "text": "بکاپ‌ها رمزدار می‌شن و بدون رمز باز نمی‌شن.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "بکاپ توی ربات خودت",
+            "text": "فایل بکاپ برای ربات تلگرام خودت هم فرستاده می‌شه.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "تاریخچه‌ی سوئیچ",
+            "text": "هر سوئیچ دستی یا خودکار با زمانش و اسم ادمینی که زده ثبت می‌شه.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "امضای فایل‌ها",
+            "text": "بسته‌ی پنل، فایل نود و موتورها امضا دارن و پنل و نود فایلی رو که امضای درست نداره نصب نمی‌کنن.",
+            "plan": "all",
+            "href": "install-panel/#نصب-آفلاین"
+          },
+          {
+            "name": "«IP واقعی کاربر»",
+            "text": "برنامه‌ی روی سرور مقصد IP واقعی کاربر رو می‌بینه، نه IP سرور مبدأ رو.",
+            "plan": "plus",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "daily",
+        "short": "کار روزمره",
+        "title": "کار روزمره با پنل، سریع و راحت",
+        "lead": "هر صفحه یا سروری رو با چند تا حرف پیدا می‌کنی، چند تا سرور رو یه‌جا مدیریت می‌کنی و پنل رو به زبان و ظاهری که دوست داری می‌بینی.",
+        "rows": [
+          {
+            "name": "جست‌وجو با Ctrl + K",
+            "text": "هر صفحه، سرور یا سرویسی رو با چند تا حرف پیدا می‌کنی و «ساخت تانل» و «افزودن سرور» رو هم از همون‌جا می‌زنی.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«عملیات گروهی»",
+            "text": "چند تا سرویس یا سرور رو با هم انتخاب می‌کنی و یه‌جا حذف یا همگامشون می‌کنی.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "۷ زبان",
+            "text": "پنل به فارسی، انگلیسی، روسی، چینی، ترکی، اسپانیایی و عربیه.",
+            "plan": "all",
+            "href": "account/"
+          },
+          {
+            "name": "ظاهر پنل",
+            "text": "تم تیره یا روشن، و «سبک»، «رنگ اصلی»، «اندازه‌ی متن» و «تراکم» رو خودت انتخاب می‌کنی.",
+            "plan": "all",
+            "href": "account/#تغییر-ظاهر-پنل"
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "TunnelSaz features",
+    "text": "All the things TunnelSaz does for you, in seven sections. Next to each feature we noted which plan it is in.",
+    "navLabel": "Feature sections",
+    "columns": [
+      "Feature",
+      "What it does",
+      "Plan"
+    ],
+    "plans": {
+      "all": "All plans",
+      "pro": "Pro",
+      "plus": "Plus",
+      "finder": [
+        "3 times in Free",
+        "Unlimited in Pro"
+      ]
+    },
+    "planNote": "Every feature that Pro has is in Plus too.",
+    "plansLink": "Plan differences",
+    "plansSlug": "plans",
+    "more": "Guide",
+    "examples": {
+      "install": {
+        "title": "Server terminal",
+        "lines": [
+          "$ sudo tunnelsaz-panel status",
+          "Panel: active"
+        ]
+      },
+      "engines": {
+        "title": "Tunnel engines",
+        "free": [
+          "Rathole",
+          "Backhaul",
+          "GOST",
+          "Frp",
+          "Wstunnel",
+          "Phantun",
+          "PingTunnel",
+          "DNSTT"
+        ],
+        "paid": [
+          "Xray",
+          "Hysteria 2",
+          "WireGuard",
+          "Chisel"
+        ]
+      },
+      "security": {
+        "title": "Admins",
+        "rows": [
+          [
+            "Owner",
+            "Full access"
+          ],
+          [
+            "Operator",
+            "Servers and tunnels"
+          ],
+          [
+            "Viewer",
+            "Can only view"
+          ]
+        ],
+        "code": "Two-step sign-in code",
+        "digits": "482 913"
+      },
+      "daily": {
+        "title": "Search",
+        "query": "Fin",
+        "results": [
+          "Finland server",
+          "Create tunnel",
+          "Add server"
+        ]
+      },
+      "failover": {
+        "down": "Disconnected",
+        "live": "Active"
+      }
+    },
+    "endTitle": "Ready to install?",
+    "endText": "Install the panel, connect the first server and create a tunnel. The step-by-step getting-started guide is here for you.",
+    "start": "Get started",
+    "startSlug": "getting-started",
+    "groups": [
+      {
+        "id": "install",
+        "short": "Install",
+        "title": "Install and set up with one command",
+        "lead": "You install the panel with one command and connect the other servers from inside the panel. No manual config files and no long commands.",
+        "rows": [
+          {
+            "name": "Install with one command",
+            "text": "The panel installs on your server with one command.",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "Offline install",
+            "text": "If your server cannot reach GitHub, you carry the install file to the server yourself.",
+            "plan": "all",
+            "href": "install-panel/#offline-install"
+          },
+          {
+            "name": "Panel on the Iran or the foreign server",
+            "text": "Install the panel on whichever of the two servers is easier for you.",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "Three node install methods",
+            "text": "You install each server's node from inside the panel with “Panel command”, “Offline” or “GitHub”. Each one has a ready-to-copy command.",
+            "plan": "all",
+            "href": "install-node/"
+          },
+          {
+            "name": "Console menu",
+            "text": "The `tunnelsaz` command on the server opens a menu so you can do common tasks without memorizing commands.",
+            "plan": "all",
+            "href": "install-panel/#check-the-install-and-the-panel-command"
+          },
+          {
+            "name": "“Hidden path”",
+            "text": "The panel opens only on a random path, so its sign-in page cannot be found from outside.",
+            "plan": "all",
+            "href": "configuration/"
+          },
+          {
+            "name": "“Panel settings”",
+            "text": "You change the panel's path, port and HTTPS certificate from the panel itself. If the change does not work, the previous settings come back.",
+            "plan": "all",
+            "href": "configuration/#change-the-panel-address-or-https"
+          },
+          {
+            "name": "“Panel connection proxy”",
+            "text": "If the panel cannot reach a server directly, it connects to it through a proxy or one of your “My configs”.",
+            "plan": "all",
+            "href": "install-node/#if-the-server-did-not-connect"
+          },
+          {
+            "name": "“Node update”",
+            "text": "Each server's node updates with one button and goes back to the previous version with “Roll back version”.",
+            "plan": "all",
+            "href": "maintenance/#update-the-nodes"
+          },
+          {
+            "name": "Engine updates",
+            "text": "New engine versions come with the panel and you do not need to touch the node.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Server country detection",
+            "text": "The panel finds each server's country itself and you register it with “Use this country”.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Server optimization”",
+            "text": "BBR, network buffers and the open files limit turn on with one click, and “Restore everything to the original values” puts everything back.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "finder",
+        "short": "Tunnel Finder",
+        "title": "Find the best tunnel between two servers",
+        "lead": "You do not need to test the engines one by one. Tunnel Finder tests them all together and tells you which tunnel works between your servers.",
+        "rows": [
+          {
+            "name": "“Tunnel Finder”",
+            "text": "With one button, all possible tunnels between the two servers are tested and the best ones come to the top of the list.",
+            "plan": "finder",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "Traffic analysis for each test",
+            "text": "Tunnel Finder says what is blocked on the path and which tunnel is better. In Free, only for the first test.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "“Add this tunnel to a service”",
+            "text": "You add a tunnel that Tunnel Finder found to an existing service with one button. In Free, with “Create a service with this tunnel” you make a new service with that same tunnel.",
+            "plan": "pro",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "“Scheduled test”",
+            "text": "Tunnel Finder runs again by itself at the time you set.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "“Benchmark”",
+            "text": "It measures the server's own performance and the path quality between the two servers without a tunnel, so you can compare before and after each change.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Share as image”",
+            "text": "The benchmark result becomes an image you can send to a Telegram group.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Test with your own config",
+            "text": "You put your own link or subscription in “My configs” and measure its connection, latency and speed from each server.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Tunnel Finder with a real config",
+            "text": "Instead of test traffic, Tunnel Finder tests with your own config.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "Measuring speed and stability",
+            "text": "You see the latency, speed and outages of two tunnels separately and compare them fairly.",
+            "plan": "all",
+            "href": "performance/"
+          }
+        ]
+      },
+      {
+        "id": "engines",
+        "short": "Engines",
+        "title": "More than 20 tunnel engines in one panel",
+        "lead": "If one engine is blocked on your path, you try another. You no longer need to find a separate script for each engine and learn it.",
+        "rows": [
+          {
+            "name": "Base engines",
+            "text": "Rathole, Backhaul, GOST (direct and reverse), Frp, Wstunnel, Paqet, Phantun, PingTunnel, DNSTT, Kernel Forward and Kernel Link.",
+            "plan": "all",
+            "href": "engines/"
+          },
+          {
+            "name": "Special engines",
+            "text": "Shift Tunnel and Xray (both direct and reverse), Hysteria 2, Chisel, WireGuard, AmneziaWG, IPX, WaterWall, WatTunnel, Paqet Plus, MasterDnsVPN, Slipstream and Rathole Plus.",
+            "plan": "pro",
+            "href": "engines/#engine-guides"
+          },
+          {
+            "name": "Direct and reverse",
+            "text": "Either the source server connects to the destination server, or the other way around. Over TCP, UDP, DNS and ICMP.",
+            "plan": "all",
+            "href": "engines/#direct-or-reverse-tunnel"
+          },
+          {
+            "name": "IPv6",
+            "text": "You can build the tunnel between the two servers over IPv6.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Advanced settings for each engine",
+            "text": "The main settings of each engine are in the form's advanced section.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Xray behind a CDN",
+            "text": "The Xray tunnel also works from behind a CDN, and you set the Host, path, SNI and fingerprint yourself.",
+            "plan": "pro",
+            "href": "engine-guides/xray/"
+          },
+          {
+            "name": "“Tunnel chain”",
+            "text": "Traffic passes through several servers in a row, up to 5 servers.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "“Port forwarding”",
+            "text": "You send a port or a range of ports to another place without a tunnel, with a data cap and time limit.",
+            "plan": "all",
+            "href": "port-forward/"
+          },
+          {
+            "name": "“Listen address”",
+            "text": "Each input port can open on all addresses of the source server or only one.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Sign in with SOCKS5 only”",
+            "text": "Ports and forwards open only with a SOCKS5 username and password.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "The “Protocols” page",
+            "text": "You see all engines and transport methods side by side with a short description.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "failover",
+        "short": "Backup and load balancing",
+        "title": "Tunnel down? Users move to the backup tunnel automatically",
+        "lead": "You do not need to sit at the system. If the main tunnel goes down, the node itself moves users to the next tunnel, and when the main tunnel is fixed, it moves them back.",
+        "rows": [
+          {
+            "name": "Tunnels work without the panel too",
+            "text": "The node keeps the tunnels up itself, even when the panel is off or cannot reach the server.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Automatic backup route”",
+            "text": "If the main tunnel goes down, the source server's node moves users to the next healthy tunnel, and when the main tunnel is healthy again, it moves them back. The panel does not need to be on.",
+            "plan": "pro",
+            "href": "failover/"
+          },
+          {
+            "name": "“Load balancing across tunnels”",
+            "text": "All healthy tunnels work together, and each new connection goes to one of them by the “Round robin”, “Lowest latency” or “Fixed per IP” method.",
+            "plan": "pro",
+            "href": "load-balancing/"
+          },
+          {
+            "name": "Measure the “Full path” with a “Test config”",
+            "text": "Besides the tunnel itself, a real config is also tested from each tunnel to show whether the user really reaches the end of the path.",
+            "plan": "pro",
+            "href": "failover/#checking-the-full-path-with-a-test-config"
+          },
+          {
+            "name": "“Health check”",
+            "text": "For each service you set how many seconds apart the check runs, after how many errors the tunnel counts as down, and how long it waits before going back to the main tunnel.",
+            "plan": "pro",
+            "href": "failover/#health-check-settings"
+          },
+          {
+            "name": "“Switch to this tunnel”",
+            "text": "In “Manual” mode, you change the service's active tunnel with one button.",
+            "plan": "all",
+            "href": "failover/#backup-or-load-balancing"
+          },
+          {
+            "name": "“Scheduled restart”",
+            "text": "A service or a tunnel starts again by itself every few minutes.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“New key”",
+            "text": "All keys and passwords of a tunnel change with one button, and the ports and settings stay in place.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Control port guard",
+            "text": "The tunnel's control port answers only the server on the other side and does not let others in.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "alerts",
+        "short": "Alerts and dashboard",
+        "title": "Get notified of outages!",
+        "lead": "Before users message you, your own Telegram bot tells you. You also see the state of the servers and tunnels live in the panel.",
+        "rows": [
+          {
+            "name": "Outage alert in Telegram",
+            "text": "Your own Telegram bot tells you about a server outage, a service or target address outage, an automatic switch, the license and port forwarding.",
+            "plan": "pro",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "Panel sign-in alert",
+            "text": "When someone signs in to the panel, your own Telegram bot tells you.",
+            "plan": "all",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "“Dashboard” with a globe",
+            "text": "You see the servers, tunnels and their traffic on a 3D globe, next to “Recent events”.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Live server status",
+            "text": "You see each server's CPU, memory and traffic in real time.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Statistics”",
+            "text": "You see the traffic of each server, service, tunnel and forward over the last 24 hours, 7 days and 30 days.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Logs”",
+            "text": "You read the panel, node and each tunnel log live or for any range you want, and search in it.",
+            "plan": "all",
+            "href": "troubleshooting/#see-the-logs-of-both-servers"
+          },
+          {
+            "name": "New version notice",
+            "text": "In “Panel update” you see whether a newer panel version is out.",
+            "plan": "all",
+            "href": "maintenance/#update-the-panel"
+          },
+          {
+            "name": "“Support bundle”",
+            "text": "The logs and panel status are collected in one file for you to send to support.",
+            "plan": "all",
+            "href": "troubleshooting/#get-help"
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "short": "Security and backup",
+        "title": "Panel security and automatic backup",
+        "lead": "You give each colleague a separate account with their own access so the panel password is not passed around. You also have two-step sign-in, and the panel makes an encrypted backup of your settings itself.",
+        "rows": [
+          {
+            "name": "“Admins” with roles",
+            "text": "The “Owner” does everything, the “Operator” runs the servers and tunnels, and the “Viewer” can only view.",
+            "plan": "plus",
+            "href": "panel-admins/"
+          },
+          {
+            "name": "“Viewer”",
+            "text": "A viewer does not see change buttons at all and reads logs only with the owner's permission.",
+            "plan": "plus",
+            "href": null
+          },
+          {
+            "name": "“Two-step sign-in”",
+            "text": "After the password, it also asks for the 6-digit code from your phone's authenticator app.",
+            "plan": "all",
+            "href": "account/#turn-on-two-step-sign-in"
+          },
+          {
+            "name": "“Automatic panel backup”",
+            "text": "The panel backs itself up every 6, 12 or 24 hours and keeps the last few copies.",
+            "plan": "all",
+            "href": "maintenance/#create-and-verify-a-backup"
+          },
+          {
+            "name": "“Backup password”",
+            "text": "Backups are encrypted and do not open without the password.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Backup in your own bot",
+            "text": "The backup file is also sent to your own Telegram bot.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "Switch history",
+            "text": "Every manual or automatic switch is recorded with its time and the name of the admin who made it.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "File signatures",
+            "text": "The panel package, node file and engines are signed, and the panel and node do not install a file without a valid signature.",
+            "plan": "all",
+            "href": "install-panel/#offline-install"
+          },
+          {
+            "name": "“User's real IP”",
+            "text": "The app on the destination server sees the user's real IP, not the source server's IP.",
+            "plan": "plus",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "daily",
+        "short": "Daily use",
+        "title": "Everyday work with the panel, fast and easy",
+        "lead": "You find every page or server with a few letters, manage several servers at once, and see the panel in the language and look you like.",
+        "rows": [
+          {
+            "name": "Search with Ctrl + K",
+            "text": "You find any page, server or service with a few letters, and run “Create tunnel” and “Add server” from there too.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Bulk actions”",
+            "text": "You select several services or servers together and delete or sync them at once.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "7 languages",
+            "text": "The panel is in Persian, English, Russian, Chinese, Turkish, Spanish and Arabic.",
+            "plan": "all",
+            "href": "account/"
+          },
+          {
+            "name": "Panel appearance",
+            "text": "You choose dark or light theme and the “Style”, “Primary color”, “Text size” and “Density” yourself.",
+            "plan": "all",
+            "href": "account/#change-the-panel-appearance"
+          }
+        ]
+      }
+    ]
+  },
+  "ru": {
+    "title": "Возможности TunnelSaz",
+    "text": "Всё, что TunnelSaz делает для вас, в семи разделах. Рядом с каждой возможностью написано, в какой тариф она входит.",
+    "navLabel": "Разделы возможностей",
+    "columns": [
+      "Возможность",
+      "Что делает",
+      "Тариф"
+    ],
+    "plans": {
+      "all": "Все тарифы",
+      "pro": "Pro",
+      "plus": "Plus",
+      "finder": [
+        "3 раза на Free",
+        "Без лимита на Pro"
+      ]
+    },
+    "planNote": "Всё, что есть в Pro, есть и в Plus.",
+    "plansLink": "Разница тарифов",
+    "plansSlug": "plans",
+    "more": "Руководство",
+    "examples": {
+      "install": {
+        "title": "Терминал сервера",
+        "lines": [
+          "$ sudo tunnelsaz-panel status",
+          "Panel: active"
+        ]
+      },
+      "engines": {
+        "title": "Движки туннелей",
+        "free": [
+          "Rathole",
+          "Backhaul",
+          "GOST",
+          "Frp",
+          "Wstunnel",
+          "Phantun",
+          "PingTunnel",
+          "DNSTT"
+        ],
+        "paid": [
+          "Xray",
+          "Hysteria 2",
+          "WireGuard",
+          "Chisel"
+        ]
+      },
+      "security": {
+        "title": "Администраторы",
+        "rows": [
+          [
+            "Владелец",
+            "Все права"
+          ],
+          [
+            "Оператор",
+            "Серверы и туннели"
+          ],
+          [
+            "Наблюдатель",
+            "Только просмотр"
+          ]
+        ],
+        "code": "Код двухэтапного входа",
+        "digits": "482 913"
+      },
+      "daily": {
+        "title": "Поиск",
+        "query": "Фин",
+        "results": [
+          "Сервер Финляндия",
+          "Создать туннель",
+          "Добавить сервер"
+        ]
+      },
+      "failover": {
+        "down": "Связь прервана",
+        "live": "Активный"
+      }
+    },
+    "endTitle": "Перейти к установке?",
+    "endText": "Установите панель, подключите первый сервер и создайте туннель. Пошаговое руководство для начала рядом с вами.",
+    "start": "Начать",
+    "startSlug": "getting-started",
+    "groups": [
+      {
+        "id": "install",
+        "short": "Установка",
+        "title": "Установка и настройка одной командой",
+        "lead": "Панель устанавливается одной командой, а остальные серверы подключаются прямо из панели. Не нужны ни файлы настроек вручную, ни длинные команды.",
+        "rows": [
+          {
+            "name": "Установка одной командой",
+            "text": "Панель устанавливается на ваш сервер одной командой.",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "Офлайн-установка",
+            "text": "Если сервер не достаёт до GitHub, файл установки вы переносите на сервер сами.",
+            "plan": "all",
+            "href": "install-panel/#офлайн-установка"
+          },
+          {
+            "name": "Панель на иранском или зарубежном сервере",
+            "text": "Панель можно установить на любой из двух серверов, который удобнее.",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "Три способа установки узла",
+            "text": "Узел каждого сервера устанавливается из панели через «Команду панели», «Офлайн» или «GitHub». У каждого есть готовая команда для копирования.",
+            "plan": "all",
+            "href": "install-node/"
+          },
+          {
+            "name": "Меню консоли",
+            "text": "Команда `tunnelsaz` на сервере открывает меню, чтобы общие задачи выполнялись без запоминания команд.",
+            "plan": "all",
+            "href": "install-panel/#проверка-установки-и-команда-панели"
+          },
+          {
+            "name": "«Скрытый путь»",
+            "text": "Панель открывается только по случайному пути, поэтому её страница входа не видна снаружи.",
+            "plan": "all",
+            "href": "configuration/"
+          },
+          {
+            "name": "«Настройки панели»",
+            "text": "Путь, порт и HTTPS-сертификат панели меняются из самой панели. Если изменение не сработало, предыдущие настройки возвращаются.",
+            "plan": "all",
+            "href": "configuration/#изменение-адреса-или-https-панели"
+          },
+          {
+            "name": "«Прокси для подключения панели»",
+            "text": "Если панель не достаёт до сервера напрямую, она подключается к нему через прокси или один из «Моих конфигов».",
+            "plan": "all",
+            "href": "install-node/#если-сервер-не-подключился"
+          },
+          {
+            "name": "«Обновление узла»",
+            "text": "Узел каждого сервера обновляется одной кнопкой и возвращается на предыдущую версию через «Вернуть версию».",
+            "plan": "all",
+            "href": "maintenance/#обновление-узлов"
+          },
+          {
+            "name": "Обновление движков",
+            "text": "Новая версия движков идёт вместе с панелью, и трогать узел не нужно.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Определение страны сервера",
+            "text": "Панель сама определяет страну каждого сервера, и вы сохраняете её через «Использовать эту страну».",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Оптимизация серверов»",
+            "text": "BBR, сетевые буферы и лимит открытых файлов включаются одним кликом, а «Восстановить исходные значения» возвращает всё обратно.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "finder",
+        "short": "Поиск туннелей",
+        "title": "Поиск лучшего туннеля между двумя серверами",
+        "lead": "Не нужно проверять движки по одному. Поиск туннелей проверяет все сразу и говорит, какой туннель работает между вашими серверами.",
+        "rows": [
+          {
+            "name": "«Поиск туннелей»",
+            "text": "Одной кнопкой проверяются все возможные туннели между двумя серверами, и лучшие поднимаются наверх списка.",
+            "plan": "finder",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "Анализ трафика каждого теста",
+            "text": "Поиск туннелей говорит, что закрыто на пути и какой туннель лучше. На Free только для первого теста.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "«Добавить этот туннель в сервис»",
+            "text": "Туннель, который нашёл поиск туннелей, одной кнопкой добавляется в существующий сервис. На Free через «Создать сервис с этим туннелем» вы создаёте новый сервис с этим же туннелем.",
+            "plan": "pro",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "«Тест по расписанию»",
+            "text": "Поиск туннелей сам запускается снова по расписанию, которое вы задаёте.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "«Тест производительности»",
+            "text": "Измеряет производительность самого сервера и качество маршрута между двумя серверами без туннеля, чтобы сравнить состояние до и после каждого изменения.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Поделиться изображением»",
+            "text": "Результат теста производительности становится снимком, который можно отправить в группу Telegram.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Проверка вашим конфигом",
+            "text": "Вы добавляете свою ссылку или подписку в «Мои конфиги» и проверяете подключение, задержку и скорость с каждого сервера.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Поиск туннелей с реальным конфигом",
+            "text": "Поиск туннелей проверяет вашим конфигом вместо тестового трафика.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "Измерение скорости и стабильности",
+            "text": "Задержка, скорость и сбои двух туннелей видны отдельно, и вы сравниваете их справедливо.",
+            "plan": "all",
+            "href": "performance/"
+          }
+        ]
+      },
+      {
+        "id": "engines",
+        "short": "Движки",
+        "title": "Больше 20 движков туннелей в одной панели",
+        "lead": "Если один движок закрыт на вашем пути, вы пробуете другой. Больше не нужно искать и учить отдельный скрипт для каждого движка.",
+        "rows": [
+          {
+            "name": "Базовые движки",
+            "text": "Rathole, Backhaul, GOST (прямой и обратный), Frp, Wstunnel, Paqet, Phantun, PingTunnel, DNSTT, Kernel Forward и Kernel Link.",
+            "plan": "all",
+            "href": "engines/"
+          },
+          {
+            "name": "Особые движки",
+            "text": "Shift Tunnel и Xray (оба прямые и обратные), Hysteria 2, Chisel, WireGuard, AmneziaWG, IPX, WaterWall, WatTunnel, Paqet Plus, MasterDnsVPN, Slipstream и Rathole Plus.",
+            "plan": "pro",
+            "href": "engines/#путеводитель-по-движкам"
+          },
+          {
+            "name": "Прямой и обратный",
+            "text": "Либо сервер-источник подключается к серверу назначения, либо наоборот. По TCP, UDP, DNS и ICMP.",
+            "plan": "all",
+            "href": "engines/#прямой-или-обратный-туннель"
+          },
+          {
+            "name": "IPv6",
+            "text": "Туннель можно построить по IPv6 между двумя серверами.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Дополнительные настройки каждого движка",
+            "text": "Основные настройки каждого движка находятся в дополнительном разделе формы.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Xray за CDN",
+            "text": "Туннель Xray работает и из-за CDN, а Host, путь, SNI и fingerprint вы задаёте сами.",
+            "plan": "pro",
+            "href": "engine-guides/xray/"
+          },
+          {
+            "name": "«Цепочка туннелей»",
+            "text": "Трафик проходит через несколько серверов подряд, до 5 серверов.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "«Проброс портов»",
+            "text": "Вы пересылаете один порт или диапазон портов в другое место без туннеля, с лимитом трафика и срока.",
+            "plan": "all",
+            "href": "port-forward/"
+          },
+          {
+            "name": "«Адрес прослушивания»",
+            "text": "Каждый входной порт может быть открыт на всех адресах сервера-источника или только на одном.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Вход только через SOCKS5»",
+            "text": "Порты и пробросы открываются только с именем пользователя и паролем SOCKS5.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "Страница «Протоколы»",
+            "text": "Все движки и методы транспорта видны рядом с кратким описанием.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "failover",
+        "short": "Резервный маршрут и балансировка нагрузки",
+        "title": "Туннель отключился? Пользователи автоматически переходят на резервный",
+        "lead": "Не нужно сидеть за системой. Если основной туннель отключится, узел сам переводит пользователей на следующий туннель и возвращает их, когда основной туннель снова исправен.",
+        "rows": [
+          {
+            "name": "Туннели работают и без панели",
+            "text": "Узел сам держит туннели включёнными, даже когда панель выключена или не достаёт до сервера.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Автоматический резервный маршрут»",
+            "text": "Если основной туннель отключится, узел сервера-источника переводит пользователей на следующий исправный туннель и возвращает их, когда основной туннель снова исправен. Панель не обязана быть включена.",
+            "plan": "pro",
+            "href": "failover/"
+          },
+          {
+            "name": "«Балансировка нагрузки между туннелями»",
+            "text": "Все исправные туннели работают вместе, и каждое новое подключение идёт через один из них способом «По кругу», «Минимальная задержка» или «Привязка по IP».",
+            "plan": "pro",
+            "href": "load-balancing/"
+          },
+          {
+            "name": "Проверка «Полного маршрута» с «Тестовым конфигом»",
+            "text": "Кроме самого туннеля, через него проверяется и реальный конфиг, чтобы стало видно, доходит ли пользователь до конца пути.",
+            "plan": "pro",
+            "href": "failover/#проверка-полного-маршрута-с-тестовым-конфигом"
+          },
+          {
+            "name": "«Проверка состояния»",
+            "text": "Для каждого сервиса вы задаёте, через сколько секунд его проверять, после скольких ошибок туннель считается отключившимся и сколько ждать перед возвратом на основной туннель.",
+            "plan": "pro",
+            "href": "failover/#настройки-проверки-состояния"
+          },
+          {
+            "name": "«Переключиться на этот туннель»",
+            "text": "В режиме «Вручную» активный туннель сервиса меняется одной кнопкой.",
+            "plan": "all",
+            "href": "failover/#резервный-маршрут-или-балансировка-нагрузки"
+          },
+          {
+            "name": "«Перезапуск по расписанию»",
+            "text": "Сервис или туннель сам запускается заново каждые несколько минут.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Новый ключ»",
+            "text": "Все ключи и пароли туннеля меняются одной кнопкой, а порты и настройки остаются на месте.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Защита управляющего порта",
+            "text": "Управляющий порт туннеля отвечает только серверу противоположной стороны и не пропускает остальных.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "alerts",
+        "short": "Оповещения и дашборд",
+        "title": "Узнавайте о сбоях вовремя!",
+        "lead": "Раньше, чем пользователи напишут вам, о проблеме сообщит ваш собственный Telegram-бот. Состояние серверов и туннелей тоже видно в панели в реальном времени.",
+        "rows": [
+          {
+            "name": "Оповещение о сбое в Telegram",
+            "text": "Ваш Telegram-бот сообщает об отключении сервера, сервиса или целевого адреса, об автопереключении, лицензии и пробросе портов.",
+            "plan": "pro",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "Оповещение о входе в панель",
+            "text": "Когда кто-то входит в панель, ваш Telegram-бот сообщает вам.",
+            "plan": "all",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "«Дашборд» с земным шаром",
+            "text": "Серверы, туннели и их трафик видны на трёхмерном шаре рядом с «Последними событиями».",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Живое состояние серверов",
+            "text": "Процессор, память и трафик каждого сервера видны в реальном времени.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Статистика»",
+            "text": "Трафик каждого сервера, сервиса, туннеля и проброса виден за последние 24 часа, 7 дней и 30 дней.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Журналы»",
+            "text": "Журнал панели, узла и каждого туннеля читается в реальном времени или за нужный период, и в нём можно искать.",
+            "plan": "all",
+            "href": "troubleshooting/#доступ-к-журналам-обоих-серверов"
+          },
+          {
+            "name": "Новость о свежей версии",
+            "text": "В «Обновлении панели» видно, вышла ли более новая версия панели.",
+            "plan": "all",
+            "href": "maintenance/#обновление-панели"
+          },
+          {
+            "name": "«Архив для поддержки»",
+            "text": "Журналы и состояние панели собираются в один файл, который можно отправить в поддержку.",
+            "plan": "all",
+            "href": "troubleshooting/#получение-помощи"
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "short": "Безопасность и резервные копии",
+        "title": "Безопасность панели и автоматическая резервная копия",
+        "lead": "Каждому коллеге вы даёте отдельный аккаунт со своим доступом, чтобы пароль панели не ходил по рукам. Есть и двухэтапный вход, а панель сама делает зашифрованную резервную копию ваших настроек.",
+        "rows": [
+          {
+            "name": "«Администраторы» с ролями",
+            "text": "«Владелец» имеет все права, «Оператор» управляет серверами и туннелями, а «Наблюдатель» только смотрит.",
+            "plan": "plus",
+            "href": "panel-admins/"
+          },
+          {
+            "name": "«Наблюдатель»",
+            "text": "Наблюдатель вообще не видит кнопок изменения и читает журналы только с разрешения владельца.",
+            "plan": "plus",
+            "href": null
+          },
+          {
+            "name": "«Двухэтапный вход»",
+            "text": "После пароля требуется ещё 6-значный код приложения аутентификации на телефоне.",
+            "plan": "all",
+            "href": "account/#включение-двухэтапного-входа"
+          },
+          {
+            "name": "«Автоматическая резервная копия панели»",
+            "text": "Панель каждые 6, 12 или 24 часа делает резервную копию сама и хранит несколько последних копий.",
+            "plan": "all",
+            "href": "maintenance/#создание-и-проверка-резервной-копии"
+          },
+          {
+            "name": "«Пароль резервной копии»",
+            "text": "Резервные копии шифруются и без пароля не открываются.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Резервная копия в вашем боте",
+            "text": "Файл резервной копии отправляется и в ваш Telegram-бот.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "История переключений",
+            "text": "Каждое ручное или автоматическое переключение записывается со временем и именем администратора, который его выполнил.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Подпись файлов",
+            "text": "Пакет панели, файл узла и движки имеют подпись, и панель и узел не устанавливают файл без правильной подписи.",
+            "plan": "all",
+            "href": "install-panel/#офлайн-установка"
+          },
+          {
+            "name": "«Реальный IP пользователя»",
+            "text": "Программа на сервере назначения видит реальный IP пользователя, а не IP сервера-источника.",
+            "plan": "plus",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "daily",
+        "short": "Ежедневная работа",
+        "title": "Ежедневная работа с панелью — быстро и удобно",
+        "lead": "Каждую страницу или сервер вы находите по нескольким буквам, управляете несколькими серверами сразу и видите панель на том языке и в том виде, которые вам нравятся.",
+        "rows": [
+          {
+            "name": "Поиск по Ctrl + K",
+            "text": "Любую страницу, сервер или сервис вы находите по нескольким буквам и оттуда же нажимаете «Создать туннель» и «Добавить сервер».",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Групповые действия»",
+            "text": "Вы выбираете несколько сервисов или серверов сразу и вместе удаляете или синхронизируете их.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "7 языков",
+            "text": "Панель доступна на персидском, английском, русском, китайском, турецком, испанском и арабском.",
+            "plan": "all",
+            "href": "account/"
+          },
+          {
+            "name": "Оформление панели",
+            "text": "Тёмную или светлую тему, а также «Стиль», «Основной цвет», «Размер текста» и «Плотность» вы выбираете сами.",
+            "plan": "all",
+            "href": "account/#изменение-оформления-панели"
+          }
+        ]
+      }
+    ]
+  },
+  "zh-cn": {
+    "title": "TunnelSaz 的功能",
+    "text": "TunnelSaz 为你做的所有事情，分为七个部分。每项功能旁边都注明了它属于哪个套餐。",
+    "navLabel": "功能章节",
+    "columns": [
+      "功能",
+      "作用",
+      "套餐"
+    ],
+    "plans": {
+      "all": "所有套餐",
+      "pro": "Pro",
+      "plus": "Plus",
+      "finder": [
+        "Free 套餐 3 次",
+        "Pro 套餐无上限"
+      ]
+    },
+    "planNote": "Pro 拥有的每项功能，Plus 里也都有。",
+    "plansLink": "套餐区别",
+    "plansSlug": "plans",
+    "more": "指南",
+    "examples": {
+      "install": {
+        "title": "服务器终端",
+        "lines": [
+          "$ sudo tunnelsaz-panel status",
+          "Panel: active"
+        ]
+      },
+      "engines": {
+        "title": "隧道引擎",
+        "free": [
+          "Rathole",
+          "Backhaul",
+          "GOST",
+          "Frp",
+          "Wstunnel",
+          "Phantun",
+          "PingTunnel",
+          "DNSTT"
+        ],
+        "paid": [
+          "Xray",
+          "Hysteria 2",
+          "WireGuard",
+          "Chisel"
+        ]
+      },
+      "security": {
+        "title": "管理员",
+        "rows": [
+          [
+            "所有者",
+            "全部权限"
+          ],
+          [
+            "操作员",
+            "服务器和隧道"
+          ],
+          [
+            "查看者",
+            "只能查看"
+          ]
+        ],
+        "code": "两步登录验证码",
+        "digits": "482 913"
+      },
+      "daily": {
+        "title": "搜索",
+        "query": "芬兰",
+        "results": [
+          "芬兰服务器",
+          "创建隧道",
+          "添加服务器"
+        ]
+      },
+      "failover": {
+        "down": "已断开",
+        "live": "活动"
+      }
+    },
+    "endTitle": "去安装吧？",
+    "endText": "安装面板，连接第一台服务器，然后创建隧道。分步入门指南随时在你身边。",
+    "start": "开始",
+    "startSlug": "getting-started",
+    "groups": [
+      {
+        "id": "install",
+        "short": "安装",
+        "title": "一条命令完成安装和部署",
+        "lead": "用一条命令安装面板，其余服务器都在面板里连接。既不需要配置文件，也不用敲一长串命令。",
+        "rows": [
+          {
+            "name": "一条命令安装",
+            "text": "用一条命令就能把面板安装到服务器上。",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "离线安装",
+            "text": "服务器访问不了 GitHub 时，自己把安装文件传到服务器上。",
+            "plan": "all",
+            "href": "install-panel/#离线安装"
+          },
+          {
+            "name": "面板可装在伊朗或国外服务器上",
+            "text": "两台服务器中哪台方便，就把面板装在哪台上。",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "三种节点安装方式",
+            "text": "在面板里用“面板命令”、“离线”或“GitHub”安装每台服务器的节点。每种方式都有一条可直接复制的命令。",
+            "plan": "all",
+            "href": "install-node/"
+          },
+          {
+            "name": "控制台菜单",
+            "text": "在服务器上运行 `tunnelsaz` 命令会打开一个菜单，常用操作不用背命令也能完成。",
+            "plan": "all",
+            "href": "install-panel/#检查安装与面板命令"
+          },
+          {
+            "name": "“隐藏路径”",
+            "text": "面板只在一条随机路径上开放，所以从外面找不到它的登录页。",
+            "plan": "all",
+            "href": "configuration/"
+          },
+          {
+            "name": "“面板设置”",
+            "text": "在面板里就能更改路径、端口和 HTTPS 证书。更改未生效时会恢复之前的设置。",
+            "plan": "all",
+            "href": "configuration/#更改面板地址或-https"
+          },
+          {
+            "name": "“面板连接代理”",
+            "text": "面板无法直接访问某台服务器时，会通过代理或你的某个“我的代理配置”连接它。",
+            "plan": "all",
+            "href": "install-node/#如果服务器未连接"
+          },
+          {
+            "name": "“节点更新”",
+            "text": "每台服务器的节点一键更新，用“回滚版本”可以回到之前的版本。",
+            "plan": "all",
+            "href": "maintenance/#更新节点"
+          },
+          {
+            "name": "更新引擎",
+            "text": "引擎的新版本随面板一起提供，不需要动节点。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "识别服务器所在国家或地区",
+            "text": "面板会自己找出每台服务器的国家或地区，用“使用此国家或地区”保存即可。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“服务器优化”",
+            "text": "点一下就能开启 BBR、网络缓冲和打开文件数上限，“恢复所有原值”会把它们全部还原。",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "finder",
+        "short": "隧道查找",
+        "title": "找出两台服务器之间的最佳隧道",
+        "lead": "不用一个个去试引擎。隧道查找会一次全部测完，并告诉你服务器之间哪条隧道可用。",
+        "rows": [
+          {
+            "name": "“隧道查找”",
+            "text": "点一下按钮，两台服务器之间所有可用的隧道都会被测试，最好的排到列表前面。",
+            "plan": "finder",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "分析每次测试的流量",
+            "text": "隧道查找会说明线路上哪里堵塞、哪条隧道更好。Free 套餐只提供第一次测试。",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "“将此隧道添加到服务”",
+            "text": "把隧道查找找到的隧道一键加到现有服务里。在 Free 套餐中，用“用此隧道创建服务”以这条隧道新建一个服务。",
+            "plan": "pro",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "“定时测试”",
+            "text": "隧道查找会按你设定的时间自动再次运行。",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "“性能测试”",
+            "text": "不经过隧道，测量服务器本身的性能和两台服务器之间的线路质量，方便对比每次更改前后的情况。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“分享为图片”",
+            "text": "性能测试的结果会生成一张图片，可以发到 Telegram 群里。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "用自己的配置测试",
+            "text": "把自己的链接或订阅放进“我的代理配置”，从每台服务器测量它的连接、延迟和速度。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "用真实配置运行的隧道查找",
+            "text": "隧道查找不靠测试流量，而是用你自己的配置来测试。",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "速度与稳定性测量",
+            "text": "分别查看两条隧道的延迟、速度和断线情况，公平地比较它们。",
+            "plan": "all",
+            "href": "performance/"
+          }
+        ]
+      },
+      {
+        "id": "engines",
+        "short": "引擎",
+        "title": "一个面板，20 多种隧道引擎",
+        "lead": "某个引擎在你的线路上被封锁了，换另一个就行。不用再为每个引擎去找单独的脚本、从头学起。",
+        "rows": [
+          {
+            "name": "基础引擎",
+            "text": "Rathole、Backhaul、GOST（正向和反向）、Frp、Wstunnel、Paqet、Phantun、PingTunnel、DNSTT、Kernel Forward 和 Kernel Link。",
+            "plan": "all",
+            "href": "engines/"
+          },
+          {
+            "name": "特殊引擎",
+            "text": "Shift Tunnel 和 Xray（均有正向和反向）、Hysteria 2、Chisel、WireGuard、AmneziaWG、IPX、WaterWall、WatTunnel、Paqet Plus、MasterDnsVPN、Slipstream 和 Rathole Plus。",
+            "plan": "pro",
+            "href": "engines/#引擎指南"
+          },
+          {
+            "name": "正向与反向",
+            "text": "可以是源服务器连接到目的服务器，也可以反过来。运行在 TCP、UDP、DNS 和 ICMP 上。",
+            "plan": "all",
+            "href": "engines/#正向还是反向隧道"
+          },
+          {
+            "name": "IPv6",
+            "text": "可以在两台服务器之间通过 IPv6 建立隧道。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "每个引擎的高级设置",
+            "text": "每个引擎的主要设置都在表单的高级部分。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "CDN 后面的 Xray",
+            "text": "Xray 隧道在 CDN 后面也能工作，Host、路径、SNI 和 fingerprint 都由你决定。",
+            "plan": "pro",
+            "href": "engine-guides/xray/"
+          },
+          {
+            "name": "“隧道链”",
+            "text": "流量依次经过多台服务器，最多 5 台。",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "“端口转发”",
+            "text": "不经过隧道，把一个端口或一段端口转到别处，可设置流量上限和时间。",
+            "plan": "all",
+            "href": "port-forward/"
+          },
+          {
+            "name": "“监听地址”",
+            "text": "每个入口端口可以开放源服务器的所有地址，也可以只开放其中一个。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“仅使用 SOCKS5 登录”",
+            "text": "端口和转发只有在输入 SOCKS5 用户名和密码后才能访问。",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "“协议”页面",
+            "text": "所有引擎和传输方式并排显示，并附有简短说明。",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "failover",
+        "short": "备用与负载均衡",
+        "title": "隧道断了？用户会自动切到备用隧道",
+        "lead": "不用守在电脑前。主隧道断开后，节点自己会把用户切到下一条隧道；主隧道恢复后，再把他们切回来。",
+        "rows": [
+          {
+            "name": "没有面板，隧道也能工作",
+            "text": "即使面板关闭或无法访问服务器，节点也能自己让隧道保持运行。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“自动备用线路”",
+            "text": "主隧道断开后，源服务器的节点会把用户切到下一条健康隧道；主隧道恢复后，再把他们切回来。不需要面板开着。",
+            "plan": "pro",
+            "href": "failover/"
+          },
+          {
+            "name": "“在多条隧道间负载均衡”",
+            "text": "所有健康的隧道一起工作，每个新连接按“轮询”、“最低延迟”或“按 IP 固定”分配到其中一条。",
+            "plan": "pro",
+            "href": "load-balancing/"
+          },
+          {
+            "name": "测量“完整路径”：使用“测试配置”",
+            "text": "除了隧道本身，还会用一份真实配置测试每条隧道，确认用户确实能走完整条线路。",
+            "plan": "pro",
+            "href": "failover/#完整路径探测使用测试配置"
+          },
+          {
+            "name": "“健康检查”",
+            "text": "为每个服务设置每隔多少秒检查一次、连续几次失败后判定隧道断开，以及等多久再切回主隧道。",
+            "plan": "pro",
+            "href": "failover/#健康检查设置"
+          },
+          {
+            "name": "“切换到此隧道”",
+            "text": "在“手动”模式下，点一下按钮就能更换服务的活动隧道。",
+            "plan": "all",
+            "href": "failover/#备用还是负载均衡"
+          },
+          {
+            "name": "“定时重启”",
+            "text": "某个服务或某条隧道每隔多少分钟会自动重新启动。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“新密钥”",
+            "text": "点一下按钮就能更换一条隧道的所有密钥和密码，端口和设置保持不变。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "控制端口保护",
+            "text": "隧道的控制端口只响应另一端的服务器，其他来源一概拒绝。",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "alerts",
+        "short": "通知与仪表盘",
+        "title": "故障第一时间知道！",
+        "lead": "用户还没给你发消息，你自己的 Telegram 机器人就先通知你。服务器和隧道的状态也能在面板里实时查看。",
+        "rows": [
+          {
+            "name": "Telegram 故障通知",
+            "text": "服务器断开、服务或目标地址不可用、自动切换、许可证和端口转发，都会由你自己的 Telegram 机器人通知你。",
+            "plan": "pro",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "面板登录通知",
+            "text": "有人登录面板时，你自己的 Telegram 机器人会通知你。",
+            "plan": "all",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "“仪表盘”与地球",
+            "text": "在一个三维地球上查看服务器、隧道及其流量，旁边还有“最近事件”。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "服务器实时状态",
+            "text": "实时查看每台服务器的处理器、内存和流量。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“统计”",
+            "text": "查看每台服务器、服务、隧道和转发在最近 24 小时、7 天和 30 天的流量。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“日志”",
+            "text": "实时或按任意时间范围查看面板、节点和每条隧道的日志，并可在其中搜索。",
+            "plan": "all",
+            "href": "troubleshooting/#查看两台服务器的日志"
+          },
+          {
+            "name": "新版本提醒",
+            "text": "在“更新面板”中查看面板有没有新版本。",
+            "plan": "all",
+            "href": "maintenance/#更新面板"
+          },
+          {
+            "name": "“支持包”",
+            "text": "把日志和面板状态收集到一个文件里，方便发给技术支持。",
+            "plan": "all",
+            "href": "troubleshooting/#获取帮助"
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "short": "安全与备份",
+        "title": "面板安全与自动备份",
+        "lead": "给每位同事单独的账户和各自的权限，面板密码就不用传来传去。还有两步登录，面板也会自己加密备份设置。",
+        "rows": [
+          {
+            "name": "带角色的“管理员”",
+            "text": "“所有者”拥有全部权限，“操作员”管理服务器和隧道，“查看者”只能查看。",
+            "plan": "plus",
+            "href": "panel-admins/"
+          },
+          {
+            "name": "“查看者”",
+            "text": "查看者完全看不到修改按钮，只有得到所有者允许后才能查看日志。",
+            "plan": "plus",
+            "href": null
+          },
+          {
+            "name": "“两步登录”",
+            "text": "输入密码后，还要输入手机身份验证器应用中的 6 位代码。",
+            "plan": "all",
+            "href": "account/#开启两步登录"
+          },
+          {
+            "name": "“面板自动备份”",
+            "text": "面板每隔 6、12 或 24 小时自动备份一次，并保留最近几个版本。",
+            "plan": "all",
+            "href": "maintenance/#创建并检查备份"
+          },
+          {
+            "name": "“备份密码”",
+            "text": "备份会被加密，没有密码无法打开。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "备份发送到你的机器人",
+            "text": "备份文件也会发送到你自己的 Telegram 机器人。",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "切换历史",
+            "text": "每次手动或自动切换都会记录时间和执行操作的管理员名称。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "文件签名",
+            "text": "面板包、节点文件和引擎都有签名；签名不正确的文件，面板和节点不会安装。",
+            "plan": "all",
+            "href": "install-panel/#离线安装"
+          },
+          {
+            "name": "“用户真实 IP”",
+            "text": "目的服务器上的应用看到的是用户真实 IP，而不是源服务器的 IP。",
+            "plan": "plus",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "daily",
+        "short": "日常使用",
+        "title": "日常使用面板，又快又省事",
+        "lead": "打几个字就能找到任何页面或服务器，可以同时管理多台服务器，还能把面板换成你喜欢的语言和外观。",
+        "rows": [
+          {
+            "name": "用 Ctrl + K 搜索",
+            "text": "打几个字就能找到任何页面、服务器或服务，还能直接在这里执行“创建隧道”和“添加服务器”。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“批量操作”",
+            "text": "同时选择多个服务或服务器，一起删除或同步。",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "7 种语言",
+            "text": "面板支持波斯语、英语、俄语、中文、土耳其语、西班牙语和阿拉伯语。",
+            "plan": "all",
+            "href": "account/"
+          },
+          {
+            "name": "面板外观",
+            "text": "深色或浅色主题，以及“风格”、“主色”、“文字大小”和“密度”都由你选择。",
+            "plan": "all",
+            "href": "account/#更改面板外观"
+          }
+        ]
+      }
+    ]
+  },
+  "ar": {
+    "title": "إمكانات TunnelSaz",
+    "text": "كل المهام التي تؤديها لك TunnelSaz في سبعة أقسام. كتبنا أمام كل ميزة في أي خطة تتوفر.",
+    "navLabel": "أقسام الإمكانات",
+    "columns": [
+      "الميزة",
+      "ما تفعله",
+      "الخطة"
+    ],
+    "plans": {
+      "all": "كل الخطط",
+      "pro": "Pro",
+      "plus": "Plus",
+      "finder": [
+        "3 مرات في Free",
+        "بلا حد في Pro"
+      ]
+    },
+    "planNote": "كل ميزة في Pro متوفرة في Plus أيضًا.",
+    "plansLink": "فروق الخطط",
+    "plansSlug": "plans",
+    "more": "الدليل",
+    "examples": {
+      "install": {
+        "title": "طرفية الخادم",
+        "lines": [
+          "$ sudo tunnelsaz-panel status",
+          "Panel: active"
+        ]
+      },
+      "engines": {
+        "title": "محركات الأنفاق",
+        "free": [
+          "Rathole",
+          "Backhaul",
+          "GOST",
+          "Frp",
+          "Wstunnel",
+          "Phantun",
+          "PingTunnel",
+          "DNSTT"
+        ],
+        "paid": [
+          "Xray",
+          "Hysteria 2",
+          "WireGuard",
+          "Chisel"
+        ]
+      },
+      "security": {
+        "title": "المسؤولون",
+        "rows": [
+          [
+            "المالك",
+            "كل الصلاحيات"
+          ],
+          [
+            "مشغّل",
+            "الخوادم والأنفاق"
+          ],
+          [
+            "مشاهد",
+            "للعرض فقط"
+          ]
+        ],
+        "code": "رمز تسجيل الدخول بخطوتين",
+        "digits": "482 913"
+      },
+      "daily": {
+        "title": "البحث",
+        "query": "فنلندا",
+        "results": [
+          "خادم فنلندا",
+          "إنشاء نفق",
+          "إضافة خادم"
+        ]
+      },
+      "failover": {
+        "down": "غير متصل",
+        "live": "نشط"
+      }
+    },
+    "endTitle": "هل ننتقل إلى التثبيت؟",
+    "endText": "ثبّت لوحة التحكم، واربط أول خادم، وأنشئ نفقًا. دليل البدء خطوة بخطوة بجانبك.",
+    "start": "ابدأ الآن",
+    "startSlug": "getting-started",
+    "groups": [
+      {
+        "id": "install",
+        "short": "التثبيت",
+        "title": "التثبيت والإعداد بأمر واحد",
+        "lead": "تثبّت لوحة التحكم بأمر واحد، وتربط بقية الخوادم من داخل اللوحة نفسها. لا تحتاج إلى ملف إعدادات يدوي ولا إلى أوامر طويلة.",
+        "rows": [
+          {
+            "name": "التثبيت بأمر واحد",
+            "text": "تُثبَّت لوحة التحكم بأمر واحد على خادمك.",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "التثبيت دون اتصال",
+            "text": "إذا تعذّر على خادمك الوصول إلى GitHub، فانقل ملف التثبيت إلى الخادم بنفسك.",
+            "plan": "all",
+            "href": "install-panel/#التثبيت-دون-اتصال"
+          },
+          {
+            "name": "اللوحة على خادم إيران أو خارج",
+            "text": "ثبّت اللوحة على أيٍّ من الخادمين يريحك.",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "ثلاث طرق لتثبيت العقدة",
+            "text": "تثبّت عقدة كل خادم من داخل اللوحة عبر «أمر اللوحة» أو «دون اتصال» أو «GitHub». لكل طريقة أمر جاهز للنسخ.",
+            "plan": "all",
+            "href": "install-node/"
+          },
+          {
+            "name": "قائمة الطرفية",
+            "text": "يفتح الأمر `tunnelsaz` على الخادم قائمة تنفّذ منها المهام الشائعة دون حفظ الأوامر.",
+            "plan": "all",
+            "href": "install-panel/#التحقق-من-التثبيت-وأمر-اللوحة"
+          },
+          {
+            "name": "«المسار المخفي»",
+            "text": "لا تُفتح اللوحة إلا على مسار عشوائي، لذا لا يمكن العثور على صفحة دخولها من الخارج.",
+            "plan": "all",
+            "href": "configuration/"
+          },
+          {
+            "name": "«إعدادات اللوحة»",
+            "text": "تغيّر مسار اللوحة ومنفذها وشهادة HTTPS من داخل اللوحة نفسها. وإذا لم ينجح التغيير، تعود الإعدادات السابقة.",
+            "plan": "all",
+            "href": "configuration/#تغيير-عنوان-اللوحة-أو-https"
+          },
+          {
+            "name": "«وكيل اتصال لوحة التحكم»",
+            "text": "إذا تعذّر على اللوحة الوصول مباشرة إلى خادم، تصل إليه عبر وكيل أو أحد عناصر «كونفيغاتي».",
+            "plan": "all",
+            "href": "install-node/#إذا-لم-يتصل-الخادم"
+          },
+          {
+            "name": "«تحديث العقدة»",
+            "text": "تُحدَّث عقدة كل خادم بزر واحد، وتعود بزر «استرجاع الإصدار» إلى الإصدار السابق.",
+            "plan": "all",
+            "href": "maintenance/#تحديث-العقد"
+          },
+          {
+            "name": "تحديث المحركات",
+            "text": "يأتي الإصدار الجديد من المحركات مع اللوحة، ولا تحتاج إلى لمس العقدة.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "تعرّف بلد الخادم",
+            "text": "تكتشف اللوحة بلد كل خادم تلقائيًا، وتسجّله بزر «استخدام هذا البلد».",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«تحسين الخادم»",
+            "text": "تُفعَّل BBR ومخزنات الشبكة وحد الملفات المفتوحة بنقرة واحدة، و«استعادة القيم الأصلية» تعيدها جميعًا.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "finder",
+        "short": "مكتشف الأنفاق",
+        "title": "إيجاد أفضل نفق بين خادمين",
+        "lead": "لا حاجة إلى تجربة المحركات واحدًا تلو الآخر. يختبر مكتشف الأنفاق الجميع معًا، ويدلّك على النفق الذي يعمل بين خوادمك.",
+        "rows": [
+          {
+            "name": "«مكتشف الأنفاق»",
+            "text": "تختبر نقرة واحدة كل الأنفاق الممكنة بين الخادمين، وتأتي الأفضل في أعلى القائمة.",
+            "plan": "finder",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "تحليل حركة بيانات كل اختبار",
+            "text": "يخبرك مكتشف الأنفاق بما هو مغلق في المسار وأي نفق أفضل. في Free للاختبار الأول فقط.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "«إضافة هذا النفق إلى خدمة»",
+            "text": "تضيف النفق الذي وجده مكتشف الأنفاق إلى خدمة موجودة بزر واحد. وفي Free تنشئ بزر «إنشاء خدمة بهذا النفق» خدمة جديدة بالنفق نفسه.",
+            "plan": "pro",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "«الاختبار المجدول»",
+            "text": "يعيد مكتشف الأنفاق تشغيل نفسه وفق الوقت الذي تحدده.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "«اختبار الأداء»",
+            "text": "يقيس أداء الخادم نفسه وجودة المسار بين الخادمين دون نفق، لتقارن ما قبل كل تغيير وما بعده.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«مشاركة كصورة»",
+            "text": "تتحول نتيجة اختبار الأداء إلى صورة يمكنك إرسالها إلى مجموعة Telegram.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "الاختبار بكونفيغك الخاص",
+            "text": "تضع رابطك أو اشتراكك في «كونفيغاتي»، وتقيس اتصاله وزمن استجابته وسرعته من على كل خادم.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "مكتشف الأنفاق بكونفيغ حقيقي",
+            "text": "بدلًا من حركة بيانات تجريبية، يختبر مكتشف الأنفاق بكونفيغك الخاص.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "قياس السرعة والاستقرار",
+            "text": "ترى زمن استجابة النفقين وسرعتهما وانقطاعاتهما كلًّا على حدة، وتقارنهما بإنصاف.",
+            "plan": "all",
+            "href": "performance/"
+          }
+        ]
+      },
+      {
+        "id": "engines",
+        "short": "المحركات",
+        "title": "أكثر من 20 محرك نفق في لوحة واحدة",
+        "lead": "إذا أُغلق محرك على مسارك، تجرّب غيره. لم تعد بحاجة إلى إيجاد سكربت منفصل لكل محرك وتعلّمه.",
+        "rows": [
+          {
+            "name": "المحركات الأساسية",
+            "text": "Rathole، Backhaul، GOST (مباشر وعكسي)، Frp، Wstunnel، Paqet، Phantun، PingTunnel، DNSTT، Kernel Forward و Kernel Link.",
+            "plan": "all",
+            "href": "engines/"
+          },
+          {
+            "name": "المحركات الخاصة",
+            "text": "Shift Tunnel وXray (كلاهما مباشر وعكسي)، Hysteria 2، Chisel، WireGuard، AmneziaWG، IPX، WaterWall، WatTunnel، Paqet Plus، MasterDnsVPN، Slipstream و Rathole Plus.",
+            "plan": "pro",
+            "href": "engines/#دليل-المحركات"
+          },
+          {
+            "name": "مباشر وعكسي",
+            "text": "إما يتصل خادم المصدر بخادم الوجهة أو العكس. عبر TCP وUDP وDNS وICMP.",
+            "plan": "all",
+            "href": "engines/#نفق-مباشر-أم-عكسي"
+          },
+          {
+            "name": "IPv6",
+            "text": "يمكنك إنشاء النفق عبر IPv6 بين الخادمين.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "الإعدادات المتقدمة لكل محرك",
+            "text": "الإعدادات الأساسية لكل محرك في القسم المتقدم من النموذج.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Xray خلف CDN",
+            "text": "يعمل نفق Xray خلف CDN أيضًا، وتحدد بنفسك Host والمسار وSNI وfingerprint.",
+            "plan": "pro",
+            "href": "engine-guides/xray/"
+          },
+          {
+            "name": "«سلسلة الأنفاق»",
+            "text": "تمرّ حركة البيانات عبر عدة خوادم متتابعة، حتى 5 خوادم.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "«إعادة توجيه المنافذ»",
+            "text": "ترسل منفذًا أو نطاق منافذ إلى مكان آخر دون نفق، مع حد للبيانات ووقت محدد.",
+            "plan": "all",
+            "href": "port-forward/"
+          },
+          {
+            "name": "«عنوان الاستماع»",
+            "text": "يمكن فتح كل منفذ إدخال على جميع عناوين خادم المصدر أو على عنوان واحد فقط.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«الدخول عبر SOCKS5 فقط»",
+            "text": "لا تُفتح المنافذ وعمليات إعادة التوجيه إلا باسم مستخدم وكلمة مرور SOCKS5.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "صفحة «البروتوكولات»",
+            "text": "ترى كل المحركات ووسائل النقل جنبًا إلى جنب مع شرح موجز.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "failover",
+        "short": "الاحتياطي وموازنة الحمل",
+        "title": "انقطع النفق؟ ينتقل المستخدمون تلقائيًا إلى النفق الاحتياطي",
+        "lead": "لست بحاجة إلى البقاء أمام الجهاز. إذا انقطع النفق الرئيسي، تنقل العقدة المستخدمين تلقائيًا إلى النفق التالي، وتعيدهم إليه عندما يعمل النفق الرئيسي من جديد.",
+        "rows": [
+          {
+            "name": "الأنفاق تعمل دون لوحة التحكم أيضًا",
+            "text": "تبقي العقدة الأنفاق عاملة بنفسها، حتى عندما تكون اللوحة متوقفة أو يتعذّر الوصول إلى الخادم.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«المسار الاحتياطي التلقائي»",
+            "text": "إذا انقطع النفق الرئيسي، تنقل عقدة خادم المصدر المستخدمين إلى النفق السليم التالي، وتعيدهم عندما يصبح النفق الرئيسي سليمًا. لا يلزم أن تكون اللوحة مفعّلة.",
+            "plan": "pro",
+            "href": "failover/"
+          },
+          {
+            "name": "«موازنة الحمل بين عدة أنفاق»",
+            "text": "تعمل جميع الأنفاق السليمة معًا، ويذهب كل اتصال جديد إلى أحدها وفق أسلوب «بالتناوب» أو «أقل زمن استجابة» أو «ثابت حسب IP».",
+            "plan": "pro",
+            "href": "load-balancing/"
+          },
+          {
+            "name": "قياس «المسار الكامل» عبر «كونفيغ الاختبار»",
+            "text": "بالإضافة إلى النفق نفسه، يُختبر كونفيغ حقيقي عبر كل نفق للتأكد من أن المستخدم يصل فعلًا إلى نهاية المسار.",
+            "plan": "pro",
+            "href": "failover/#قياس-المسار-الكامل-بـ-كونفيغ-الاختبار"
+          },
+          {
+            "name": "«فحص الحالة»",
+            "text": "تحدد لكل خدمة كل كم ثانية تُفحص، وبعد كم خطأ يُعدّ النفق منقطعًا، وكم تنتظر قبل أن يعود إلى النفق الرئيسي.",
+            "plan": "pro",
+            "href": "failover/#إعدادات-فحص-الحالة"
+          },
+          {
+            "name": "«التبديل إلى هذا النفق»",
+            "text": "في الوضع «اليدوي»، تبدّل النفق النشط للخدمة بزر واحد.",
+            "plan": "all",
+            "href": "failover/#احتياطي-أم-موازنة-حمل"
+          },
+          {
+            "name": "«إعادة تشغيل مجدولة»",
+            "text": "تعيد خدمة أو نفق تشغيل نفسه كل بضع دقائق.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«مفتاح جديد»",
+            "text": "تُستبدل كل مفاتيح نفق وكلماته بزر واحد، وتبقى المنافذ والإعدادات كما هي.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "حامي منفذ التحكم",
+            "text": "لا يستجيب منفذ تحكم النفق إلا لخادم الطرف الآخر، ولا يسمح لسواه.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "alerts",
+        "short": "التنبيهات ولوحة المعلومات",
+        "title": "ابقَ على علم بالانقطاعات!",
+        "lead": "قبل أن يراسلك المستخدمون، يبلّغك بوت Telegram الخاص بك. كما ترى حالة الخوادم والأنفاق مباشرةً في اللوحة.",
+        "rows": [
+          {
+            "name": "تنبيه الانقطاع عبر Telegram",
+            "text": "يبّلغك بوت Telegram الخاص بك بانقطاع الخادم أو الخدمة أو العنوان المستهدف، وبالتبديل التلقائي، والترخيص، وإعادة توجيه المنافذ.",
+            "plan": "pro",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "تنبيه الدخول إلى اللوحة",
+            "text": "عندما يدخل أحد إلى اللوحة، يبلّغك بوت Telegram الخاص بك.",
+            "plan": "all",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "«لوحة المعلومات» بكرة أرضية",
+            "text": "ترى الخوادم والأنفاق وحركة بياناتها على كرة ثلاثية الأبعاد، إلى جانب «الأحداث الأخيرة».",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "الحالة المباشرة للخوادم",
+            "text": "ترى المعالج والذاكرة وحركة البيانات لكل خادم لحظيًا.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«الإحصاءات»",
+            "text": "ترى حركة بيانات كل خادم وخدمة ونفق وإعادة توجيه خلال آخر 24 ساعة و7 أيام و30 يومًا.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«السجلات»",
+            "text": "تقرأ سجل اللوحة والعقدة وكل نفق مباشرةً أو لأي فترة تريد، وتبحث فيه.",
+            "plan": "all",
+            "href": "troubleshooting/#رؤية-سجل-الخادمين"
+          },
+          {
+            "name": "إشعار الإصدار الجديد",
+            "text": "ترى في «تحديث اللوحة» ما إذا صدر إصدار أحدث من اللوحة أم لا.",
+            "plan": "all",
+            "href": "maintenance/#تحديث-اللوحة"
+          },
+          {
+            "name": "«حزمة الدعم»",
+            "text": "تُجمع السجلات وحالة اللوحة في ملف واحد لترسله إلى الدعم.",
+            "plan": "all",
+            "href": "troubleshooting/#الحصول-على-المساعدة"
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "short": "الأمان والنسخ الاحتياطي",
+        "title": "أمان اللوحة والنسخ الاحتياطي التلقائي",
+        "lead": "تعطي لكل زميل حسابًا منفصلًا بصلاحياته الخاصة حتى لا تتناقل كلمة مرور اللوحة. لديك أيضًا تسجيل الدخول بخطوتين، وتأخذ اللوحة بنفسها نسخة احتياطية مشفّرة من إعداداتك.",
+        "rows": [
+          {
+            "name": "«المسؤولون» بأدوار",
+            "text": "«المالك» يملك كل الصلاحيات، و«مشغّل» يدير الخوادم والأنفاق، و«مشاهد» للعرض فقط.",
+            "plan": "plus",
+            "href": "panel-admins/"
+          },
+          {
+            "name": "«مشاهد»",
+            "text": "لا يرى المشاهد أزرار التعديل أصلًا، ولا يقرأ السجلات إلا بإذن المالك.",
+            "plan": "plus",
+            "href": null
+          },
+          {
+            "name": "«تسجيل الدخول بخطوتين»",
+            "text": "بعد كلمة المرور، يطلب رمزًا مكوّنًا من 6 أرقام من تطبيق المصادقة على هاتفك.",
+            "plan": "all",
+            "href": "account/#تفعيل-تسجيل-الدخول-بخطوتين"
+          },
+          {
+            "name": "«النسخ الاحتياطي التلقائي للوحة»",
+            "text": "تأخذ اللوحة نسخة احتياطية من نفسها كل 6 أو 12 أو 24 ساعة، وتحتفظ بعدة نسخ أخيرة.",
+            "plan": "all",
+            "href": "maintenance/#إنشاء-النسخة-الاحتياطية-وفحصها"
+          },
+          {
+            "name": "«كلمة مرور النسخة الاحتياطية»",
+            "text": "تُشفَّر النسخ الاحتياطية بكلمة مرور، ولا تُفتح بدونها.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "النسخ الاحتياطي في بوتك",
+            "text": "يُرسَل ملف النسخة الاحتياطية إلى بوت Telegram الخاص بك أيضًا.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "سجل التبديل",
+            "text": "يُسجَّل كل تبديل يدوي أو تلقائي مع وقته واسم المسؤول الذي أجراه.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "توقيع الملفات",
+            "text": "تحمل حزمة اللوحة وملف العقدة والمحركات توقيعًا، ولا تثبّت اللوحة والعقدة أي ملف بتوقيع غير صحيح.",
+            "plan": "all",
+            "href": "install-panel/#التثبيت-دون-اتصال"
+          },
+          {
+            "name": "«IP المستخدم الحقيقي»",
+            "text": "يرى البرنامج على خادم الوجهة IP المستخدم الحقيقي، لا IP خادم المصدر.",
+            "plan": "plus",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "daily",
+        "short": "المهام اليومية",
+        "title": "المهام اليومية مع اللوحة بسرعة وسهولة",
+        "lead": "تجد أي صفحة أو خادم ببضع حروف، وتدير عدة خوادم معًا، وترى اللوحة باللغة والمظهر الذي يعجبك.",
+        "rows": [
+          {
+            "name": "البحث عبر Ctrl + K",
+            "text": "تجد أي صفحة أو خادم أو خدمة ببضع حروف، وتضغط «إنشاء نفق» و«إضافة خادم» من المكان نفسه.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«إجراءات جماعية»",
+            "text": "تختار عدة خدمات أو خوادم معًا فتحذفها أو تزامنها دفعة واحدة.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "7 لغات",
+            "text": "اللوحة متاحة بالفارسية والإنجليزية والروسية والصينية والتركية والإسبانية والعربية.",
+            "plan": "all",
+            "href": "account/"
+          },
+          {
+            "name": "مظهر اللوحة",
+            "text": "تختار بنفسك المظهر الداكن أو الفاتح، و«النمط»، و«اللون الأساسي»، و«حجم النص»، و«الكثافة».",
+            "plan": "all",
+            "href": "account/#تغيير-مظهر-اللوحة"
+          }
+        ]
+      }
+    ]
+  },
+  "tr": {
+    "title": "TunnelSaz’ın özellikleri",
+    "text": "TunnelSaz’ın senin için yaptığı tüm işler yedi bölümde. Her özelliğin yanına hangi planda olduğunu yazdık.",
+    "navLabel": "Özellik bölümleri",
+    "columns": [
+      "Özellik",
+      "Ne yapar",
+      "Plan"
+    ],
+    "plans": {
+      "all": "Tüm planlar",
+      "pro": "Pro",
+      "plus": "Plus",
+      "finder": [
+        "Free’de 3 kez",
+        "Pro’da sınırsız"
+      ]
+    },
+    "planNote": "Pro’da olan her özellik Plus’ta da vardır.",
+    "plansLink": "Planlar arasındaki fark",
+    "plansSlug": "plans",
+    "more": "Kılavuz",
+    "examples": {
+      "install": {
+        "title": "Sunucu terminali",
+        "lines": [
+          "$ sudo tunnelsaz-panel status",
+          "Panel: active"
+        ]
+      },
+      "engines": {
+        "title": "Tünel motorları",
+        "free": [
+          "Rathole",
+          "Backhaul",
+          "GOST",
+          "Frp",
+          "Wstunnel",
+          "Phantun",
+          "PingTunnel",
+          "DNSTT"
+        ],
+        "paid": [
+          "Xray",
+          "Hysteria 2",
+          "WireGuard",
+          "Chisel"
+        ]
+      },
+      "security": {
+        "title": "Yöneticiler",
+        "rows": [
+          [
+            "Sahip",
+            "Her şeye yetkili"
+          ],
+          [
+            "Operatör",
+            "Sunucular ve tüneller"
+          ],
+          [
+            "Görüntüleyici",
+            "Yalnızca bakar"
+          ]
+        ],
+        "code": "İki adımlı giriş kodu",
+        "digits": "482 913"
+      },
+      "daily": {
+        "title": "Arama",
+        "query": "Fin",
+        "results": [
+          "Finlandiya sunucusu",
+          "Tünel oluştur",
+          "Sunucu ekle"
+        ]
+      },
+      "failover": {
+        "down": "Bağlantı kesildi",
+        "live": "Etkin"
+      }
+    },
+    "endTitle": "Kuruluma geçelim mi?",
+    "endText": "Paneli kur, ilk sunucuyu bağla ve tünel oluştur. Adım adım başlangıç kılavuzu yanında.",
+    "start": "Başla",
+    "startSlug": "getting-started",
+    "groups": [
+      {
+        "id": "install",
+        "short": "Kurulum",
+        "title": "Tek komutla kurulum ve başlangıç",
+        "lead": "Paneli tek komutla kurarsın, kalan sunucuları panelin içinden bağlarsın. Ne elle ayar dosyası gerekir ne uzun komutlar.",
+        "rows": [
+          {
+            "name": "Tek komutla kurulum",
+            "text": "Panel tek komutla sunucuna kurulur.",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "Çevrimdışı kurulum",
+            "text": "Sunucun GitHub’a erişemiyorsa kurulum dosyasını kendin sunucuya taşırsın.",
+            "plan": "all",
+            "href": "install-panel/#çevrimdışı-kurulum"
+          },
+          {
+            "name": "Panel İran ya da yurt dışı sunucusunda",
+            "text": "Paneli iki sunucudan hangisi daha rahatsa ona kurarsın.",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "Düğüm kurmak için üç yöntem",
+            "text": "Her sunucunun düğümünü panelin içinden “Panel komutu”, “Çevrimdışı” ya da “GitHub” ile kurarsın. Her birinin kopyalamaya hazır bir komutu vardır.",
+            "plan": "all",
+            "href": "install-node/"
+          },
+          {
+            "name": "Konsol menüsü",
+            "text": "Sunucudaki `tunnelsaz` komutu bir menü açar; komutları ezberlemeden sık işleri yaparsın.",
+            "plan": "all",
+            "href": "install-panel/#kurulumu-ve-panel-komutunu-kontrol-etme"
+          },
+          {
+            "name": "“Gizli yol”",
+            "text": "Panel yalnızca rastgele bir yolda açılır; böylece giriş sayfası dışarıdan bulunamaz.",
+            "plan": "all",
+            "href": "configuration/"
+          },
+          {
+            "name": "“Panel ayarları”",
+            "text": "Panelin yolunu, portunu ve HTTPS sertifikasını panelin içinden değiştirirsin. Değişiklik tutmazsa önceki ayarlar geri döner.",
+            "plan": "all",
+            "href": "configuration/#panel-adresini-ya-da-httpsyi-değiştirme"
+          },
+          {
+            "name": "“Panel bağlantısı için proxy”",
+            "text": "Panel bir sunucuya doğrudan ulaşamıyorsa bir proxy üzerinden ya da “Config’lerim”den biriyle ona bağlanır.",
+            "plan": "all",
+            "href": "install-node/#sunucu-bağlanmadıysa"
+          },
+          {
+            "name": "“Düğüm güncellemesi”",
+            "text": "Her sunucunun düğümü tek düğmeyle güncellenir ve “Sürümü geri al” ile önceki sürüme döner.",
+            "plan": "all",
+            "href": "maintenance/#düğümleri-güncelleme"
+          },
+          {
+            "name": "Motorları güncelleme",
+            "text": "Motorların yeni sürümü panelle birlikte gelir; düğüme dokunman gerekmez.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Sunucu ülkesini algılama",
+            "text": "Panel her sunucunun ülkesini kendi bulur; “Bu ülkeyi kullan” ile kaydedersin.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Sunucu optimizasyonu”",
+            "text": "BBR, ağ tamponları ve açık dosya sınırı tek tıkla açılır; “Tüm ilk değerleri geri yükle” hepsini geri alır.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "finder",
+        "short": "Tünel Bulucu",
+        "title": "İki sunucu arasındaki en iyi tüneli bulma",
+        "lead": "Motorları tek tek denemene gerek yok. Tünel Bulucu hepsini birlikte test eder ve sunucuların arasında hangi tünelin çalıştığını söyler.",
+        "rows": [
+          {
+            "name": "“Tünel Bulucu”",
+            "text": "Tek düğmeyle iki sunucu arasındaki tüm olası tüneller test edilir ve en iyiler listenin başına gelir.",
+            "plan": "finder",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "Her testin trafik analizi",
+            "text": "Tünel Bulucu rotada neyin kapalı olduğunu ve hangi tünelin daha iyi olduğunu söyler. Free’de yalnızca ilk test için.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "“Bu tüneli bir hizmete ekle”",
+            "text": "Tünel Bulucu’nun bulduğu tüneli tek düğmeyle var olan bir hizmete eklersin. Free’de “Bu tünelle hizmet oluştur” ile aynı tünelle yeni bir hizmet oluşturursun.",
+            "plan": "pro",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "“Zamanlanmış test”",
+            "text": "Tünel Bulucu belirlediğin zamana göre kendini yeniden çalıştırır.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "“Performans testi”",
+            "text": "Sunucunun kendi performansını ve iki sunucu arasındaki rota kalitesini tünel olmadan ölçer; böylece her değişiklikten öncesini ve sonrasını karşılaştırırsın.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Görsel olarak paylaş”",
+            "text": "Performans testinin sonucu bir görsel olur; Telegram grubuna gönderebilirsin.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Kendi yapılandırmanla test",
+            "text": "Kendi bağlantını ya da aboneliğini “Config’lerim”e koyarsın; bağlantı, gecikme ve hızını her sunucudan ölçersin.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Gerçek yapılandırmayla Tünel Bulucu",
+            "text": "Tünel Bulucu deneme trafiği yerine kendi yapılandırmanla test eder.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "Hız ve kararlılık ölçümü",
+            "text": "İki tünelin gecikmesini, hızını ve kesintilerini ayrı ayrı görür, adil bir şekilde karşılaştırırsın.",
+            "plan": "all",
+            "href": "performance/"
+          }
+        ]
+      },
+      {
+        "id": "engines",
+        "short": "Motorlar",
+        "title": "Tek panelde 20’den fazla tünel motoru",
+        "lead": "Rotanda bir motor kapandıysa başka birini denersin. Artık her motor için ayrı bir betik bulup öğrenmen gerekmez.",
+        "rows": [
+          {
+            "name": "Temel motorlar",
+            "text": "Rathole, Backhaul, GOST (doğrudan ve ters), Frp, Wstunnel, Paqet, Phantun, PingTunnel, DNSTT, Kernel Forward ve Kernel Link.",
+            "plan": "all",
+            "href": "engines/"
+          },
+          {
+            "name": "Özel motorlar",
+            "text": "Shift Tunnel ve Xray (ikisi de doğrudan ve ters), Hysteria 2, Chisel, WireGuard, AmneziaWG, IPX, WaterWall, WatTunnel, Paqet Plus, MasterDnsVPN, Slipstream ve Rathole Plus.",
+            "plan": "pro",
+            "href": "engines/#motor-rehberi"
+          },
+          {
+            "name": "Doğrudan ve ters",
+            "text": "Ya kaynak sunucu varış sunucusuna bağlanır ya da tam tersi. TCP, UDP, DNS ve ICMP üzerinde.",
+            "plan": "all",
+            "href": "engines/#doğrudan-tünel-mi-ters-tünel-mi"
+          },
+          {
+            "name": "IPv6",
+            "text": "Tüneli iki sunucu arasında IPv6 üzerinde kurabilirsin.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Her motorun gelişmiş ayarları",
+            "text": "Her motorun temel ayarları formun gelişmiş bölümündedir.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "CDN arkasında Xray",
+            "text": "Xray tüneli CDN arkasından da çalışır; Host, yol, SNI ve fingerprint’i kendin belirlersin.",
+            "plan": "pro",
+            "href": "engine-guides/xray/"
+          },
+          {
+            "name": "“Tünel zinciri”",
+            "text": "Trafik art arda birkaç sunucudan geçer, en fazla 5 sunucu.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "“Port yönlendirme”",
+            "text": "Bir portu ya da port aralığını tünel olmadan başka bir yere gönderirsin; veri kotası ve süreyle birlikte.",
+            "plan": "all",
+            "href": "port-forward/"
+          },
+          {
+            "name": "“Dinleme adresi”",
+            "text": "Her giriş portu kaynak sunucunun tüm adreslerinde ya da yalnızca birinde açılabilir.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Yalnızca SOCKS5 ile giriş”",
+            "text": "Portlar ve yönlendirmeler yalnızca SOCKS5 kullanıcı adı ve parolasıyla açılır.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "“Protokoller” sayfası",
+            "text": "Tüm motorları ve taşıma yöntemlerini kısa bir açıklamayla yan yana görürsün.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "failover",
+        "short": "Yedek ve yük dengeleme",
+        "title": "Tünel kesildi mi? Kullanıcılar otomatik olarak yedek tünele geçer",
+        "lead": "Sistemin başında durmana gerek yok. Ana tünel kesilirse düğüm kullanıcıları kendi başına sıradaki tünele taşır, ana tünel düzelince geri getirir.",
+        "rows": [
+          {
+            "name": "Tüneller panelsiz de çalışır",
+            "text": "Düğüm tünelleri kendi ayakta tutar; panel kapalıyken ya da sunucuya ulaşamazken bile.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Otomatik yedek yol”",
+            "text": "Ana tünel kesilirse kaynak sunucunun düğümü kullanıcıları sıradaki sağlıklı tünele taşır, ana tünel sağlıklı olunca geri getirir. Panelin açık olması gerekmez.",
+            "plan": "pro",
+            "href": "failover/"
+          },
+          {
+            "name": "“Tüneller arasında yük dengeleme”",
+            "text": "Tüm sağlıklı tüneller birlikte çalışır ve her yeni bağlantı “Dönüşümlü”, “En düşük gecikme” ya da “IP’ye göre sabit” yöntemiyle birine gider.",
+            "plan": "pro",
+            "href": "load-balancing/"
+          },
+          {
+            "name": "“Uçtan uca rota”nın “Test yapılandırması” ile ölçülmesi",
+            "text": "Tünelin kendisine ek olarak her tünelden gerçek bir yapılandırma da denenir; böylece kullanıcının gerçekten rotanın sonuna ulaşıp ulaşmadığı anlaşılır.",
+            "plan": "pro",
+            "href": "failover/#uçtan-uca-rotanın-test-yapılandırması-ile-ölçümü"
+          },
+          {
+            "name": "“Sağlık kontrolü”",
+            "text": "Her hizmet için kaç saniyede bir kontrol edileceğini, kaç hatadan sonra tünelin kesilmiş sayılacağını ve ana tünele dönmeden önce ne kadar bekleneceğini belirlersin.",
+            "plan": "pro",
+            "href": "failover/#sağlık-kontrolü-ayarları"
+          },
+          {
+            "name": "“Bu tünele geç”",
+            "text": "“Manuel” modda hizmetin etkin tünelini tek düğmeyle değiştirirsin.",
+            "plan": "all",
+            "href": "failover/#yedek-mi-yük-dengeleme-mi"
+          },
+          {
+            "name": "“Zamanlanmış yeniden başlatma”",
+            "text": "Bir hizmet ya da tünel belirli aralıklarla kendini yeniden başlatır.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Yeni anahtar”",
+            "text": "Bir tünelin tüm anahtarları ve parolaları tek düğmeyle değişir; portlar ve ayarlar yerinde kalır.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Kontrol portu koruması",
+            "text": "Tünelin kontrol portu yalnızca karşı sunucuya yanıt verir, başkalarını geçirmez.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "alerts",
+        "short": "Uyarı ve pano",
+        "title": "Kesintilerden haberdar ol!",
+        "lead": "Kullanıcılar sana yazmadan önce kendi Telegram botun haber verir. Sunucuların ve tünellerin durumunu da panelde canlı görürsün.",
+        "rows": [
+          {
+            "name": "Telegram’da kesinti uyarısı",
+            "text": "Sunucu kesintisi, hizmet ya da hedef adres kesintisi, otomatik geçiş, lisans ve port yönlendirme için kendi Telegram botun haber verir.",
+            "plan": "pro",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "Panele giriş uyarısı",
+            "text": "Biri panele girdiğinde kendi Telegram botun sana haber verir.",
+            "plan": "all",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "Dünya küreli “Pano”",
+            "text": "Sunucuları, tünelleri ve trafiklerini “Son olaylar”ın yanında 3B bir kürede görürsün.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Sunucuların canlı durumu",
+            "text": "Her sunucunun CPU’sunu, belleğini ve trafiğini anlık görürsün.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“İstatistikler”",
+            "text": "Her sunucunun, hizmetin, tünelin ve yönlendirmenin trafiğini son 24 saatte, 7 günde ve 30 günde görürsün.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Günlükler”",
+            "text": "Panel, düğüm ve her tünelin günlüğünü canlı ya da istediğin aralık için okur, içinde arama yaparsın.",
+            "plan": "all",
+            "href": "troubleshooting/#i̇ki-sunucunun-günlüğüne-bakma"
+          },
+          {
+            "name": "Yeni sürüm haberi",
+            "text": "“Panel güncellemesi”nde panelin daha yeni bir sürümünün çıkıp çıkmadığını görürsün.",
+            "plan": "all",
+            "href": "maintenance/#paneli-güncelleme"
+          },
+          {
+            "name": "“Destek paketi”",
+            "text": "Günlükler ve panelin durumu tek bir dosyada toplanır; desteğe gönderirsin.",
+            "plan": "all",
+            "href": "troubleshooting/#yardım-alma"
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "short": "Güvenlik ve yedek",
+        "title": "Panel güvenliği ve otomatik yedek",
+        "lead": "Her iş arkadaşına kendi izniyle ayrı bir hesap verirsin; böylece panel parolası elden ele dolaşmaz. İki adımlı giriş de var; panel ayarlarından kendisi şifreli yedek alır.",
+        "rows": [
+          {
+            "name": "Rollü “Yöneticiler”",
+            "text": "“Sahip” her şeye yetkilidir, “Operatör” sunucuları ve tünelleri yönetir, “Görüntüleyici” ise yalnızca bakar.",
+            "plan": "plus",
+            "href": "panel-admins/"
+          },
+          {
+            "name": "“Görüntüleyici”",
+            "text": "Görüntüleyici değiştirme düğmelerini hiç görmez ve günlükleri yalnızca sahibin izniyle okur.",
+            "plan": "plus",
+            "href": null
+          },
+          {
+            "name": "“İki adımlı giriş”",
+            "text": "Paroladan sonra telefonundaki kimlik doğrulama uygulamasının 6 haneli kodunu da ister.",
+            "plan": "all",
+            "href": "account/#i̇ki-adımlı-girişi-açma"
+          },
+          {
+            "name": "“Panelin otomatik yedeği”",
+            "text": "Panel her 6, 12 ya da 24 saatte kendinden yedek alır ve son birkaç kopyayı saklar.",
+            "plan": "all",
+            "href": "maintenance/#yedek-alma-ve-kontrol-etme"
+          },
+          {
+            "name": "“Yedek parolası”",
+            "text": "Yedekler şifrelenir ve parola olmadan açılmaz.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Kendi botunda yedek",
+            "text": "Yedek dosyası kendi Telegram botuna da gönderilir.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "Geçiş geçmişi",
+            "text": "Her elle ya da otomatik geçiş, zamanı ve yapan yöneticinin adıyla kaydedilir.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Dosya imzası",
+            "text": "Panel paketi, düğüm dosyası ve motorların imzası vardır; panel ve düğüm imzası doğru olmayan dosyayı kurmaz.",
+            "plan": "all",
+            "href": "install-panel/#çevrimdışı-kurulum"
+          },
+          {
+            "name": "“Kullanıcının gerçek IP’si”",
+            "text": "Varış sunucusundaki uygulama kullanıcının gerçek IP’sini görür, kaynak sunucunun IP’sini değil.",
+            "plan": "plus",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "daily",
+        "short": "Günlük işler",
+        "title": "Panelle günlük işler, hızlı ve rahat",
+        "lead": "Her sayfayı ya da sunucuyu birkaç harfle bulursun, birkaç sunucuyu birlikte yönetirsin ve paneli sevdiğin dil ve görünümle kullanırsın.",
+        "rows": [
+          {
+            "name": "Ctrl + K ile arama",
+            "text": "Her sayfayı, sunucuyu ya da hizmeti birkaç harfle bulursun; “Tünel oluştur” ve “Sunucu ekle”yi de aynı yerden çalıştırırsın.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "“Toplu işlemler”",
+            "text": "Birkaç hizmeti ya da sunucuyu birlikte seçer, topluca siler veya eşitlersin.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "7 dil",
+            "text": "Panel Farsça, İngilizce, Rusça, Çince, Türkçe, İspanyolca ve Arapçadır.",
+            "plan": "all",
+            "href": "account/"
+          },
+          {
+            "name": "Panel görünümü",
+            "text": "Koyu ya da açık temayı, “Stil”, “Ana renk”, “Metin boyutu” ve “Yoğunluk”u kendin seçersin.",
+            "plan": "all",
+            "href": "account/#panelin-görünümünü-değiştirme"
+          }
+        ]
+      }
+    ]
+  },
+  "es": {
+    "title": "Funciones de TunnelSaz",
+    "text": "Todo lo que TunnelSaz hace por ti, en siete secciones. Junto a cada función indicamos en qué plan está.",
+    "navLabel": "Secciones de funciones",
+    "columns": [
+      "Función",
+      "Qué hace",
+      "Plan"
+    ],
+    "plans": {
+      "all": "Todos los planes",
+      "pro": "Pro",
+      "plus": "Plus",
+      "finder": [
+        "3 veces en Free",
+        "Sin límite en Pro"
+      ]
+    },
+    "planNote": "Toda función que tiene Pro también está en Plus.",
+    "plansLink": "Diferencias entre planes",
+    "plansSlug": "plans",
+    "more": "Guía",
+    "examples": {
+      "install": {
+        "title": "Terminal del servidor",
+        "lines": [
+          "$ sudo tunnelsaz-panel status",
+          "Panel: active"
+        ]
+      },
+      "engines": {
+        "title": "Motores del túnel",
+        "free": [
+          "Rathole",
+          "Backhaul",
+          "GOST",
+          "Frp",
+          "Wstunnel",
+          "Phantun",
+          "PingTunnel",
+          "DNSTT"
+        ],
+        "paid": [
+          "Xray",
+          "Hysteria 2",
+          "WireGuard",
+          "Chisel"
+        ]
+      },
+      "security": {
+        "title": "Administradores",
+        "rows": [
+          [
+            "Propietario",
+            "Todo"
+          ],
+          [
+            "Operador",
+            "Servidores y túneles"
+          ],
+          [
+            "Lector",
+            "Solo lectura"
+          ]
+        ],
+        "code": "Código de inicio de sesión en dos pasos",
+        "digits": "482 913"
+      },
+      "daily": {
+        "title": "Búsqueda",
+        "query": "Finl",
+        "results": [
+          "Servidor de Finlandia",
+          "Crear túnel",
+          "Añadir servidor"
+        ]
+      },
+      "failover": {
+        "down": "Desconectado",
+        "live": "Activo"
+      }
+    },
+    "endTitle": "¿Pasamos a la instalación?",
+    "endText": "Instala el panel, conecta el primer servidor y crea un túnel. La guía de inicio paso a paso te acompaña.",
+    "start": "Empieza",
+    "startSlug": "getting-started",
+    "groups": [
+      {
+        "id": "install",
+        "short": "Instalación",
+        "title": "Instalación y puesta en marcha con un solo comando",
+        "lead": "Instalas el panel con un solo comando y conectas el resto de servidores desde el propio panel. No hacen falta archivos de configuración manuales ni comandos largos.",
+        "rows": [
+          {
+            "name": "Instalación con un solo comando",
+            "text": "El panel se instala en tu servidor con un solo comando.",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "Instalación sin conexión",
+            "text": "Si tu servidor no llega a GitHub, llevas tú mismo el archivo de instalación al servidor.",
+            "plan": "all",
+            "href": "install-panel/#instalación-sin-conexión"
+          },
+          {
+            "name": "Panel en un servidor de Irán o del extranjero",
+            "text": "Instalas el panel en el que te resulte más cómodo de los dos servidores.",
+            "plan": "all",
+            "href": "install-panel/"
+          },
+          {
+            "name": "Tres métodos de instalación del nodo",
+            "text": "Instalas el nodo de cada servidor desde el panel con «Comando del panel», «Sin conexión» o «GitHub». Cada uno tiene un comando listo para copiar.",
+            "plan": "all",
+            "href": "install-node/"
+          },
+          {
+            "name": "Menú de consola",
+            "text": "El comando `tunnelsaz` abre en el servidor un menú para hacer las tareas habituales sin memorizar comandos.",
+            "plan": "all",
+            "href": "install-panel/#comprobar-la-instalación-y-el-comando-del-panel"
+          },
+          {
+            "name": "«Ruta oculta»",
+            "text": "El panel solo se abre en una ruta aleatoria, así que su página de inicio de sesión no se encuentra desde fuera.",
+            "plan": "all",
+            "href": "configuration/"
+          },
+          {
+            "name": "«Ajustes del panel»",
+            "text": "Cambias la ruta, el puerto y el certificado HTTPS del panel desde el propio panel. Si el cambio no responde, se restauran los ajustes anteriores.",
+            "plan": "all",
+            "href": "configuration/#cambiar-la-dirección-o-el-https-del-panel"
+          },
+          {
+            "name": "«Proxy de conexión del panel»",
+            "text": "Si el panel no llega directamente a un servidor, se conecta a él a través de un proxy o de una de tus «Mis configs».",
+            "plan": "all",
+            "href": "install-node/#si-el-servidor-no-se-conectó"
+          },
+          {
+            "name": "«Actualización del nodo»",
+            "text": "El nodo de cada servidor se actualiza con un botón y con «Volver a la versión anterior» regresa a la versión previa.",
+            "plan": "all",
+            "href": "maintenance/#actualizar-los-nodos"
+          },
+          {
+            "name": "Actualización de los motores",
+            "text": "La versión nueva de los motores viene con el panel y no tienes que tocar el nodo.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Detección del país del servidor",
+            "text": "El panel encuentra solo el país de cada servidor y lo registras con «Usar este país».",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Optimización del servidor»",
+            "text": "BBR, los búferes de red y el límite de archivos abiertos se activan con un clic, y «Restaurar valores originales» lo devuelve todo a su estado inicial.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "finder",
+        "short": "Buscador de túneles",
+        "title": "Encontrar el mejor túnel entre dos servidores",
+        "lead": "No hace falta probar los motores uno por uno. El buscador de túneles los prueba todos a la vez y te dice qué túnel funciona entre tus servidores.",
+        "rows": [
+          {
+            "name": "«Buscador de túneles»",
+            "text": "Con un botón se prueban todos los túneles posibles entre dos servidores y los mejores suben al principio de la lista.",
+            "plan": "finder",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "Análisis del tráfico de cada prueba",
+            "text": "El buscador de túneles dice qué hay cerrado en la ruta y qué túnel es mejor. En Free, solo para la primera prueba.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "«Añadir este túnel a un servicio»",
+            "text": "Con un botón añades a un servicio existente el túnel que ha encontrado el buscador. En Free, con «Crear un servicio con este túnel» creas un servicio nuevo con ese mismo túnel.",
+            "plan": "pro",
+            "href": "tunnel-finder/"
+          },
+          {
+            "name": "«Prueba programada»",
+            "text": "El buscador de túneles se vuelve a ejecutar solo según el horario que definas.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "«Prueba de rendimiento»",
+            "text": "Mide el rendimiento del propio servidor y la calidad de la ruta entre dos servidores sin túnel, para que compares el antes y el después de cada cambio.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Compartir como imagen»",
+            "text": "El resultado de la prueba de rendimiento se convierte en una imagen que puedes enviar a tu grupo de Telegram.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Probar con tu propia configuración",
+            "text": "Pones tu enlace o tu suscripción en «Mis configs» y mides la conexión, la latencia y la velocidad desde cada servidor.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Buscador con configuración real",
+            "text": "En lugar de tráfico de prueba, el buscador comprueba con tu propia configuración.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "Medición de velocidad y estabilidad",
+            "text": "Ves por separado la latencia, la velocidad y las caídas de dos túneles y los comparas con justicia.",
+            "plan": "all",
+            "href": "performance/"
+          }
+        ]
+      },
+      {
+        "id": "engines",
+        "short": "Motores",
+        "title": "Más de 20 motores de túnel en un solo panel",
+        "lead": "Si un motor queda cerrado en tu ruta, pruebas otro. Ya no tienes que buscar un script distinto para cada motor y aprenderlo.",
+        "rows": [
+          {
+            "name": "Motores básicos",
+            "text": "Rathole, Backhaul, GOST (directo e inverso), Frp, Wstunnel, Paqet, Phantun, PingTunnel, DNSTT, Kernel Forward y Kernel Link.",
+            "plan": "all",
+            "href": "engines/"
+          },
+          {
+            "name": "Motores especiales",
+            "text": "Shift Tunnel y Xray (ambos directos e inversos), Hysteria 2, Chisel, WireGuard, AmneziaWG, IPX, WaterWall, WatTunnel, Paqet Plus, MasterDnsVPN, Slipstream y Rathole Plus.",
+            "plan": "pro",
+            "href": "engines/#guía-de-motores"
+          },
+          {
+            "name": "Directo e inverso",
+            "text": "O el servidor de origen se conecta al servidor de destino, o al revés. Sobre TCP, UDP, DNS e ICMP.",
+            "plan": "all",
+            "href": "engines/#túnel-directo-o-inverso"
+          },
+          {
+            "name": "IPv6",
+            "text": "Puedes crear el túnel sobre IPv6 entre dos servidores.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Opciones avanzadas de cada motor",
+            "text": "Los ajustes principales de cada motor están en la sección avanzada del formulario.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Xray detrás de CDN",
+            "text": "El túnel Xray también funciona detrás de un CDN y tú defines el Host, la ruta, el SNI y el fingerprint.",
+            "plan": "pro",
+            "href": "engine-guides/xray/"
+          },
+          {
+            "name": "«Cadena de túneles»",
+            "text": "El tráfico pasa por varios servidores en cadena, hasta 5 servidores.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "«Reenvío de puertos»",
+            "text": "Envías un puerto o un rango de puertos a otro lugar sin túnel, con un límite de datos y de tiempo.",
+            "plan": "all",
+            "href": "port-forward/"
+          },
+          {
+            "name": "«Dirección de escucha»",
+            "text": "Cada puerto de entrada puede abrirse en todas las direcciones del servidor de origen o solo en una.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Acceso solo con SOCKS5»",
+            "text": "Los puertos y los reenvíos solo se abren con nombre de usuario y contraseña de SOCKS5.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "Página «Protocolos»",
+            "text": "Ves juntos todos los motores y métodos de transporte con una explicación breve.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "failover",
+        "short": "Respaldo y balanceo de carga",
+        "title": "¿Se cayó el túnel? Los usuarios pasan solos al túnel de respaldo",
+        "lead": "No hace falta estar pendiente del sistema. Si el túnel principal se cae, el nodo lleva solo a los usuarios al siguiente túnel y, cuando el principal se recupera, los devuelve.",
+        "rows": [
+          {
+            "name": "Los túneles funcionan incluso sin el panel",
+            "text": "El nodo mantiene los túneles en pie por sí mismo, incluso cuando el panel está apagado o no llega al servidor.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Ruta de respaldo automática»",
+            "text": "Si el túnel principal se cae, el nodo del servidor de origen lleva a los usuarios al siguiente túnel operativo y, cuando el principal se recupera, los devuelve. No hace falta que el panel esté encendido.",
+            "plan": "pro",
+            "href": "failover/"
+          },
+          {
+            "name": "«Balanceo de carga entre túneles»",
+            "text": "Todos los túneles operativos trabajan juntos y cada conexión nueva va a uno de ellos según el método «Por turnos», «Menor latencia» o «Fijo por IP».",
+            "plan": "pro",
+            "href": "load-balancing/"
+          },
+          {
+            "name": "Medición de la «Ruta completa» con una «Configuración de prueba»",
+            "text": "Además del propio túnel, se prueba una configuración real a través de cada túnel para saber si el usuario llega de verdad hasta el final de la ruta.",
+            "plan": "pro",
+            "href": "failover/#medir-la-ruta-completa-con-una-configuración-de-prueba"
+          },
+          {
+            "name": "«Comprobación de estado»",
+            "text": "Defines para cada servicio cada cuántos segundos se comprueba, después de cuántos errores se considera caído el túnel y cuánto espera para volver al túnel principal.",
+            "plan": "pro",
+            "href": "failover/#ajustes-de-comprobación-de-estado"
+          },
+          {
+            "name": "«Cambiar a este túnel»",
+            "text": "En el modo «Manual» cambias con un botón el túnel activo del servicio.",
+            "plan": "all",
+            "href": "failover/#respaldo-o-balanceo-de-carga"
+          },
+          {
+            "name": "«Reinicio programado»",
+            "text": "Un servicio o un túnel se vuelve a levantar solo cada cierta cantidad de minutos.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Nueva clave»",
+            "text": "Todas las claves y contraseñas de un túnel cambian con un botón y los puertos y ajustes se quedan donde están.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Protección del puerto de control",
+            "text": "El puerto de control del túnel solo responde al servidor del otro lado y no deja pasar a los demás.",
+            "plan": "all",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "alerts",
+        "short": "Avisos y panel de control",
+        "title": "¡Entérate de las caídas!",
+        "lead": "Antes de que los usuarios te escriban, tu propio bot de Telegram te avisa. Además ves en directo el estado de los servidores y los túneles en el panel.",
+        "rows": [
+          {
+            "name": "Aviso de caída en Telegram",
+            "text": "Tu bot de Telegram te avisa de la caída de un servidor, de un servicio o de la dirección objetivo, del cambio automático, de la licencia y de los reenvíos de puertos.",
+            "plan": "pro",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "Aviso de inicio de sesión en el panel",
+            "text": "Cuando alguien entra en el panel, tu bot de Telegram te avisa.",
+            "plan": "all",
+            "href": "telegram-alerts/"
+          },
+          {
+            "name": "«Panel de control» con globo terráqueo",
+            "text": "Ves los servidores, los túneles y su tráfico sobre un globo terráqueo en 3D, junto a los «Eventos recientes».",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Estado en directo de los servidores",
+            "text": "Ves al instante la CPU, la memoria y el tráfico de cada servidor.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Estadísticas»",
+            "text": "Ves el tráfico de cada servidor, servicio, túnel y reenvío en las últimas 24 horas, 7 días y 30 días.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Registros»",
+            "text": "Lees en directo o en el intervalo que quieras los registros del panel, del nodo y de cada túnel, y los buscas.",
+            "plan": "all",
+            "href": "troubleshooting/#ver-el-registro-de-los-dos-servidores"
+          },
+          {
+            "name": "Aviso de versión nueva",
+            "text": "En «Actualización del panel» ves si ha salido una versión nueva del panel.",
+            "plan": "all",
+            "href": "maintenance/#actualizar-el-panel"
+          },
+          {
+            "name": "«Paquete de soporte»",
+            "text": "Los registros y el estado del panel se reúnen en un archivo para que lo envíes a soporte.",
+            "plan": "all",
+            "href": "troubleshooting/#pedir-ayuda"
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "short": "Seguridad y copias de seguridad",
+        "title": "Seguridad del panel y copia de seguridad automática",
+        "lead": "Das a cada compañero una cuenta propia con sus permisos, para que la contraseña del panel no pase de mano en mano. También tienes inicio de sesión en dos pasos y el panel hace por sí mismo copias de seguridad cifradas de tus ajustes.",
+        "rows": [
+          {
+            "name": "«Administradores» con rol",
+            "text": "El «Propietario» lo puede todo, el «Operador» gestiona servidores y túneles y el «Lector» solo mira.",
+            "plan": "plus",
+            "href": "panel-admins/"
+          },
+          {
+            "name": "«Lector»",
+            "text": "El lector no ve siquiera los botones de cambio y solo lee los registros con permiso del propietario.",
+            "plan": "plus",
+            "href": null
+          },
+          {
+            "name": "«Inicio de sesión en dos pasos»",
+            "text": "Después de la contraseña, también pide el código de 6 dígitos de la app de autenticación de tu móvil.",
+            "plan": "all",
+            "href": "account/#activar-el-inicio-de-sesión-en-dos-pasos"
+          },
+          {
+            "name": "«Copia de seguridad automática del panel»",
+            "text": "El panel hace una copia de seguridad de sí mismo cada 6, 12 o 24 horas y guarda las últimas copias.",
+            "plan": "all",
+            "href": "maintenance/#crear-y-comprobar-una-copia-de-seguridad"
+          },
+          {
+            "name": "«Contraseña de la copia de seguridad»",
+            "text": "Las copias se cifran y no se abren sin la contraseña.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Copia de seguridad en tu propio bot",
+            "text": "El archivo de la copia de seguridad también se envía a tu propio bot de Telegram.",
+            "plan": "pro",
+            "href": null
+          },
+          {
+            "name": "Historial de cambios de túnel",
+            "text": "Cada cambio manual o automático se registra con su hora y el nombre del administrador que lo hizo.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "Firma de los archivos",
+            "text": "El paquete del panel, el archivo del nodo y los motores llevan firma, y el panel y el nodo no instalan un archivo sin la firma correcta.",
+            "plan": "all",
+            "href": "install-panel/#instalación-sin-conexión"
+          },
+          {
+            "name": "«IP real del usuario»",
+            "text": "La aplicación del servidor de destino ve la IP real del usuario, no la IP del servidor de origen.",
+            "plan": "plus",
+            "href": null
+          }
+        ]
+      },
+      {
+        "id": "daily",
+        "short": "Uso diario",
+        "title": "El trabajo diario con el panel, rápido y cómodo",
+        "lead": "Encuentras cualquier página o servidor con unas letras, gestionas varios servidores a la vez y ves el panel en el idioma y el aspecto que prefieras.",
+        "rows": [
+          {
+            "name": "Búsqueda con Ctrl + K",
+            "text": "Encuentras cualquier página, servidor o servicio con unas letras y también lanzas «Crear túnel» y «Añadir servidor» desde ahí.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "«Acciones en lote»",
+            "text": "Seleccionas varios servicios o servidores a la vez y los eliminas o los sincronizas juntos.",
+            "plan": "all",
+            "href": null
+          },
+          {
+            "name": "7 idiomas",
+            "text": "El panel está en persa, inglés, ruso, chino, turco, español y árabe.",
+            "plan": "all",
+            "href": "account/"
+          },
+          {
+            "name": "Aspecto del panel",
+            "text": "Eliges tú mismo el tema oscuro o claro y el «Estilo», el «Color principal», el «Tamaño del texto» y la «Densidad».",
+            "plan": "all",
+            "href": "account/#cambiar-la-apariencia-del-panel"
+          }
+        ]
+      }
+    ]
+  }
+}

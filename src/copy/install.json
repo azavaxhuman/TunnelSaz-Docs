@@ -1,0 +1,6 @@
+{
+  "panelOnlineCommand": "bash <(curl -fsSL https://github.com/azavaxhuman/TunnelSaz/releases/latest/download/get.sh)",
+  "releasePageUrl": "https://github.com/azavaxhuman/TunnelSaz/releases",
+  "telegramChannel": "@TunnelSaz",
+  "releasePublicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAwFl2nClZRXTeV+vPITk0VsQilDL+J0C0YHgiDiixmdo=\n-----END PUBLIC KEY-----"
+}

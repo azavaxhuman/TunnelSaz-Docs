@@ -1,0 +1,27 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import NavIcon from './sidebar/NavIcon.astro';
+import { groupIcon, linkIcon, slugOf } from '../sidebar.mjs';
+const { entry: { data: entry }, locale, sidebar } = Astro.locals.starlightRoute;
+const base = import.meta.env.BASE_URL;
+const home = base + (locale ? locale + '/' : '');
+const section: Record<string, string> = { root: 'مستندات', en: 'Documentation', 'zh-cn': '文档', ru: 'Документация', tr: 'Belgeler', es: 'Documentación', ar: 'التوثيق' };
+type Entry = (typeof sidebar)[number];
+const hasCurrent = (item: Entry): boolean => (item.type === 'link' ? item.isCurrent : item.entries.some(hasCurrent));
+const group = sidebar.find((item) => item.type === 'group' && hasCurrent(item));
+---
+{entry.template !== 'splash' && (
+  <div class="ts-article-title">
+    <span class="ts-tile ts-article-icon"><NavIcon name={linkIcon(slugOf(Astro.url.pathname, locale))} class="ts-tile-icon" size={26} draw /></span>
+    <div>
+      <p class="ts-article-path">
+        <a href={home}>{section[locale ?? 'root']}</a>
+        {group && <><NavIcon name="ChevronRight" class="ts-article-sep" size={14} /><NavIcon name={groupIcon(group.label)} class="ts-article-group" size={14} /><span>{group.label}</span></>}
+      </p>
+      <Default />
+    </div>
+  </div>
+)}
+<script>
+  import '../motion/page';
+</script>

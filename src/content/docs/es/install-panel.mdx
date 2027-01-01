@@ -1,0 +1,126 @@
+---
+title: Instalar el panel
+description: Instale el panel de TunnelSaz con un comando en el servidor de Irán y acceda a él.
+---
+
+import Release from '../../../components/Release.astro';
+import ReleaseVerify from '../../../components/ReleaseVerify.astro';
+
+Con esta página instala el panel de TunnelSaz en el servidor de Irán (`IP_IR`) y accede a él. La forma más sencilla es un comando y tarda unos minutos.
+
+## Requisitos previos
+
+- Un servidor con Ubuntu 22.04, 24.04 o 26.04, o Debian 12 o 13.
+- Acceso `root` a ese servidor. `root` es el usuario administrador completo del servidor, quien tiene permiso para instalar cualquier programa.
+
+:::tip[¿Cómo entro al servidor?]
+Se conecta al servidor con `ssh`, es decir, una terminal que está en su computadora pero ejecuta los comandos en el servidor. En la terminal de Linux y macOS o en PowerShell de Windows 10 y 11 escriba esto y cambie `IP_IR` por la IP de su servidor de Irán. La primera vez hace una pregunta `yes/no` cuya respuesta es `yes`. Después pide la contraseña de `root`, que normalmente viene en el correo de compra del servidor o en el panel de la empresa del servidor. Si ha configurado una clave SSH para entrar, no pide contraseña. Al escribir la contraseña no se muestra nada y esto es normal.
+
+```sh
+ssh root@IP_IR
+```
+
+¿No sabe qué sistema operativo tiene el servidor? Después de entrar, escriba `cat /etc/os-release`. La línea `PRETTY_NAME` indica el nombre y la versión.
+:::
+
+## Instalación en línea (recomendada)
+
+Ejecute este comando con el usuario `root` en el servidor de Irán.
+
+<Release name="panelOnlineCommand" as="code" />
+
+Si ha entrado con otro usuario, primero escriba `sudo -i`. Con otro usuario, el comando se detiene con `run get.sh as root` y no instala nada.
+
+El comando toma el paquete adecuado para el servidor de la página de versiones oficial, comprueba su firma y su hash y luego ejecuta el instalador. El hash (hash) es la huella digital de un archivo y si cambia aunque sea una letra, el archivo cambia. La firma significa que el propio TunnelSaz ha confirmado que esa huella pertenece a su archivo. Si la comprobación falla, no se instala nada.
+
+El instalador hace varias preguntas. Pulse Enter en todas para tomar la respuesta que viene entre corchetes. El significado de cada pregunta está en [Preguntas del instalador](#preguntas-del-instalador). Después vaya a [Después de la instalación](#después-de-la-instalación).
+
+## Instalación sin conexión
+
+Este método es para cuando el servidor de Irán no llega a la página de versiones.
+
+1. Tome estos tres archivos de la página de versiones oficial (<Release name="releasePageUrl" />) o del canal oficial de Telegram de TunnelSaz (<Release name="telegramChannel" as="channel" />): `tunnelsaz-panel-<VERSION>-linux-amd64.tar.gz`, `SHA256SUMS` y `SHA256SUMS.sig`. No obtenga el archivo de ningún otro lugar. La mayoría de los servidores son `amd64`. Si no está seguro, consulte [Arquitectura del servidor](#arquitectura-del-servidor).
+1. Envíe los tres archivos al servidor de Irán. Ejecute este comando en su propia computadora, en la carpeta donde están los archivos. Solo cambie `IP_IR` por la IP de su servidor de Irán. `scp` copia el archivo por el mismo `ssh` y pide la contraseña de `root` del servidor. En Windows ejecútelo en PowerShell y primero vaya a la carpeta de los archivos con el comando `cd`, por ejemplo `cd Downloads`.
+
+   ```sh
+   scp tunnelsaz-panel-*.tar.gz SHA256SUMS SHA256SUMS.sig root@IP_IR:/root/
+   ```
+
+1. No omita este paso. El archivo que obtiene de Telegram u otro lugar puede haber sido manipulado. Este comando comprueba con la clave pública de TunnelSaz, que está aquí mismo en la guía y no junto con los archivos, que el propio TunnelSaz firmó la lista de hashes y que el paquete coincide con esa lista. Si cambia aunque sea un byte del paquete, la comprobación falla. Ejecute el comando con el usuario `root` en el servidor de Irán.
+
+   <ReleaseVerify file="tunnelsaz-panel-[^ ]*\.tar\.gz" />
+
+   Continúe solo cuando la última línea de la salida sea `OK: the files are genuine`.
+
+1. Ejecute el instalador.
+
+   ```sh
+   cd /root && tar -xzf tunnelsaz-panel-*.tar.gz && cd tunnelsaz-panel-*/ && ./install.sh
+   ```
+
+   Responda a las preguntas como en la instalación en línea: pulse Enter en todas.
+
+## Después de la instalación
+
+1. Al final, el instalador muestra un cuadro con `Panel address`, `User name` y `Password`. Esta cuenta es la propietaria del panel y la creó el propio instalador. Si no escribió la contraseña usted mismo, anótela ahora en un lugar seguro, porque no se mostrará de nuevo.
+1. Abra `Panel address` completo en el navegador, con su última parte. Sin esa parte, la página de inicio de sesión no se abre.
+1. El navegador da un aviso de seguridad, por ejemplo Chrome dice `Your connection is not private`. La razón es que el certificado predeterminado del panel es autofirmado, es decir, el panel lo creó y ninguna empresa lo verificó. Para su propio panel esto no es un problema. Para mayor tranquilidad, pulse `Not secure` junto a la dirección, abra los detalles del certificado (certificate) y compare su huella `SHA-256` con `TLS certificate SHA-256` en la salida de la instalación. Si coinciden, pulse `Advanced` y luego `Proceed`.
+1. Entre con `User name` y `Password`.
+
+![Página de inicio de sesión del panel con los campos de nombre de usuario y contraseña](../../../assets/shots/es/install-panel.png)
+
+El instalador también ha puesto un nodo en este mismo servidor, así que el servidor de Irán ya aparece «Conectados» en la página «Servidores».
+
+## Avanzado
+
+### Preguntas del instalador
+
+- **Nombre de usuario y contraseña del administrador:** la cuenta propietaria con la que entra al panel. Con Enter se crea una contraseña aleatoria.
+- **Puerto HTTPS:** el puerto en el que se abre el panel en el navegador. Con Enter se elige un puerto libre aleatorio.
+- **Ruta del panel:** una palabra secreta al final de la dirección del panel, para que quien solo sabe la IP del servidor no encuentre la página de inicio de sesión.
+- **Certificado:** el certificado HTTPS protege la conexión del navegador al panel. La opción 1, certificado autofirmado, funciona sin dominio. Para un dominio y un certificado válido, consulte [HTTPS del panel](../configuration/#https-del-panel).
+
+### Opciones del comando de instalación
+
+Ambos métodos de instalación aceptan las opciones del instalador. En la instalación en línea añádalas al final del comando y en la instalación sin conexión al final de `./install.sh`. Algunas opciones de uso frecuente:
+
+| Opción | Qué hace |
+| --- | --- |
+| `--port 8443` | Define de antemano el puerto HTTPS del panel. |
+| `--path NAME` | Define la ruta secreta del panel: de 8 a 64 letras, dígitos, `-` o `_`. |
+| `--admin-user NAME` | Define el nombre de usuario de la cuenta propietaria. |
+| `--no-local-node` | No instala un nodo en el servidor del panel. |
+| `--tls letsencrypt` | Para un dominio obtiene un certificado gratuito de Let's Encrypt. El instalador pregunta el dominio y el resto. |
+| `--non-interactive` | No hace ninguna pregunta y da error con todo lo que falte. |
+
+Solo en la instalación en línea, `--version 1.2.0` instala esa versión en lugar de la más reciente. La lista completa de opciones se ve con `./install.sh --help` en la carpeta del paquete.
+
+### Arquitectura del servidor
+
+Ejecute este comando en el servidor. Para `x86_64` tome el paquete `amd64` y para `aarch64` o `arm64` el paquete `arm64`. La instalación en línea detecta la arquitectura por sí sola.
+
+```sh
+uname -m
+```
+
+### Comprobar la instalación y el comando del panel
+
+```sh
+sudo tunnelsaz-panel status
+```
+
+La línea `Panel:` debe estar `active` y la línea `Local node:` muestra el nodo de este mismo servidor. `tunnelsaz` es el nombre corto de este comando y ambos nombres hacen lo mismo. Esta guía escribe `tunnelsaz-panel` en todas partes.
+
+### Qué se instala y dónde
+
+El paquete del panel trae todas sus dependencias, así que en el servidor no hace falta Docker, pip ni Node.js. Los ajustes se guardan en `/etc/tunnelsaz` y los datos en `/var/lib/tunnelsaz`. La carpeta `/var/lib/tunnelsaz/ca` contiene la clave CA del panel, es decir, la clave con la que el panel reconoce a sus nodos. Haga [una copia de seguridad](../maintenance/) de ella y guarde una copia fuera del servidor.
+
+### Problemas comunes
+
+- **La comprobación del paquete da error.** No instale el paquete. Compruebe que el paquete, `SHA256SUMS` y `SHA256SUMS.sig` son de la misma versión y que obtuvo los archivos solo de la página de versiones oficial o del canal oficial.
+- **La página de inicio de sesión no se abre o ve el error `404`.** Vea la dirección completa del panel con `sudo tunnelsaz-panel path show` y abra esa misma. Si el navegador sigue sin conectar con el servidor, revise el puerto HTTPS en el cortafuegos.
+- **El panel no arranca después de la instalación.** Lea la salida de la instalación y el registro del panel con `sudo tunnelsaz-panel logs`.
+
+## Siguiente paso
+
+[Instale el nodo en el servidor extranjero y conéctelo al panel](../install-node/).

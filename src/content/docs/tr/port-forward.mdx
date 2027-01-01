@@ -1,0 +1,61 @@
+---
+title: Port yönlendirme
+description: Bir portu ya da birkaç portu bir sunucudan doğrudan hedef adrese ve hedef porta gönderin.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+Bu sayfa, bir sunucunun bir ya da birkaç portunu tünel olmadan doğrudan bir hedef adrese nasıl göndereceğinizi anlatır. Port yönlendirmeyle bir sunucu portu açar ve trafiği doğrudan hedef adrese ve hedef porta gönderir. Örneğin İran sunucusu `18080` portunu açar ve trafiği `IP_KHAREJ` adresine, `8080` portuna gönderir. Panele bağlı tek bir sunucu yeterlidir; hedef adreste düğüm gerekmez. Port yönlendirme trafiği kendisi şifrelemez.
+
+<Lab scene="forward" />
+
+:::tip[Port yönlendirme ile tünelin farkı nedir?]
+Port yönlendirme, mektubu olduğu gibi yeni adrese götüren bir postacı gibidir. Tünel ise mektubu önce başka bir zarfa koyar ve kendi yolundan götürür. Yönlendirme daha basit ve daha hızlıdır ve düğümlü yalnızca bir sunucu ister, ama trafiğin biçimini değiştirmez. İki sunucu arasındaki doğrudan rota iyi çalışıyorsa yönlendirme yeterlidir.
+:::
+
+## Ön koşullar
+
+- Portu açan sunucu panele bağlı olsun.
+- Aynı sunucu hedef adrese ve hedef porta ulaşabilsin.
+- Giriş portu boş olsun ve kullanıcı ona erişebilsin.
+
+## Yönlendirme oluşturma
+
+1. “Port yönlendirme” sayfasını açın ve “Yeni port yönlendirme” düğmesine basın.
+1. “Ad” ve “Sunucu” alanlarını belirleyin.
+1. “Protokol” alanında uygulamanın protokolünü seçin.
+1. “Sunucu portu” alanını doldurun. Bir aralık giriyorsanız “Hedef port” aralığı aynı sayıda port içermelidir. Örneğin “Sunucu portu” `20000-20009` ve “Hedef port” `30000-30009` demek, 10 porttan 10 porta demektir: `20000`’den `30000`’e, `20001`’den `30001`’e ve böyle sona kadar.
+1. “Hedef adres” ve “Hedef port” alanlarını doldurun.
+1. Gerekirse “Yönlendirme yöntemi”ni değiştirin. “Otomatik” ile sunucuda `nftables` varsa panel onu kullanır. Yoksa GOST kullanır. `nftables` Linux’un bir parçasıdır ve trafiği ayrı bir program olmadan taşır; bu yüzden daha hızlıdır. Emin değilseniz “Otomatik” seçeneğini bırakın.
+1. “Kural oluştur” düğmesine basın.
+
+![“Yeni port yönlendirme” penceresi, bir giriş portu ve bir hedef portla](../../../assets/shots/tr/port-forward.png)
+
+Bu görseldeki IP örnektir. Siz kendi sunucunuzun IP adresini yazın.
+
+### Veri kotası ve süre
+
+“Veri kotası (GB)” alanını doldurursanız indirme ve yükleme birlikte sayılır. “Bitiş tarihi”ni takvimden seçin ya da “30 gün” gibi hazır bir düğmeye basın. Boş kalırsa yönlendirme sona ermez. Kullanım üç yöntemde de kesin sayılır. Kota dolunca yönlendirme en geç 10 saniye içinde kapanır. `nftables` ile bu saniyelerde fazla trafiği Linux'un kendisi de tutar, bu yüzden veri kotası için daha iyi seçimdir.
+
+## Sonucu kontrol etme
+
+Kullanıcı tarafından sunucu portuna bağlanın ve uygulamanın yanıtına bakın. Yönlendirmenin durumu da “Port yönlendirme” sayfasında gösterilir.
+
+“Hedef adres yanıt vermiyor” iletisini görürseniz, yönlendirmeyi çalıştıran sunucunun üzerinden aynı hedef adrese ve porta bağlanın. Uygulama o sunucudan yanıt veriyorsa giriş portunu ve güvenlik duvarını kontrol edin.
+
+“Kullanım” altında indirme ve yükleme ayrı gösterilir. Bu, kullanıcının uygulamasının gerçekten gönderdiği ya da aldığı miktardır; ağın eklediği veriler dahil değildir. Yanında “Yaklaşık” görürseniz sunucunun kesin sayacı şu anda yanıt vermiyor ya da sunucuda `nftables` yok demektir. Sayaç dönene kadar sayı, yönlendirme programının toplam trafiğinden hesaplanır.
+
+Her yönlendirmenin “Kullanım grafiği” düğmesi kullanımını zaman içinde gösterir. “Kullanım” sekmesi, seçtiğiniz aralık için tüm yönlendirmelerin toplam kullanımını gösterir.
+
+Protokolü yalnızca UDP olan yönlendirmede “Durum ölçülmüyor” yazısını görürsünüz. Nedeni teknik bir sınırdır ve [tünel sorunlarını giderme](../troubleshooting/tunnels/#durum-ölçülmüyor) sayfasında ayrıntılı anlatılır. Veri sayımı ve kota buna bağlı değildir.
+
+## SOCKS5 ağ geçidi ve yapılandırmayla test
+
+- Yalnızca kullanıcı adı ve parolası olan birinin yönlendirme portundan geçmesini istiyorsanız “Yalnızca SOCKS5 ile giriş” seçeneğini açın ([SOCKS5 ağ geçidi](../socks/)).
+- Yönlendirmenin hedef adresi bir v2ray sunucusuysa yönlendirme menüsündeki “Yapılandırmayla test et” seçeneği, kullanıcının bu yoldan hangi hızı alacağını söyler ([Config’lerim ve tünel testi](../configs/#yapılandırmalarla-yapılabilecek-diğer-işler)).
+
+İkisi de Pro ve Plus planlarında yer alır.
+
+## Sonraki adım
+
+Trafiğin şifrelenmesi ya da başka bir sunucudan geçmesi gerekiyorsa yönlendirme yerine [ilk tüneli oluşturun](../quickstart/).

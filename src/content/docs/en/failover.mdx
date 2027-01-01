@@ -1,0 +1,125 @@
+---
+title: Automatic backup route
+description: If a service's main tunnel goes down, users automatically move to the next tunnel and go back when the main tunnel is healthy again.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+If a service's main tunnel goes down, users automatically move to the next tunnel. After reading this page, you can set a backup tunnel for a service, know exactly when and how the tunnel switches, and tune the “Health check” numbers to your needs. The English name for this is failover.
+
+<Lab scene="failover" />
+
+## Backup or load balancing?
+
+Every service that has more than one tunnel has three modes: “Manual”, “Automatic backup route” and “Load balancing across tunnels”. This table says the difference between the two automatic modes:
+
+| | Automatic backup route | Load balancing across tunnels |
+| --- | --- | --- |
+| Which tunnel carries traffic? | Only the first healthy tunnel. The rest are on and waiting | All healthy tunnels together. Each new connection goes to one of them |
+| When a tunnel goes down | The service moves to the next healthy tunnel | The down tunnel is set aside and the rest carry on |
+| Open connections during a switch | They are cut and the user reconnects (with a “Test config” they stay) | They stay on the previous tunnel |
+| Good for | When you have one good tunnel and the second tunnel is only for a rainy day | When you have several good tunnels and do not want all the load on one |
+| Plan | Pro and Plus | Pro and Plus |
+
+In neither mode does the tunnel change over time. There is no mode like “a tunnel every 10 minutes”. In the backup route, the tunnel changes only when it fails or the main tunnel becomes healthy. Load balancing is in [Load balancing across tunnels](../load-balancing/).
+
+In “Manual” mode, one tunnel always carries the traffic and does not change until you click “Switch to this tunnel” on another tunnel's card. This is the default mode and the only mode in the Free plan.
+
+## Who changes the tunnel?
+
+The node on the source server, not the panel. The node is the TunnelSaz program on each server. The Iran server's node checks tunnel health itself and switches the tunnel itself. So if the panel is off or cannot reach the Iran server, the backup route still works. The panel only gives the settings to the node and shows the history.
+
+The backup route is a paid feature and, like the other paid features, depends on [online license verification](../license/). If the license does not include this feature, the node runs the service like manual mode and the panel shows this message: “The automatic backup route is on, but the current license does not include it. The source server keeps only the preferred tunnel, like in manual mode.”
+
+## Prerequisites
+
+- A Pro or Plus license. See [Plans](../plans/).
+- A service with at least two tunnels. For the second tunnel, open the service details on the “Tunnels” page and click “Add tunnel”. The second tunnel is better with a different engine or transport method, so that if one method is blocked, the second is still open.
+- Each tunnel works on its own. Before turning on the automatic mode, test each one once with “Switch to this tunnel”.
+
+## Turn on the backup route
+
+1. On the “Tunnels” page, open the service's three-dot menu and click “Service mode”.
+1. In “Mode”, choose “Automatic backup route”.
+1. In “Tunnel order”, put the main tunnel at the top of the list. Change the order by dragging or with the up and down buttons. The first tunnel is the “Preferred tunnel” and the rest are backups in that order.
+1. If needed, change the “Health check” numbers. To start, the defaults are good.
+1. Click “Save”.
+
+![The “Service mode” window with “Automatic backup route”, “Tunnel order” and “Health check”](../../../assets/shots/en/failover.png)
+
+Now next to the service name it says “Mode: Automatic backup route”. On the tunnel cards, the tunnel that currently carries traffic has the “Current route” label. When the service has moved to a backup tunnel, the first tunnel gets the “Preferred tunnel” label so it is clear where the service will return later.
+
+## What exactly happens?
+
+These numbers are the defaults, and you change them in the next section.
+
+1. **Check:** the Iran server's node sends a small message to the foreign server's node through each tunnel every 5 seconds and waits up to 4 seconds for an answer. This is like taking a pulse. In its answer, the foreign server's node says whether the target address is reachable too.
+1. **Down:** if no answer comes 3 times in a row, the tunnel becomes “Disconnected”. If the tunnel works but the app on the target address does not answer, the tunnel becomes “Target address unreachable”. Both mean this tunnel does not get the user anywhere. So with the defaults, a tunnel going down is noticed about 15 seconds later.
+1. **Moving to backup:** the node moves the service to the first “Healthy” tunnel in the list. It never moves the service to a tunnel that is not healthy. If no tunnel is healthy, the service stays on the same tunnel.
+1. **Open connections:** the previous tunnel releases the service's ports and the new tunnel takes them. Connections that were open are cut and the user's app reconnects. Most apps, such as browsers and V2Ray apps, reconnect on their own.
+1. **If the new tunnel does not start:** for example because another program has taken the service port, the node goes back to the previous tunnel and “Rolled back” is recorded in the history. It tries again after at least 5 minutes.
+1. **Gap between two switches:** two automatic switches of a service are at least one minute apart, so a tunnel that keeps going up and down does not keep moving the service.
+1. **Going back to the main tunnel:** the down tunnel becomes “Healthy” again after 2 correct answers in a row. When the preferred tunnel stays healthy for 300 seconds, meaning 5 minutes, the node moves the service back to it. This return also cuts the open connections once.
+
+Example with the default numbers: the service is on tunnel 1 (Rathole). At 10:00:00 the path of tunnel 1 closes. At 10:00:15 three messages are left unanswered and tunnel 1 is “Disconnected”, so the service moves to tunnel 2 (GOST) and users reconnect. At 10:20 the path of tunnel 1 opens and the next two messages get answers. At 10:25, after 5 minutes of health, the service returns to tunnel 1.
+
+## “Health check” settings
+
+This section is in the same “Service mode” window and is shown only when you have chosen one of the two automatic modes. Each service has its own numbers.
+
+| Field | Default | Range | Meaning |
+| --- | --- | --- | --- |
+| “Check interval (seconds)” | 5 | 3 to 120 | How often, in seconds, a check message passes through each tunnel |
+| “Failures before down” | 3 | 1 to 10 | How many unanswered messages in a row until the tunnel becomes “Disconnected” |
+| “Successes before healthy” | 2 | 1 to 10 | How many correct answers in a row until a down tunnel becomes “Healthy” again. A tunnel that has just started and is still “Checking” becomes healthy with the first correct answer |
+| “Wait before going back to the main tunnel (seconds)” | 300 | 30 to 3600 | How long the preferred tunnel must stay healthy before the service returns to it. Only in the backup route |
+| “Do not go back to the main tunnel after switching to a backup” | Off | | If on, the service stays on the backup tunnel until you change it yourself. Only in the backup route |
+
+“Restore defaults” returns everything to the numbers in the table. In UDP services the target address is checked too: if the target address answers that the port is closed, the tunnel becomes “Target address unreachable”.
+
+:::tip[How should I choose these numbers?]
+The time to notice a failure is roughly “Check interval” times “Failures before down”. With 5 and 3 that is 15 seconds. If you want to move to the backup faster, set the interval to 3: 9 seconds. But if your path sometimes stalls for a second or two, a very low number makes the service switch for no reason. In that case raise “Failures before down”. If the main tunnel keeps going down and up and you do not want the service to return every time, raise “Wait before going back” or turn the return off.
+:::
+
+The check message every few seconds is a short connection and does not count as traffic of the service.
+
+Every engine and transport is checked, except in one case: a Kernel Forward tunnel for a UDP-only service whose target address is not on the destination server itself. The panel marks this tunnel “Health not measured”. The node cannot see such a tunnel go down, and it never moves the service to it on its own, so use another tunnel as the backup. The technical reason is in [tunnel troubleshooting](../troubleshooting/tunnels/#health-not-measured).
+
+## Checking the “Full path” with a “Test config”
+
+The normal check only says the tunnel is open to the foreign server and the app on the target address accepts the connection. Sometimes all of this is true but the user still cannot connect, for example because the user's V2Ray config does not work over that path. For such a service you can set a “Test config”.
+
+1. Add the config in “My configs”.
+1. On the “Tunnels” page, click “Edit” on the service and choose that config in “Test config”.
+1. Save.
+
+Now, each time after checking the tunnel itself, the Iran server's node also sends a short HTTP request with this same config through each tunnel. On each tunnel's card, the status has two parts: “Tunnel” for the tunnel itself and “Full path” for the path all the way to the end, with that same config. A tunnel carries traffic only when both parts are healthy. “Full path” uses the same “Failures before down” and “Successes before healthy” numbers.
+
+A few notes:
+
+- This check is only in the automatic modes, only for a service that has TCP, and only in Pro and Plus. A UDP-only service does not take a test config.
+- Xray must be installed on the Iran server, because the node runs the config with it.
+- If the full path is not checked, for example because the config was deleted from “My configs” or Xray is not installed, the panel shows the reason and the tunnel is judged only by its own check. A path that was not checked never sets a tunnel aside. Only a path that was checked and did not work counts.
+- With a test config, switching the tunnel is done by a rule in the Linux kernel, not by restarting the tunnels. So open connections stay on the previous tunnel and only new connections go to the new tunnel. Because no tunnel is restarted, “Rolled back” does not happen either and the one-minute gap between two switches does not apply. The wait before going back to the main tunnel is the same as before.
+- Setting or clearing a test config on a service that is in the backup route restarts the service's tunnels once.
+
+## History and Telegram alert
+
+In each service's details, “Switch history” shows all the moves: from which tunnel to which tunnel, why, and the result, meaning “Done”, “Rolled back” or “Failed”. A manual switch has the name of the admin who made it. The automatic reasons are these:
+
+- “Automatic switch, because the tunnel went down”
+- “Automatic switch, back to the preferred tunnel”
+
+The “Recent events” card on the dashboard shows the same things for all services. The node keeps the last 100 events itself. So if the panel has been off for a while, the events of that period are seen in the history after the panel connects.
+
+If [Telegram alert](../telegram-alerts/) is on, the “Automatic switches and load balancing” group sends messages like these. The service name in these examples is `web`:
+
+- Service “web” automatically moved from tunnel 1 (rathole/tcp) to tunnel 2 (gost/tls): the previous tunnel was not healthy.
+- Service “web” automatically moved from tunnel 2 (gost/tls) to tunnel 1 (rathole/tcp): the main tunnel is healthy again.
+- The automatic switch of service “web” from tunnel 1 (rathole/tcp) to tunnel 2 (gost/tls) did not happen and was rolled back.
+
+The panel sends these messages when it gets the event from the node. If the panel is off, the switch happens but its message arrives after the panel turns on. The switch alert is in Pro and Plus.
+
+## Next step
+
+If you have several good tunnels and want them all to work together, read [Load balancing across tunnels](../load-balancing/). If the service keeps moving between tunnels, see [Troubleshooting](../troubleshooting/).

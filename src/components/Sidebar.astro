@@ -1,0 +1,18 @@
+---
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import NavTree from './sidebar/NavTree.astro';
+import SocialLinks from './SocialLinks.astro';
+import LangMenu from './LangMenu.astro';
+import ThemeMenu from './ThemeMenu.astro';
+
+const { sidebar } = Astro.locals.starlightRoute;
+---
+<SidebarPersister><NavTree sublist={sidebar} /></SidebarPersister>
+
+<div class="ts-nav-foot">
+  <div class="ts-nav-foot-group"><SocialLinks /></div>
+  <div class="ts-nav-foot-group"><LangMenu /><ThemeMenu /></div>
+</div>
+
+<div class="md:sl-hidden"><MobileMenuFooter /></div>

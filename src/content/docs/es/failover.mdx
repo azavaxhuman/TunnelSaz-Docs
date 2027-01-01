@@ -1,0 +1,125 @@
+---
+title: Ruta de respaldo automática
+description: Si el túnel principal de un servicio se cae, los usuarios pasan automáticamente al siguiente túnel y vuelven cuando el túnel principal se recupera.
+---
+
+import Lab from '../../../components/Lab.astro';
+
+Si el túnel principal de un servicio se cae, los usuarios pasan automáticamente al siguiente túnel. Tras leer esta página podrás poner un túnel de respaldo a un servicio, saber exactamente cuándo y cómo cambia el túnel y ajustar los números de «Comprobación de estado» a las necesidades de tu trabajo. El nombre en inglés de esta función es failover.
+
+<Lab scene="failover" />
+
+## ¿Respaldo o balanceo de carga?
+
+Todo servicio que tiene más de un túnel tiene tres modos: «Manual», «Ruta de respaldo automática» y «Balanceo de carga entre túneles». Esta tabla explica la diferencia entre los dos modos automáticos:
+
+| | Ruta de respaldo automática | Balanceo de carga entre túneles |
+| --- | --- | --- |
+| ¿Qué túnel lleva el tráfico? | Solo el primer túnel operativo. Los demás están activados y esperan | Todos los túneles operativos a la vez. Cada conexión nueva va a uno de ellos |
+| Cuando un túnel se cae | El servicio pasa al siguiente túnel operativo | El túnel caído se aparta y los demás siguen funcionando |
+| Conexiones abiertas al cambiar | Se cortan y el usuario vuelve a conectarse (con «Configuración de prueba» se mantienen) | Se quedan en el mismo túnel anterior |
+| Adecuado para | Cuando tienes un túnel bueno y el segundo es solo para una emergencia | Cuando tienes varios túneles buenos y no quieres que toda la carga caiga en uno |
+| Plan | Pro y Plus | Pro y Plus |
+
+En ninguno de los dos el túnel cambia con el tiempo. No existe un modo como «un túnel cada 10 minutos». En la ruta de respaldo, el túnel solo cambia cuando falla o cuando el túnel principal se recupera. El balanceo de carga está en [Balanceo de carga entre túneles](../load-balancing/).
+
+En el modo «Manual» siempre es un túnel el que lleva el tráfico y no cambia hasta que tú mismo pulses «Cambiar a este túnel» en la tarjeta de otro túnel. Este es el modo predeterminado y el único modo del plan Free.
+
+## ¿Quién cambia el túnel?
+
+El nodo del servidor de origen, no el panel. El nodo (node) es el programa de TunnelSaz en cada servidor. El nodo del servidor de Irán comprueba por sí mismo el estado de los túneles y cambia el túnel él mismo. Así, si el panel está apagado o no llega al servidor de Irán, la ruta de respaldo sigue funcionando. El panel solo pasa la configuración al nodo y muestra el historial.
+
+La ruta de respaldo es una función de pago y, como el resto de funciones de pago, depende de la [verificación en línea de la licencia](../license/). Si la licencia no incluye esta función, el nodo ejecuta el servicio como en modo manual y el panel muestra este mensaje: «La ruta de respaldo automática está activada, pero la licencia actual no la incluye. El servidor de origen solo mantiene el túnel preferido, como en modo manual.»
+
+## Requisitos
+
+- Una licencia Pro o Plus. Consulta [Planes](../plans/).
+- Un servicio con al menos dos túneles. Para el segundo túnel, abre los detalles del servicio en la página «Túneles» y pulsa «Añadir túnel». Es mejor que el segundo túnel tenga otro motor u otro método de transporte, para que si un método se bloquea, el segundo siga abierto.
+- Cada túnel por separado. Antes de activar el modo automático, prueba cada uno una vez con «Cambiar a este túnel».
+
+## Activar la ruta de respaldo
+
+1. En la página «Túneles», abre el menú de tres puntos del servicio y pulsa «Modo del servicio».
+1. En «Modo», elige «Ruta de respaldo automática».
+1. En «Orden de los túneles», pon el túnel principal al principio de la lista. Cambia el orden arrastrando o con los botones de subir y bajar. El primer túnel es el «Túnel preferido» y el resto son respaldos en ese mismo orden.
+1. Si hace falta, cambia los números de «Comprobación de estado». Para empezar, los valores predeterminados están bien.
+1. Pulsa «Guardar».
+
+![Ventana «Modo del servicio» con «Ruta de respaldo automática», «Orden de los túneles» y «Comprobación de estado»](../../../assets/shots/es/failover.png)
+
+Ahora junto al nombre del servicio aparece «Modo: Ruta de respaldo automática». En las tarjetas de los túneles, el túnel que lleva el tráfico ahora tiene la etiqueta «Ruta actual». Cuando el servicio ha pasado a un túnel de respaldo, el primer túnel recibe la etiqueta «Túnel preferido» para que se sepa adónde volverá el servicio después.
+
+## ¿Qué pasa exactamente?
+
+Estos números son los valores predeterminados y se cambian en el apartado siguiente.
+
+1. **Comprobación:** el nodo del servidor de Irán envía cada 5 segundos un mensaje pequeño al nodo del servidor extranjero a través de cada túnel y espera la respuesta hasta 4 segundos. Esto es como tomar el pulso. En su respuesta, el nodo del servidor extranjero dice también si la dirección objetivo está accesible.
+1. **Caída:** si no llega respuesta 3 veces seguidas, el túnel pasa a «Desconectado». Si el túnel funciona pero el programa en la dirección objetivo no responde, el túnel pasa a «No se puede acceder a la dirección objetivo». Las dos cosas significan que este túnel no lleva al usuario a ninguna parte. Así, con los valores predeterminados, una caída del túnel se detecta unos 15 segundos después.
+1. **Paso al respaldo:** el nodo lleva el servicio al primer túnel «Operativo» de la lista. Nunca lleva el servicio a un túnel que no esté operativo. Si ningún túnel está operativo, el servicio se queda en el mismo túnel.
+1. **Conexiones abiertas:** el túnel anterior libera los puertos del servicio y el túnel nuevo los toma. Las conexiones que estaban abiertas se cortan y el programa del usuario vuelve a conectarse. La mayoría de los programas, como el navegador y las aplicaciones V2Ray, se reconectan solos.
+1. **Si el túnel nuevo no arranca:** por ejemplo, porque otro programa ha ocupado el puerto del servicio, el nodo vuelve al túnel anterior y en el historial se registra «Revertido». Lo vuelve a intentar al menos 5 minutos después.
+1. **Intervalo entre dos cambios:** dos cambios automáticos de un servicio están separados por lo menos un minuto, para que un túnel que no para de caer y volver no mueva el servicio todo el tiempo.
+1. **Vuelta al túnel principal:** el túnel caído vuelve a ser «Operativo» tras 2 respuestas correctas seguidas. Cuando el túnel preferido lleva 300 segundos, es decir 5 minutos, operativo, el nodo devuelve el servicio a él. Esta vuelta también corta una vez las conexiones abiertas.
+
+Ejemplo con los valores predeterminados: el servicio está en el túnel 1 (Rathole). A las 10:00:00 se cierra la ruta del túnel 1. A las 10:00:15 tres mensajes han quedado sin respuesta y el túnel 1 está «Desconectado», así que el servicio pasa al túnel 2 (GOST) y los usuarios vuelven a conectarse. A las 10:20 se abre la ruta del túnel 1 y los dos mensajes siguientes reciben respuesta. A las 10:25, tras 5 minutos de estar operativo, el servicio vuelve al túnel 1.
+
+## Ajustes de «Comprobación de estado»
+
+Este apartado está en la misma ventana «Modo del servicio» y solo se ve cuando has elegido uno de los dos modos automáticos. Cada servicio tiene sus propios números.
+
+| Campo | Predeterminado | Rango | Significado |
+| --- | --- | --- | --- |
+| «Intervalo de comprobación (segundos)» | 5 | 3 a 120 | Cada cuántos segundos pasa un mensaje de comprobación por cada túnel |
+| «Fallos para marcarlo como caído» | 3 | 1 a 10 | Cuántos mensajes sin respuesta seguidos hacen falta para que el túnel pase a «Desconectado» |
+| «Aciertos para marcarlo como operativo» | 2 | 1 a 10 | Cuántas respuestas correctas seguidas hacen falta para que un túnel caído vuelva a ser «Operativo». Un túnel recién iniciado que aún está «Comprobando» pasa a operativo con la primera respuesta correcta |
+| «Espera antes de volver al túnel principal (segundos)» | 300 | 30 a 3600 | Cuánto tiempo debe permanecer operativo el túnel preferido para que el servicio vuelva a él. Solo en la ruta de respaldo |
+| «No volver al túnel principal después de pasar a uno de respaldo» | Desactivado | | Si está activado, el servicio se queda en el túnel de respaldo hasta que lo cambies tú mismo. Solo en la ruta de respaldo |
+
+«Restaurar valores predeterminados» devuelve todo a los números de la tabla. En los servicios UDP también se comprueba la dirección objetivo: si desde la dirección objetivo llega una respuesta de que el puerto está cerrado, el túnel pasa a «No se puede acceder a la dirección objetivo».
+
+:::tip[¿Cómo elijo estos números?]
+El tiempo para detectar una caída es aproximadamente «Intervalo de comprobación» multiplicado por «Fallos para marcarlo como caído». Con 5 y 3 son 15 segundos. Si quieres pasar al respaldo antes, pon el intervalo en 3: 9 segundos. Pero si tu ruta a veces se atasca uno o dos segundos, un número demasiado bajo hace que el servicio cambie sin motivo. En ese caso sube «Fallos para marcarlo como caído». Si el túnel principal no para de caer y volver y no quieres que el servicio vuelva cada vez, sube la «Espera antes de volver» o desactiva la vuelta.
+:::
+
+El mensaje de comprobación cada pocos segundos es una conexión corta y no cuenta como tráfico del servicio.
+
+Se comprueban todos los motores y métodos de transporte, salvo en un caso: un túnel Kernel Forward para un servicio solo UDP cuya dirección objetivo no está en el propio servidor de destino. El panel marca ese túnel con «Estado sin medir». El nodo no puede ver la caída de un túnel así ni pasa el servicio a él por su cuenta, así que usa otro túnel como respaldo. El motivo técnico está en [solución de problemas de túneles](../troubleshooting/tunnels/#estado-sin-medir).
+
+## Medir la «Ruta completa» con una «Configuración de prueba»
+
+La comprobación normal solo dice que el túnel está abierto hasta el servidor extranjero y que el programa en la dirección objetivo acepta la conexión. A veces todo eso es cierto pero el usuario sigue sin poder conectarse, por ejemplo porque la configuración V2Ray del usuario no funciona por esa ruta. Para un servicio así puedes poner una «Configuración de prueba».
+
+1. Añade la configuración en «Mis configs».
+1. En la página «Túneles», pulsa «Editar» en el servicio y elige esa misma configuración en «Configuración de prueba».
+1. Guarda.
+
+Ahora el nodo del servidor de Irán, cada vez después de comprobar el túnel en sí, envía también una petición HTTP corta con esta misma configuración a través de cada túnel. En la tarjeta de cada túnel, el estado tiene dos partes: «Túnel» para el túnel en sí y «Ruta completa» para la ruta hasta el final, con esa misma configuración. Lleva tráfico el túnel cuyas dos partes están operativas. «Ruta completa» usa los mismos números «Fallos para marcarlo como caído» y «Aciertos para marcarlo como operativo».
+
+Algunas notas:
+
+- Esta comprobación solo está en los modos automáticos, solo para un servicio que tiene TCP y solo en Pro y Plus. Un servicio que es solo UDP no acepta configuración de prueba.
+- En el servidor de Irán debe estar instalado Xray, porque el nodo ejecuta la configuración con él.
+- Si la ruta completa no se mide, por ejemplo porque la configuración se ha borrado de «Mis configs» o Xray no está instalado, el panel muestra el motivo y el túnel se juzga solo por su propia comprobación. Una ruta que no se ha medido nunca deja un túnel de lado. Solo cuenta la ruta que se ha medido y no ha funcionado.
+- Con configuración de prueba, el cambio de túnel se hace con una regla en el kernel de Linux, no reiniciando los túneles. Así, las conexiones abiertas se quedan en el túnel anterior y solo las conexiones nuevas van al túnel nuevo. Como no se reinicia ningún túnel, tampoco ocurre «Revertido» y no existe el intervalo de un minuto entre dos cambios. La espera antes de volver al túnel principal es como antes.
+- Poner o quitar una configuración de prueba en un servicio que está en la ruta de respaldo reinicia una vez los túneles del servicio.
+
+## Historial y aviso de Telegram
+
+En los detalles de cada servicio, el «Historial de cambios de túnel» muestra todos los movimientos: de qué túnel a qué túnel, por qué y el resultado, es decir «Listo», «Revertido» o «Falló». El cambio manual lleva el nombre del administrador que lo hizo. Los motivos automáticos son estos:
+
+- «Cambio automático por caída del túnel»
+- «Cambio automático: regreso al túnel preferido»
+
+La tarjeta «Eventos recientes» del panel muestra lo mismo para todos los servicios. El nodo guarda por sí mismo los últimos 100 eventos. Así, si el panel ha estado apagado algún tiempo, los eventos de ese periodo se ven en el historial después de que el panel se conecta.
+
+Si el [Aviso de Telegram](../telegram-alerts/) está activado, el grupo «Cambios automáticos y balanceo de carga» envía mensajes como estos. El nombre del servicio en estos ejemplos es `web`:
+
+- El servicio «web» pasó automáticamente del túnel 1 (rathole/tcp) al túnel 2 (gost/tls): el túnel anterior no estaba operativo.
+- El servicio «web» pasó automáticamente del túnel 2 (gost/tls) al túnel 1 (rathole/tcp): el túnel principal vuelve a estar operativo.
+- El cambio automático del servicio «web» del túnel 1 (rathole/tcp) al túnel 2 (gost/tls) no se realizó y se revirtió.
+
+Estos mensajes los envía el panel cuando recibe el evento del nodo. Si el panel está apagado, el cambio se hace pero su mensaje llega después de que el panel se enciende. El aviso de cambio está en Pro y Plus.
+
+## Siguiente paso
+
+Si tienes varios túneles buenos y quieres que trabajen todos juntos, lee [Balanceo de carga entre túneles](../load-balancing/). Si el servicio no para de moverse entre túneles, consulta [Solución de problemas](../troubleshooting/).

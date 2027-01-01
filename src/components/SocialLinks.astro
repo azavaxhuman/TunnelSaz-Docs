@@ -1,0 +1,13 @@
+---
+import NavIcon from './sidebar/NavIcon.astro';
+
+const links = [
+  { icon: 'Github', label: 'GitHub azavaxhuman/TunnelSaz', href: 'https://github.com/azavaxhuman/TunnelSaz' },
+  { icon: 'Send', label: 'Telegram @TunnelSaz', href: 'https://t.me/TunnelSaz' },
+];
+---
+{links.map(({ icon, label, href }) => (
+  <a class="ts-icon-button" href={href} rel="noopener" aria-label={label} title={label}>
+    <NavIcon name={icon} class="ts-icon" size={18} />
+  </a>
+))}
