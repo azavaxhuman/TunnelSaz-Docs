@@ -26,7 +26,11 @@ Panel “Düğümü kur” adımına gider ve “Kurulum yöntemi”nde üç sek
 Yeni bir terminal penceresinde `ssh root@IP_KHAREJ` ile yurt dışı sunucusuna girin (`IP_KHAREJ` yerine kendi yurt dışı sunucunuzun IP’sini koyun). Sonra kopyalanan komutu yapıştırın ve Enter’a basın. Windows’ta PowerShell’de sağ tıklayarak, Linux terminalinde `Ctrl+Shift+V` ile ve macOS’ta `Cmd+V` ile yapıştırılır. Komutu İran sunucusunun terminalinde çalıştırmayın, çünkü düğüm yurt dışı sunucusuna kurulmalıdır.
 :::
 
-Komut, düğüm dosyasını ve imzasını GitHub’daki TunnelSaz resmi sürüm sayfasından alır, imzayı doğrular ve düğümü kurar. İmza doğru değilse hiçbir şey kurulmaz. Şimdi [panele bağlanma](#panele-bağlanma) bölümüne gidin.
+Komut, düğüm ile tüm motorları içeren tek bir paketi (yaklaşık 130 MB) GitHub’daki TunnelSaz resmi sürüm sayfasından alır. Ardından düğümün imzasını doğrular ve düğümü kurar. İmza doğru değilse hiçbir şey kurulmaz. İndirme kesilirse aynı komutu yeniden çalıştırın, kaldığı yerden devam eder. Şimdi [panele bağlanma](#panele-bağlanma) bölümüne gidin.
+
+:::tip[Motorlar sunucuma ulaşmadı]
+Sunucuyu eski bir sürümle kurduysanız ya da panel bazı motorların ulaşmadığını söylüyorsa, o sunucunun sayfasından yeni bir kurulum komutu alıp sunucuda çalıştırın. Tüneller ve ayarlar silinmez.
+:::
 
 ## Panel komutuyla kurulum
 
@@ -35,14 +39,14 @@ Bu yöntem, yurt dışı sunucusu GitHub’a ulaşamıyor ama panele ulaşıyors
 1. “Panel komutu” sekmesini seçin ve “Kurulum komutunu kopyala” düğmesine basın.
 1. Komutu `root` kullanıcısıyla yurt dışı sunucusunda yapıştırın ve çalıştırın.
 
-Bu komut düğüm dosyasını panelin kendisinden alır ve kurmadan önce kontrol eder.
+Bu komut yalnızca düğümü panelin kendisinden alır ve kurmadan önce denetler. Bağlantıdan sonra panel motorları tek tek gönderir. Yavaş bağlantıda bu zaman alır.
 
 ## Çevrimdışı kurulum
 
 Bu yöntem, yurt dışı sunucusu ne GitHub’a ne de panele ulaşıyorsa içindir.
 
-1. “Çevrimdışı” sekmesini seçin. “Bu panelden indir” altından yurt dışı sunucusunun mimarisi için “node dosyası” ve “imza”yı indirin. Çoğu sunucu `amd64`tür. Emin değilseniz yurt dışı sunucusunda `uname -m` çalıştırın: `x86_64` yani `amd64` ve `aarch64` yani `arm64`.
-1. İki dosyayı yurt dışı sunucusuna gönderin. Bu komutu kendi bilgisayarınızda, dosyaların bulunduğu klasörde çalıştırın. Yalnızca `IP_KHAREJ` yerine kendi yurt dışı sunucunuzun IP’sini koyun.
+1. “Çevrimdışı” sekmesini seçin. “Paketi indirin” altından yurt dışı sunucusunun mimarisine uygun paketi indirin. Paket, düğüm ile tüm motorları içerir. Çoğu sunucu `amd64`tür. Emin değilseniz yurt dışı sunucusunda `uname -m` çalıştırın: `x86_64` yani `amd64` ve `aarch64` yani `arm64`.
+1. Paketi yurt dışı sunucusuna gönderin. Bu komutu kendi bilgisayarınızda, paketin bulunduğu klasörde çalıştırın. Yalnızca `IP_KHAREJ` yerine kendi yurt dışı sunucunuzun IP’sini koyun.
 
    ```sh
    scp tunnelsaz-node-* root@IP_KHAREJ:/root/

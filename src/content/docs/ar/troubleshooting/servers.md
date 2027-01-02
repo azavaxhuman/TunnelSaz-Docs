@@ -130,11 +130,12 @@ sudo tunnelsaz-node logs -n 50
 | الرسالة التي تراها | المعنى | ما العمل |
 | --- | --- | --- |
 | `The openssl command is missing on this server.` | البرنامج `openssl` مطلوب للتحقق من التوقيع وغير موجود على الخادم. | شغّل `sudo apt install openssl` ثم أعد تنفيذ أمر التثبيت. |
-| `The node file or its signature could not be downloaded from GitHub.` | الخادم لا يصل إلى GitHub. يحدث ذلك كثيرًا على الخوادم في إيران. | جرّب تبويب «أمر اللوحة» الذي يجلب الملف من لوحة التحكم نفسها، أو تبويب «دون اتصال». راجع [تثبيت العقدة والاتصال بلوحة التحكم](../../install-node/). |
+| `The node package could not be downloaded from GitHub.` | الخادم لا يصل إلى GitHub أو انقطع التنزيل. يحدث ذلك كثيرًا على الخوادم في إيران. | نفّذ الأمر نفسه مرة أخرى ليكمل التنزيل من حيث توقف. إذا لم ينجح، جرّب تبويب «أمر اللوحة» الذي يجلب الملف من لوحة التحكم نفسها، أو تبويب «دون اتصال». راجع [تثبيت العقدة والاتصال بلوحة التحكم](../../install-node/). |
+| `The node package is damaged or incomplete.` | ملف الحزمة غير مكتمل أو تالف. | نفّذ الأمر مرة أخرى لتنزيل الحزمة من البداية. في التثبيت دون اتصال، أرسل الحزمة إلى الخادم من جديد. |
 | `The signature of the node file is not valid.` أو `The node file is not the file that was signed.` | الملف الذي وصل ليس الملف الرسمي نفسه. ربما كان التنزيل ناقصًا، أو غيّره أحد في الطريق. | أعد تنفيذ الأمر مرة أخرى. وإذا ظهر الشيء نفسه مرة أخرى، فثبّت من تبويب آخر وأبلغ الدعم. |
 | `The node file is not for this server's architecture.` | في التثبيت دون اتصال نزّلت ملف معمارية أخرى. | شغّل `uname -m` على الخادم. `x86_64` تعني ملف `amd64` و`aarch64` تعني ملف `arm64`. |
 | `The node file's version is not the panel's version.` | ملف العقدة لا يطابق إصدار لوحة التحكم. | نزّل ملف العقدة من تبويب «دون اتصال» للوحة التحكم نفسها، لا من مكان آخر. |
-| `Put the node file and its signature file (.release) together in this folder` | في التثبيت دون اتصال، ملف العقدة أو ملف التوقيع غير موجود في المجلد الذي تنفّذ فيه الأمر. | تحقق بـ `ls` من وجود الملفين هناك، ثم نفّذ الأمر في المجلد نفسه. |
+| `Put the node package (.tar.gz), or the node file and its signature file (.release), in this folder` | في التثبيت دون اتصال، حزمة العقدة غير موجودة في المجلد الذي تنفّذ فيه الأمر. | تحقق بـ `ls` من وجود `tunnelsaz-node-...tar.gz` هناك، ثم نفّذ الأمر في المجلد نفسه. |
 | `error: port 28443 is already in use by another program; choose a free port with --port …` | برنامج آخر يشغل منفذ العقدة على هذا الخادم. | في لوحة التحكم اضغط «تعديل» لذلك الخادم، وغيّر «منفذ العقدة»، ثم اضغط «أمر تثبيت جديد». |
 | `error: systemd is required but is not running on this server` | الخادم لا يحتوي على `systemd`. عادةً خوادم container الرخيصة هكذا. | ضع على الخادم نظام Ubuntu أو Debian عاديًا، أو احصل على خادم آخر. |
 | `error: this node is already paired with a panel; run install with --force to pair it again …` | هذا الخادم متصل مسبقًا بلوحة تحكم. | إذا أردت إعادة ربطه بلوحة التحكم نفسها، فاضغط «إعادة الاتصال» في صفحة ذلك الخادم. فأمرها يتضمن `--force` تلقائيًا. |

@@ -26,7 +26,11 @@ El panel pasa al paso «Instalar nodo» y muestra tres pestañas en «Método de
 En una ventana de terminal nueva, entra en el servidor extranjero con `ssh root@IP_KHAREJ` (cambia `IP_KHAREJ` por la IP de tu servidor extranjero). Después pega el comando copiado y pulsa Enter. En PowerShell de Windows se pega con clic derecho, en la terminal de Linux con `Ctrl+Shift+V` y en macOS con `Cmd+V`. No ejecutes el comando en la terminal del servidor de Irán, porque el nodo debe instalarse en el servidor extranjero.
 :::
 
-El comando obtiene el archivo del nodo y su firma de la página de versiones oficial de TunnelSaz en GitHub, comprueba la firma e instala el nodo. Si la firma no es correcta, no se instala nada. Ahora ve a [Conectar al panel](#conectar-al-panel).
+El comando obtiene de la página de versiones oficial de TunnelSaz en GitHub un solo paquete con el nodo y todos los motores (unos 130 MB). Después comprueba la firma del nodo y lo instala. Si la firma no es correcta, no se instala nada. Si la descarga se corta, ejecuta el mismo comando otra vez y continuará desde ese punto. Ahora ve a [Conectar al panel](#conectar-al-panel).
+
+:::tip[Los motores no han llegado a mi servidor]
+Si instalaste el servidor con una versión anterior, o el panel dice que faltan motores, obtén un comando de instalación nuevo en la página de ese servidor y ejecútalo en el servidor. Los túneles y los ajustes no se borran.
+:::
 
 ## Instalación con el comando del panel
 
@@ -35,14 +39,14 @@ Este método sirve para cuando el servidor extranjero no llega a GitHub pero sí
 1. Elige la pestaña «Comando del panel» y pulsa «Copiar comando de instalación».
 1. Pega el comando y ejecútalo en el servidor extranjero con el usuario `root`.
 
-Este comando obtiene el archivo del nodo del propio panel y lo comprueba antes de instalar.
+Este comando toma del propio panel solo el nodo y lo comprueba antes de instalarlo. Después de conectar, el panel envía los motores uno a uno. Con una conexión lenta esto tarda un rato.
 
 ## Instalación sin conexión
 
 Este método sirve para cuando el servidor extranjero no llega ni a GitHub ni al panel.
 
-1. Elige la pestaña «Sin conexión». En «Descargar desde este panel», descarga el «archivo del nodo» y la «firma» para la arquitectura del servidor extranjero. La mayoría de los servidores son `amd64`. Si no estás seguro, ejecuta `uname -m` en el servidor extranjero: `x86_64` significa `amd64` y `aarch64` significa `arm64`.
-1. Envía los dos archivos al servidor extranjero. Ejecuta este comando en tu propio ordenador, en la carpeta donde están los archivos. Solo cambia `IP_KHAREJ` por la IP de tu servidor extranjero.
+1. Elige la pestaña «Sin conexión». En «Descargar el paquete», descarga el paquete para la arquitectura del servidor extranjero. Contiene el nodo y todos los motores. La mayoría de los servidores son `amd64`. Si no estás seguro, ejecuta `uname -m` en el servidor extranjero: `x86_64` significa `amd64` y `aarch64` significa `arm64`.
+1. Envía el paquete al servidor extranjero. Ejecuta este comando en tu propio ordenador, en la carpeta donde está el paquete. Solo cambia `IP_KHAREJ` por la IP de tu servidor extranjero.
 
    ```sh
    scp tunnelsaz-node-* root@IP_KHAREJ:/root/

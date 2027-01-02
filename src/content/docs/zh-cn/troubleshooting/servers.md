@@ -130,11 +130,12 @@ sudo tunnelsaz-node logs -n 50
 | 看到的提示 | 含义 | 处理 |
 | --- | --- | --- |
 | `The openssl command is missing on this server.` | 验证签名需要 `openssl` 程序，而服务器上没有。 | 运行 `sudo apt install openssl`，然后再次运行安装命令。 |
-| `The node file or its signature could not be downloaded from GitHub.` | 服务器无法访问 GitHub。在伊朗服务器上很常见。 | 尝试从面板本身获取文件的“面板命令”选项卡，或“离线”选项卡。见[安装节点并连接面板](../../install-node/)。 |
+| `The node package could not be downloaded from GitHub.` | 服务器无法访问 GitHub，或下载中断。在伊朗服务器上很常见。 | 再次运行同一命令，下载会从中断处继续。如果仍然失败，请尝试从面板本身获取文件的“面板命令”选项卡，或“离线”选项卡。见[安装节点并连接面板](../../install-node/)。 |
+| `The node package is damaged or incomplete.` | 安装包文件不完整或已损坏。 | 再次运行命令，重新下载安装包。离线安装时，请重新将安装包传到服务器。 |
 | `The signature of the node file is not valid.` 或 `The node file is not the file that was signed.` | 收到的文件不是官方文件。可能下载不完整，或有人在途中改动了它。 | 再次运行命令。如果仍然出现，请从其他选项卡安装并告知支持团队。 |
 | `The node file is not for this server's architecture.` | 离线安装时下载了其他架构的文件。 | 在服务器上运行 `uname -m`。`x86_64` 表示 `amd64` 文件，`aarch64` 表示 `arm64` 文件。 |
 | `The node file's version is not the panel's version.` | 节点文件与面板版本不一致。 | 从此面板的“离线”选项卡下载节点文件，而不是从其他地方。 |
-| `Put the node file and its signature file (.release) together in this folder` | 离线安装时，节点文件或签名文件不在你运行命令的文件夹中。 | 用 `ls` 确认两个文件都在同一目录，并在该目录运行命令。 |
+| `Put the node package (.tar.gz), or the node file and its signature file (.release), in this folder` | 离线安装时，节点安装包不在你运行命令的文件夹中。 | 用 `ls` 确认 `tunnelsaz-node-...tar.gz` 在该目录，并在该目录运行命令。 |
 | `error: port 28443 is already in use by another program; choose a free port with --port …` | 这台服务器上的其他程序占用了节点端口。 | 在面板中点击该服务器的“编辑”，更改“节点端口”，然后点击“新安装命令”。 |
 | `error: systemd is required but is not running on this server` | 服务器没有 `systemd`。通常是廉价的 container 服务器。 | 把服务器系统换成普通的 Ubuntu 或 Debian，或换一台服务器。 |
 | `error: this node is already paired with a panel; run install with --force to pair it again …` | 这台服务器已经连接到某个面板。 | 如果想让它重新连接到当前面板，请在该服务器的页面中点击“重新连接”。它的命令自带 `--force`。 |

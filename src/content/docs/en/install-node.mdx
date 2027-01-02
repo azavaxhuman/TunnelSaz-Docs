@@ -26,7 +26,11 @@ The panel goes to the “Install node” step and shows three tabs in “Install
 In a fresh terminal window, enter the foreign server with `ssh root@IP_KHAREJ` (replace `IP_KHAREJ` with your own foreign server's IP). Then paste the copied command and press Enter. In Windows PowerShell you paste with a right click, in a Linux terminal with `Ctrl+Shift+V` and in macOS with `Cmd+V`. Do not run the command in the Iran server's terminal, because the node must be installed on the foreign server.
 :::
 
-The command gets the node file and its signature from TunnelSaz's official release page on GitHub, checks the signature and installs the node. If the signature is not correct, nothing is installed. Now go to [Connect to the panel](#connect-to-the-panel).
+The command gets one package with the node and every engine (about 130 MB) from TunnelSaz's official release page on GitHub. Then it checks the node's signature and installs it. If the signature is not correct, nothing is installed. If the download is cut, run the same command again and it goes on from there. Now go to [Connect to the panel](#connect-to-the-panel).
+
+:::tip[The engines have not reached my server]
+If you installed the server with an older version, or the panel says some engines have not arrived, get a new install command on that server's page and run it on the server. Tunnels and settings are not deleted.
+:::
 
 ## Install with the panel command
 
@@ -35,14 +39,14 @@ This method is for when the foreign server cannot reach GitHub but can reach the
 1. Choose the “Panel command” tab and click “Copy install command”.
 1. Paste and run the command on the foreign server as the `root` user.
 
-This command gets the node file from the panel itself and checks it before installing.
+This command gets only the node from the panel itself and checks it before installing. After the connection, the panel sends the engines one by one. On a slow connection this takes a while.
 
 ## Offline install
 
 This method is for when the foreign server can reach neither GitHub nor the panel.
 
-1. Choose the “Offline” tab. Under “Download from this panel”, download the “node file” and “signature” for the foreign server's architecture. Most servers are `amd64`. If you are not sure, run `uname -m` on the foreign server: `x86_64` means `amd64` and `aarch64` means `arm64`.
-1. Send the two files to the foreign server. Run this command on your own computer, in the folder where the files are. Only replace `IP_KHAREJ` with your own foreign server's IP.
+1. Choose the “Offline” tab. Under “Download the package”, download the package for the foreign server's architecture. It holds the node and every engine. Most servers are `amd64`. If you are not sure, run `uname -m` on the foreign server: `x86_64` means `amd64` and `aarch64` means `arm64`.
+1. Send the package to the foreign server. Run this command on your own computer, in the folder where the package is. Only replace `IP_KHAREJ` with your own foreign server's IP.
 
    ```sh
    scp tunnelsaz-node-* root@IP_KHAREJ:/root/

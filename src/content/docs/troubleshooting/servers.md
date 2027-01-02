@@ -130,11 +130,12 @@ sudo tunnelsaz-node logs -n 50
 | پیامی که می‌بینید | یعنی | چه کنید |
 | --- | --- | --- |
 | `The openssl command is missing on this server.` | برنامه‌ی `openssl` برای سنجیدن امضا لازم است و روی سرور نیست. | `sudo apt install openssl` را بزنید و دستور نصب را دوباره اجرا کنید. |
-| `The node file or its signature could not be downloaded from GitHub.` | سرور به GitHub نمی‌رسد. روی سرورهای ایران زیاد پیش می‌آید. | تب «دستور پنل» را امتحان کنید که فایل را از خود پنل می‌گیرد، یا تب «آفلاین». [نصب نود و اتصال به پنل](../../install-node/) را ببینید. |
+| `The node package could not be downloaded from GitHub.` | سرور به GitHub نمی‌رسد یا دانلود وسط راه قطع شده است. روی سرورهای ایران زیاد پیش می‌آید. | همان دستور را دوباره بزنید تا دانلود از همان‌جا ادامه پیدا کند. اگر باز نشد، تب «دستور پنل» را امتحان کنید که فایل را از خود پنل می‌گیرد، یا تب «آفلاین». [نصب نود و اتصال به پنل](../../install-node/) را ببینید. |
+| `The node package is damaged or incomplete.` | فایل بسته کامل یا سالم نیست. | دستور را دوباره بزنید تا بسته از نو دانلود شود. در نصب آفلاین، بسته را دوباره روی سرور بفرستید. |
 | `The signature of the node file is not valid.` یا `The node file is not the file that was signed.` | فایلی که رسیده همان فایل رسمی نیست. شاید دانلود ناقص بوده، یا کسی در راه آن را عوض کرده است. | دستور را یک بار دیگر بزنید. اگر باز همین آمد، از تب دیگری نصب کنید و موضوع را به پشتیبانی بگویید. |
 | `The node file is not for this server's architecture.` | در نصب آفلاین فایل معماری دیگری را دانلود کرده‌اید. | روی سرور `uname -m` را بزنید. `x86_64` یعنی فایل `amd64` و `aarch64` یعنی فایل `arm64`. |
 | `The node file's version is not the panel's version.` | فایل نود با نسخه‌ی پنل یکی نیست. | فایل نود را از تب «آفلاین» همین پنل دانلود کنید، نه از جای دیگر. |
-| `Put the node file and its signature file (.release) together in this folder` | در نصب آفلاین، فایل نود یا فایل امضا در پوشه‌ای که دستور را می‌زنید نیست. | با `ls` ببینید هر دو فایل همان‌جا هستند و دستور را در همان پوشه بزنید. |
+| `Put the node package (.tar.gz), or the node file and its signature file (.release), in this folder` | در نصب آفلاین، بسته‌ی نود در پوشه‌ای که دستور را می‌زنید نیست. | با `ls` ببینید فایل `tunnelsaz-node-...tar.gz` همان‌جا است و دستور را در همان پوشه بزنید. |
 | `error: port 28443 is already in use by another program; choose a free port with --port …` | برنامه‌ی دیگری روی این سرور پورت نود را گرفته است. | در پنل «ویرایش» همان سرور را بزنید، «پورت نود» را عوض کنید و بعد «دستور نصب تازه» را بزنید. |
 | `error: systemd is required but is not running on this server` | سرور `systemd` ندارد. معمولاً سرورهای ارزان مبتنی بر container این‌طورند. | سیستم‌عامل سرور را Ubuntu یا Debian معمولی بگذارید، یا سرور دیگری بگیرید. |
 | `error: this node is already paired with a panel; run install with --force to pair it again …` | این سرور از قبل به پنلی وصل است. | اگر می‌خواهید به همین پنل دوباره وصل شود، در صفحه‌ی همان سرور «اتصال مجدد» را بزنید. دستور آن خودش `--force` دارد. |
